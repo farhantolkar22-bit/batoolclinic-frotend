@@ -1,0 +1,355 @@
+import React from 'react';
+import { Link } from 'react-router-dom';
+import { 
+  MapPin, 
+  Phone, 
+  Mail, 
+  Clock, 
+  ExternalLink, 
+  ShieldCheck, 
+  Calendar, 
+  Navigation, 
+  Compass,
+  AlertTriangle,
+  Building,
+  CheckCircle2
+} from 'lucide-react';
+
+export default function ContactPage() {
+  return (
+    <div className="py-12 md:py-20 space-y-16">
+      
+      {/* =========================================================================
+          PAGE HEADER
+          ========================================================================= */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="text-center max-w-3xl mx-auto space-y-4">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-clinic-tint border border-clinic-light/60 text-clinic-dark text-xs font-bold">
+            <MapPin className="w-3.5 h-3.5 text-clinic-red" />
+            <span>Gandhi Chowk, Nagothane, Raigad</span>
+          </div>
+
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-serif font-bold text-clinic-dark">
+            Clinic Location &amp; OPD Timings
+          </h1>
+
+          <p className="text-sm sm:text-base text-gray-600 leading-relaxed">
+            Visit Batool Clinic in Nagothane for OPD consultations, wound suturing, and chronic disease management. Find exact directions, daily consultation hours, and direct doctor contact channels below.
+          </p>
+        </div>
+      </section>
+
+      {/* =========================================================================
+          MAIN CONTACT & LOCATION GRID
+          ========================================================================= */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          
+          {/* Left Column: Clinic Contact Details & Timings (5 cols) */}
+          <div className="lg:col-span-5 space-y-6">
+            
+            {/* Address & Landmark Card */}
+            <div className="bg-white rounded-3xl p-6 sm:p-7 border border-gray-200/80 shadow-sm space-y-5">
+              <div className="flex items-start gap-4">
+                <div className="w-12 h-12 rounded-2xl bg-clinic-tint text-clinic-primary flex items-center justify-center flex-shrink-0 shadow-inner">
+                  <Building className="w-6 h-6 text-clinic-primary" />
+                </div>
+                <div className="space-y-1">
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-clinic-red block">
+                    Exact Address &bull; Raigad
+                  </span>
+                  <h3 className="text-base sm:text-lg font-bold text-clinic-dark font-serif">
+                    Batool Clinic (दवाखाना)
+                  </h3>
+                  <p className="text-xs sm:text-sm text-gray-700 leading-relaxed pt-1">
+                    Near Apla Bazaar, Beside Sangeeta Milk Dairy,<br />
+                    Nitya Chandra Darshan Society, Gandhi Chowk,<br />
+                    Nagothane, Raigad, Maharashtra — <strong>402106</strong>
+                  </p>
+                </div>
+              </div>
+
+              {/* Landmark badges */}
+              <div className="bg-clinic-bg p-3.5 rounded-2xl border border-gray-200/60 text-xs space-y-2">
+                <div className="font-bold text-clinic-dark text-[11px] uppercase tracking-wider">
+                  Key Surrounding Landmarks:
+                </div>
+                <div className="flex flex-wrap gap-2 text-[11px] text-gray-600">
+                  <span className="bg-white px-2.5 py-1 rounded-lg border border-gray-200 font-medium">
+                    &bull; Beside Sangeeta Milk Dairy
+                  </span>
+                  <span className="bg-white px-2.5 py-1 rounded-lg border border-gray-200 font-medium">
+                    &bull; Near Apla Bazaar
+                  </span>
+                  <span className="bg-white px-2.5 py-1 rounded-lg border border-gray-200 font-medium">
+                    &bull; Gandhi Chowk Center
+                  </span>
+                </div>
+              </div>
+
+              <div className="pt-1">
+                <a
+                  href="https://www.google.com/maps/search/?api=1&query=Batool+Clinic+Gandhi+Chowk+Nagothane+Raigad+402106"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full inline-flex items-center justify-center gap-2.5 py-3 px-5 rounded-2xl bg-clinic-primary hover:bg-clinic-dark text-white text-xs sm:text-sm font-bold shadow-md hover:shadow-lg transition"
+                >
+                  <Navigation className="w-4 h-4 text-clinic-tint" />
+                  <span>Navigate in Google Maps</span>
+                  <ExternalLink className="w-3.5 h-3.5 opacity-80" />
+                </a>
+              </div>
+            </div>
+
+            {/* Direct Doctor & Clinic Contacts */}
+            <div className="bg-white rounded-3xl p-6 sm:p-7 border border-gray-200/80 shadow-sm space-y-5">
+              <h3 className="text-sm font-bold text-clinic-dark uppercase tracking-wider flex items-center gap-2 border-b border-gray-100 pb-3">
+                <Phone className="w-4 h-4 text-clinic-red" />
+                <span>Direct Contact Channels</span>
+              </h3>
+
+              <div className="space-y-4 text-xs sm:text-sm">
+                {/* Phone */}
+                <div className="flex items-start gap-3.5">
+                  <div className="w-10 h-10 rounded-xl bg-clinic-tint text-clinic-primary flex items-center justify-center flex-shrink-0 mt-0.5">
+                    <Phone className="w-5 h-5 text-clinic-red" />
+                  </div>
+                  <div>
+                    <div className="text-[11px] font-bold uppercase text-gray-400">
+                      Mobile &amp; WhatsApp
+                    </div>
+                    <a
+                      href="tel:+918779622311"
+                      className="text-base font-bold text-clinic-dark hover:text-clinic-primary transition"
+                    >
+                      +91 87796 22311
+                    </a>
+                    <div className="text-[11px] text-gray-500 mt-0.5">
+                      Doctor consultations &bull; WhatsApp booking confirmations
+                    </div>
+                  </div>
+                </div>
+
+                {/* Email */}
+                <div className="flex items-start gap-3.5 pt-3 border-t border-gray-100">
+                  <div className="w-10 h-10 rounded-xl bg-clinic-tint text-clinic-primary flex items-center justify-center flex-shrink-0 mt-0.5">
+                    <Mail className="w-5 h-5" />
+                  </div>
+                  <div>
+                    <div className="text-[11px] font-bold uppercase text-gray-400">
+                      Doctor Email
+                    </div>
+                    <a
+                      href="mailto:dr.mohammed999777@gmail.com"
+                      className="text-sm font-bold text-clinic-dark hover:text-clinic-primary transition break-all"
+                    >
+                      dr.mohammed999777@gmail.com
+                    </a>
+                    <div className="text-[11px] text-gray-500 mt-0.5">
+                      Reports, medical summaries &amp; official correspondence
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* OPD Daily Timings Schedule */}
+            <div className="bg-white rounded-3xl p-6 sm:p-7 border border-gray-200/80 shadow-sm space-y-4">
+              <div className="flex items-center gap-2 pb-3 border-b border-gray-100">
+                <Clock className="w-5 h-5 text-clinic-primary" />
+                <h3 className="text-sm font-bold text-clinic-dark uppercase tracking-wider">
+                  Daily Consultation Schedule
+                </h3>
+              </div>
+
+              <div className="space-y-3 text-xs sm:text-sm">
+                {/* Morning Session */}
+                <div className="p-3 rounded-2xl bg-clinic-bg border border-gray-100 flex items-center justify-between">
+                  <div>
+                    <div className="font-bold text-clinic-dark">Morning OPD Session</div>
+                    <div className="text-[11px] text-gray-500">18 Slots &bull; 15 min consultations</div>
+                  </div>
+                  <div className="text-right">
+                    <div className="font-bold text-clinic-primary font-mono">9:30 AM – 2:00 PM</div>
+                    <span className="text-[10px] bg-emerald-100 text-emerald-800 font-bold px-2 py-0.5 rounded-full">
+                      Open
+                    </span>
+                  </div>
+                </div>
+
+                {/* Lunch Break - Closed */}
+                <div className="p-3 rounded-2xl bg-amber-50/80 border border-amber-200/60 flex items-center justify-between text-amber-900">
+                  <div>
+                    <div className="font-bold">Afternoon Lunch Break</div>
+                    <div className="text-[11px] text-amber-700">Strictly no OPD consultations</div>
+                  </div>
+                  <div className="text-right">
+                    <div className="font-bold font-mono">2:00 PM – 4:00 PM</div>
+                    <span className="text-[10px] bg-amber-200 text-amber-900 font-bold px-2 py-0.5 rounded-full">
+                      Closed
+                    </span>
+                  </div>
+                </div>
+
+                {/* Evening Session */}
+                <div className="p-3 rounded-2xl bg-clinic-bg border border-gray-100 flex items-center justify-between">
+                  <div>
+                    <div className="font-bold text-clinic-dark">Evening OPD Session</div>
+                    <div className="text-[11px] text-gray-500">18 Slots &bull; 15 min consultations</div>
+                  </div>
+                  <div className="text-right">
+                    <div className="font-bold text-clinic-primary font-mono">4:00 PM – 8:30 PM</div>
+                    <span className="text-[10px] bg-emerald-100 text-emerald-800 font-bold px-2 py-0.5 rounded-full">
+                      Open
+                    </span>
+                  </div>
+                </div>
+
+                {/* Sunday */}
+                <div className="p-3 rounded-2xl bg-rose-50/70 border border-rose-200/60 flex items-center justify-between text-rose-900">
+                  <div>
+                    <div className="font-bold">Sunday</div>
+                    <div className="text-[11px] text-rose-700">Weekly clinic off</div>
+                  </div>
+                  <div className="text-right">
+                    <div className="font-bold font-mono">Closed</div>
+                    <span className="text-[10px] bg-rose-200 text-rose-900 font-bold px-2 py-0.5 rounded-full">
+                      Holiday
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          {/* Right Column: Google Maps Interactive Embed & Storefront (7 cols) */}
+          <div className="lg:col-span-7 space-y-6">
+            
+            {/* Embedded Google Map */}
+            <div className="bg-white rounded-3xl p-4 sm:p-5 border border-gray-200/80 shadow-md space-y-4">
+              <div className="flex items-center justify-between px-2">
+                <div className="flex items-center gap-2">
+                  <Compass className="w-5 h-5 text-clinic-primary" />
+                  <span className="font-bold text-xs uppercase tracking-wider text-clinic-dark">
+                    Live Interactive Map &bull; Gandhi Chowk Nagothane
+                  </span>
+                </div>
+                <span className="text-[11px] text-gray-500 hidden sm:inline">
+                  Raigad, MH 402106
+                </span>
+              </div>
+
+              <div className="relative w-full h-[400px] sm:h-[480px] rounded-2xl overflow-hidden border border-gray-200 shadow-inner">
+                <iframe
+                  title="Batool Clinic Location Gandhi Chowk Nagothane"
+                  src="https://maps.google.com/maps?q=Gandhi+Chowk,+Nagothane,+Maharashtra+402106&t=&z=16&ie=UTF8&iwloc=&output=embed"
+                  className="w-full h-full border-0"
+                  allowFullScreen=""
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                />
+
+                {/* Overlay Card on top of map */}
+                <div className="absolute top-3 left-3 bg-white/95 backdrop-blur-md p-3.5 rounded-2xl border border-gray-200 shadow-lg max-w-xs text-xs space-y-1">
+                  <div className="font-bold text-clinic-dark flex items-center gap-1.5">
+                    <MapPin className="w-4 h-4 text-clinic-red flex-shrink-0" />
+                    <span className="font-serif">Batool Clinic &bull; दवाखाना</span>
+                  </div>
+                  <div className="text-[11px] text-gray-600">
+                    Beside Sangeeta Milk Dairy &bull; Dr. Rahatwilkar
+                  </div>
+                  <div className="text-[10px] text-clinic-primary font-bold pt-1">
+                    Gandhi Chowk, Nagothane 402106
+                  </div>
+                </div>
+              </div>
+
+              <div className="flex flex-col sm:flex-row items-center justify-between gap-3 px-2 text-xs text-gray-600">
+                <div className="flex items-center gap-1.5">
+                  <ShieldCheck className="w-4 h-4 text-clinic-primary flex-shrink-0" />
+                  <span>Two-wheeler &amp; auto drop-off available right outside the clinic.</span>
+                </div>
+                <a
+                  href="https://www.google.com/maps/search/?api=1&query=Batool+Clinic+Gandhi+Chowk+Nagothane+Raigad+402106"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-bold text-clinic-primary hover:text-clinic-dark hover:underline flex items-center gap-1"
+                >
+                  <span>Open Full Screen Map</span>
+                  <ExternalLink className="w-3.5 h-3.5" />
+                </a>
+              </div>
+            </div>
+
+            {/* Clinic Storefront Photo Showcase */}
+            <div className="bg-white rounded-3xl p-6 sm:p-7 border border-gray-200/80 shadow-sm space-y-4">
+              <h3 className="text-sm font-bold text-clinic-dark uppercase tracking-wider flex items-center gap-2">
+                <Building className="w-4 h-4 text-clinic-primary" />
+                <span>Clinic Storefront &amp; Entrance</span>
+              </h3>
+
+              <div className="rounded-2xl overflow-hidden border border-gray-200 shadow-sm relative group">
+                <img
+                  src="/assets/clinic-front.jpg"
+                  alt="Batool Clinic Front Board and Entrance at Gandhi Chowk, Nagothane"
+                  className="w-full h-72 sm:h-80 object-cover object-center group-hover:scale-102 transition duration-300"
+                />
+                <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent p-4 text-white text-xs">
+                  <div className="font-bold text-sm">Batool Clinic Signboard (दवाखाना)</div>
+                  <div className="text-clinic-tint text-[11px]">
+                    Look for the red cross signboard beside Sangeeta Milk Dairy at Gandhi Chowk.
+                  </div>
+                </div>
+              </div>
+
+              <p className="text-xs text-gray-600 leading-relaxed">
+                The clinic features a clean, air-ventilated waiting hall, sterile surgical suturing and examination cubicle, and structured queue scheduling for hassle-free consultations.
+              </p>
+            </div>
+
+            {/* CTA Box */}
+            <div className="p-6 rounded-3xl bg-clinic-tint/60 border border-clinic-light/60 flex flex-col sm:flex-row items-center justify-between gap-4">
+              <div className="space-y-1 text-center sm:text-left">
+                <h4 className="font-bold text-sm text-clinic-dark font-serif">
+                  Schedule your consultation in advance
+                </h4>
+                <p className="text-xs text-gray-600">
+                  Book your preferred OPD time slot online in less than 60 seconds.
+                </p>
+              </div>
+              <Link
+                to="/book"
+                className="px-6 py-2.5 rounded-full bg-clinic-primary hover:bg-clinic-dark text-white font-bold text-xs shadow-md transition whitespace-nowrap flex items-center gap-2"
+              >
+                <Calendar className="w-3.5 h-3.5 text-clinic-tint" />
+                <span>Book Appointment</span>
+              </Link>
+            </div>
+
+          </div>
+
+        </div>
+      </section>
+
+      {/* =========================================================================
+          EMERGENCY NOTICE
+          ========================================================================= */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="p-5 rounded-2xl bg-rose-50 border border-rose-200/80 flex items-start gap-3.5 text-xs text-rose-900">
+          <AlertTriangle className="w-5 h-5 text-clinic-red flex-shrink-0 mt-0.5" />
+          <div className="space-y-1">
+            <h4 className="font-bold uppercase tracking-wider text-clinic-red text-[11px]">
+              Critical Medical Emergency Advisory
+            </h4>
+            <p className="leading-relaxed">
+              Batool Clinic provides primary care, outpatient wound suturing, and chronic illness consultations. For severe trauma, massive arterial hemorrhage, acute stroke symptoms, or cardiac arrest, please immediately rush the patient to the nearest multi-specialty hospital casualty with intensive emergency resuscitation facilities.
+            </p>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  );
+}
+
