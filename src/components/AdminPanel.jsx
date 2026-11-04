@@ -16,6 +16,7 @@ import {
   MessageCircle,
   RefreshCw
 } from 'lucide-react';
+import { API_BASE_URL } from '../config/api';
 
 export default function AdminPanel({ isOpen, onClose }) {
   const [token, setToken] = useState(() => localStorage.getItem('batool_admin_token') || '');
@@ -57,7 +58,7 @@ export default function AdminPanel({ isOpen, onClose }) {
     setLoginLoading(true);
 
     try {
-      const res = await fetch('/api/admin/login', {
+      const res = await fetch(`${API_BASE_URL}/api/admin/login`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email: emailInput.trim(), password: passwordInput.trim() })
@@ -90,7 +91,7 @@ export default function AdminPanel({ isOpen, onClose }) {
     setDataError(null);
 
     try {
-      const res = await fetch(`/api/admin/appointments?date=${encodeURIComponent(selectedDate)}`, {
+      const res = await fetch(`${API_BASE_URL}/api/admin/appointments?date=${encodeURIComponent(selectedDate)}`, {
         headers: { Authorization: `Bearer ${token}` }
       });
       const data = await res.json();
@@ -116,7 +117,7 @@ export default function AdminPanel({ isOpen, onClose }) {
 
   const handleStatusUpdate = async (id, newStatus) => {
     try {
-      const res = await fetch(`/api/admin/appointments/${id}`, {
+      const res = await fetch(`${API_BASE_URL}/api/admin/appointments/${id}`, {
         method: 'PATCH',
         headers: {
           'Content-Type': 'application/json',
@@ -141,7 +142,7 @@ export default function AdminPanel({ isOpen, onClose }) {
     setSearching(true);
 
     try {
-      const res = await fetch(`/api/admin/search?q=${encodeURIComponent(searchQuery.trim())}`, {
+      const res = await fetch(`${API_BASE_URL}/api/admin/search?q=${encodeURIComponent(searchQuery.trim())}`, {
         headers: { Authorization: `Bearer ${token}` }
       });
       const data = await res.json();
@@ -159,7 +160,7 @@ export default function AdminPanel({ isOpen, onClose }) {
     setWalkInSubmitting(true);
 
     try {
-      const res = await fetch('/api/admin/appointments', {
+      const res = await fetch(`${API_BASE_URL}/api/admin/appointments`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

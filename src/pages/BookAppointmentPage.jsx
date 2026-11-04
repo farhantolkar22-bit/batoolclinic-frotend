@@ -16,6 +16,7 @@ import {
   ShieldCheck,
   CheckCircle2
 } from 'lucide-react';
+import { API_BASE_URL } from '../config/api';
 
 export default function BookAppointmentPage() {
   const [searchParams] = useSearchParams();
@@ -75,7 +76,7 @@ export default function BookAppointmentPage() {
     setSlotError(null);
     setSelectedSlot(null);
 
-    fetch(`/api/slots?date=${encodeURIComponent(selectedDate)}`)
+    fetch(`${API_BASE_URL}/api/slots?date=${encodeURIComponent(selectedDate)}`)
       .then((res) => res.json())
       .then((data) => {
         setLoadingSlots(false);
@@ -125,7 +126,7 @@ export default function BookAppointmentPage() {
     setSubmitting(true);
 
     try {
-      const res = await fetch('/api/appointments', {
+      const res = await fetch(`${API_BASE_URL}/api/appointments`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
