@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { useSearchParams, Link } from 'react-router-dom';
+import { useSearchParams } from 'react-router-dom';
 import confetti from 'canvas-confetti';
 import { 
   Calendar as CalendarIcon, 
@@ -11,10 +11,13 @@ import {
   AlertCircle, 
   Share2, 
   Download, 
-  RotateCcw,
-  Sparkles,
-  ShieldCheck,
-  CheckCircle2
+  RotateCcw, 
+  Sparkles, 
+  ShieldCheck, 
+  Sun, 
+  Moon, 
+  Send,
+  Mail
 } from 'lucide-react';
 import { API_BASE_URL } from '../config/api';
 
@@ -23,10 +26,7 @@ export default function BookAppointmentPage() {
   const prefillReason = searchParams.get('reason') || '';
 
   const [selectedDate, setSelectedDate] = useState('');
-  const [slotsData, setSlotsData] = useState({ morning: [], evening: [], availableCount: 0 });
-  const [selectedSlot, setSelectedSlot] = useState(null);
-  const [loadingSlots, setLoadingSlots] = useState(false);
-  const [slotError, setSlotError] = useState(null);
+  const [selectedSession, setSelectedSession] = useState('morning'); // 'morning' | 'evening'
 
   // Form fields
   const [formData, setFormData] = useState({
@@ -34,14 +34,15 @@ export default function BookAppointmentPage() {
     phone: '',
     age: '',
     gender: '',
-    reason: prefillReason
+    reason: prefillReason,
+    website_hp: '' // Hidden Honeypot bot protection
   });
 
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState(null);
   const [confirmedAppt, setConfirmedAppt] = useState(null);
 
-  // Default to today or next weekday (or tomorrow if today's OPD has already closed after 8:30 PM)
+  // Default to today or next weekday (if past 8:30 PM OPD close, auto-advance to tomorrow)
   useEffect(() => {
     const now = new Date();
     const hours = now.getHours();
@@ -52,7 +53,7 @@ export default function BookAppointmentPage() {
       now.setDate(now.getDate() + 1);
     }
 
-    // If Sunday (0), move to Monday
+    // If Sunday, move to Monday
     if (now.getDay() === 0) {
       now.setDate(now.getDate() + 1);
     }
@@ -69,37 +70,6 @@ export default function BookAppointmentPage() {
     }
   }, [prefillReason]);
 
-  // Fetch slots whenever selectedDate changes
-  useEffect(() => {
-    if (!selectedDate) return;
-    setLoadingSlots(true);
-    setSlotError(null);
-    setSelectedSlot(null);
-
-    fetch(`${API_BASE_URL}/api/slots?date=${encodeURIComponent(selectedDate)}`)
-      .then((res) => res.json())
-      .then((data) => {
-        setLoadingSlots(false);
-        if (!data.ok) {
-          setSlotError(data.error || 'Could not fetch clinic slots for this date.');
-          return;
-        }
-
-        const morning = data.slots.filter((s) => s.session === 'morning');
-        const evening = data.slots.filter((s) => s.session === 'evening');
-
-        setSlotsData({
-          morning,
-          evening,
-          availableCount: data.availableCount
-        });
-      })
-      .catch(() => {
-        setLoadingSlots(false);
-        setSlotError('Network error loading slots. Please check your connection.');
-      });
-  }, [selectedDate]);
-
   const handleInputChange = (e) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
@@ -109,17 +79,32 @@ export default function BookAppointmentPage() {
     e.preventDefault();
     setSubmitError(null);
 
-    if (!formData.name.trim()) {
-      setSubmitError("Please enter the patient's full name.");
+    // Anti-bot check
+    if (formData.website_hp) {
+      // Bot trapped silently
       return;
     }
+
+    if (!formData.name.trim() || formData.name.trim().length < 2) {
+      setSubmitError("Please enter the patient's full name (at least 2 letters).");
+      return;
+    }
+
     const cleanPhone = formData.phone.replace(/\D/g, '').slice(-10);
     if (!/^[6-9]\d{9}$/.test(cleanPhone)) {
-      setSubmitError('Please enter a valid 10-digit Indian mobile number (starting with 6-9).');
+      setSubmitError('Please enter a valid 10-digit Indian mobile number (starting with 6, 7, 8, or 9).');
       return;
     }
-    if (!selectedSlot) {
-      setSubmitError('Please select an open consultation time slot.');
+
+    if (!selectedDate) {
+      setSubmitError('Please select a consultation date.');
+      return;
+    }
+
+    // Check Sunday
+    const chosenDay = new Date(selectedDate + 'T00:00:00').getDay();
+    if (chosenDay === 0) {
+      setSubmitError('Batool Clinic is closed on Sundays. Please select Monday to Saturday.');
       return;
     }
 
@@ -136,7 +121,8 @@ export default function BookAppointmentPage() {
           gender: formData.gender,
           reason: formData.reason.trim(),
           date: selectedDate,
-          startTime: selectedSlot.start
+          session: selectedSession,
+          website_hp: formData.website_hp
         })
       });
 
@@ -144,184 +130,245 @@ export default function BookAppointmentPage() {
       setSubmitting(false);
 
       if (!result.ok) {
-        setSubmitError(result.error || 'Could not confirm slot. Please select another time.');
-        setSelectedSlot(null);
+        setSubmitError(result.error || 'Failed to submit appointment. Please try again.');
         return;
       }
 
-      setConfirmedAppt(result.appointment);
-      confetti({ particleCount: 90, spread: 70, origin: { y: 0.6 } });
+      setConfirmedAppt({
+        ...result.appointment,
+        whatsAppLinks: result.whatsAppLinks
+      });
+
+      // Celebration confetti
+      try {
+        confetti({
+          particleCount: 80,
+          spread: 70,
+          origin: { y: 0.6 }
+        });
+      } catch {}
     } catch {
       setSubmitting(false);
-      setSubmitError('Server connection error. Please try again.');
+      setSubmitError('Network failure connecting to clinic server. Please check your internet connection.');
     }
-  };
-
-  const handleDownloadCalendar = () => {
-    if (!confirmedAppt) return;
-    const stamp = (d, t) => d.replace(/-/g, '') + 'T' + t.replace(':', '') + '00';
-    const icsContent = [
-      'BEGIN:VCALENDAR',
-      'VERSION:2.0',
-      'PRODID:-//Batool Clinic//Appointment//EN',
-      'BEGIN:VEVENT',
-      `UID:${confirmedAppt.reference}@batoolclinic.com`,
-      `DTSTAMP:${stamp(confirmedAppt.date, '09:00')}`,
-      `DTSTART;TZID=Asia/Kolkata:${stamp(confirmedAppt.date, confirmedAppt.startTime)}`,
-      `DTEND;TZID=Asia/Kolkata:${stamp(confirmedAppt.date, confirmedAppt.endTime)}`,
-      `SUMMARY:Batool Clinic - Token #${confirmedAppt.tokenNumber}`,
-      'LOCATION:Beside Sangeeta Milk Dairy, Gandhi Chowk, Nagothane 402106',
-      `DESCRIPTION:Appointment with Dr. Mohammad Amanulla Rahatwilkar (M.B.B.S.)\\nPatient: ${confirmedAppt.name}\\nReference: ${confirmedAppt.reference}`,
-      'END:VEVENT',
-      'END:VCALENDAR'
-    ].join('\r\n');
-
-    const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.href = url;
-    link.setAttribute('download', `BatoolClinic_${confirmedAppt.reference}.ics`);
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
   };
 
   const resetBookingForm = () => {
     setConfirmedAppt(null);
-    setSelectedSlot(null);
     setFormData({
       name: '',
       phone: '',
       age: '',
       gender: '',
-      reason: ''
+      reason: '',
+      website_hp: ''
     });
   };
 
+  const handleDownloadCalendar = () => {
+    if (!confirmedAppt) return;
+    const sessionLabel = confirmedAppt.session === 'evening' 
+      ? 'Evening OPD (4:00 PM – 8:30 PM)' 
+      : 'Morning OPD (9:30 AM – 2:00 PM)';
+
+    const dStr = confirmedAppt.date.replace(/-/g, '');
+    const startTimeStr = confirmedAppt.session === 'evening' ? '160000' : '093000';
+    const endTimeStr = confirmedAppt.session === 'evening' ? '203000' : '140000';
+
+    const icsData = [
+      'BEGIN:VCALENDAR',
+      'VERSION:2.0',
+      'PRODID:-//Batool Clinic//Appointment System//EN',
+      'BEGIN:VEVENT',
+      `SUMMARY:Batool Clinic Consultation - Dr. M. A. Rahatwilkar`,
+      `DESCRIPTION:Patient: ${confirmedAppt.name}\\nSession: ${sessionLabel}\\nReason: ${confirmedAppt.reason || 'Consultation'}\\nDoctor: Dr. Mohammad Amanulla Rahatwilkar (M.B.B.S.)\\nHelpline: +91 87796 22311`,
+      `LOCATION:Near Apla Bazaar, Beside Sangeeta Milk Dairy, Gandhi Chowk, Nagothane, Raigad 402106`,
+      `DTSTART:${dStr}T${startTimeStr}`,
+      `DTEND:${dStr}T${endTimeStr}`,
+      'STATUS:CONFIRMED',
+      'END:VEVENT',
+      'END:VCALENDAR'
+    ].join('\r\n');
+
+    const blob = new Blob([icsData], { type: 'text/calendar;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.setAttribute('download', `Batool-Clinic-${confirmedAppt.date}.ics`);
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  };
+
+  // Quick symptom pills
+  const quickReasons = [
+    'General Health Checkup',
+    'Cold, Cough & High Fever',
+    'Trauma Wound Care & Suturing',
+    'Diabetes & Blood Sugar Monitoring',
+    'Blood Pressure / Hypertension Check',
+    'Asthma / Breathing Wheezing',
+    'Skin Allergy & Infection Treatment',
+    'First Aid & Accidental Dressing'
+  ];
+
   return (
-    <div className="py-12 md:py-20">
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+    <div className="py-12 md:py-20 bg-clinic-bg min-h-[85vh]">
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
         
         {/* Title Header */}
         <div className="text-center max-w-2xl mx-auto space-y-3">
           <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-clinic-tint text-clinic-primary text-xs font-bold uppercase tracking-wider">
             <Sparkles className="w-3.5 h-3.5 text-clinic-red" />
-            <span>Online Booking &bull; Dr. Rahatwilkar (M.B.B.S.)</span>
+            <span>Direct Appointment Booking &bull; Dr. Rahatwilkar (M.B.B.S.)</span>
           </div>
           <h1 className="text-3xl sm:text-4xl font-serif font-bold text-clinic-dark">
             Book Clinic Consultation
           </h1>
           <p className="text-gray-600 text-sm md:text-base">
-            Select your consultation date and an open 15-minute slot to confirm your appointment.
+            Select your consultation date and preferred OPD session. Your appointment request will be delivered directly to Dr. Rahatwilkar's official phone and email.
           </p>
         </div>
 
-        {/* CONFIRMED VIEW */}
+        {/* =========================================================================
+            CONFIRMED VIEW
+            ========================================================================= */}
         {confirmedAppt ? (
-          <div className="max-w-2xl mx-auto bg-gradient-to-b from-clinic-tint/30 to-white rounded-3xl p-6 sm:p-10 border-2 border-clinic-primary/30 shadow-2xl space-y-6 text-center animate-fade-in">
-            <div className="w-16 h-16 bg-clinic-primary text-white rounded-full mx-auto flex items-center justify-center shadow-md">
+          <div className="max-w-2xl mx-auto bg-gradient-to-b from-clinic-tint/35 to-white rounded-3xl p-6 sm:p-10 border-2 border-clinic-primary/30 shadow-2xl space-y-6 text-center animate-fade-in">
+            <div className="w-16 h-16 bg-clinic-primary text-white rounded-full mx-auto flex items-center justify-center shadow-lg">
               <CheckCircle className="w-8 h-8 text-clinic-tint" />
             </div>
 
             <div className="space-y-1">
               <span className="text-xs font-bold text-clinic-primary uppercase tracking-widest">
-                Appointment Confirmed
+                Appointment Request Confirmed
               </span>
-              <h3 className="text-2xl sm:text-3xl font-serif font-bold text-clinic-dark">
+              <h2 className="text-2xl sm:text-3xl font-serif font-bold text-clinic-dark">
                 Thank You, {confirmedAppt.name}!
-              </h3>
+              </h2>
               <p className="text-sm text-gray-600">
-                Your consultation with Dr. Mohammad Amanulla Rahatwilkar has been booked successfully.
+                Your consultation request with Dr. Mohammad Amanulla Rahatwilkar has been recorded successfully.
               </p>
             </div>
 
             {/* Appointment Details Card */}
             <div className="bg-white rounded-2xl p-5 border border-clinic-light/60 shadow-sm grid grid-cols-1 sm:grid-cols-2 gap-4 text-left">
-              <div className="p-3 bg-clinic-bg rounded-xl">
-                <div className="text-[11px] text-gray-500 font-semibold uppercase">Consultation Date &amp; Time</div>
-                <div className="text-base font-bold text-clinic-primary mt-0.5">
-                  {confirmedAppt.date} &bull; {confirmedAppt.startTime}
+              <div className="p-3.5 bg-clinic-bg rounded-xl space-y-1">
+                <div className="text-[11px] text-gray-500 font-semibold uppercase tracking-wider">
+                  Consultation Date
+                </div>
+                <div className="text-base font-bold text-clinic-primary">
+                  {confirmedAppt.date}
+                </div>
+                <div className="text-xs text-gray-600 font-medium">
+                  {confirmedAppt.session === 'evening' ? 'Evening OPD (4:00 PM – 8:30 PM)' : 'Morning OPD (9:30 AM – 2:00 PM)'}
                 </div>
               </div>
 
-              <div className="p-3 bg-clinic-bg rounded-xl">
-                <div className="text-[11px] text-gray-500 font-semibold uppercase">Patient Information</div>
-                <div className="text-base font-bold text-clinic-dark mt-0.5">
+              <div className="p-3.5 bg-clinic-bg rounded-xl space-y-1">
+                <div className="text-[11px] text-gray-500 font-semibold uppercase tracking-wider">
+                  Patient Information
+                </div>
+                <div className="text-base font-bold text-clinic-dark">
                   {confirmedAppt.name}
                 </div>
-                <div className="text-xs text-gray-500">+91 {confirmedAppt.phone}</div>
+                <div className="text-xs text-gray-600 font-mono">
+                  +91 {confirmedAppt.phone}
+                </div>
               </div>
 
               {confirmedAppt.reason && (
-                <div className="p-3 bg-clinic-bg rounded-xl sm:col-span-2">
-                  <div className="text-[11px] text-gray-500 font-semibold uppercase">Consultation Reason</div>
-                  <div className="text-sm text-gray-800 mt-0.5 font-medium">{confirmedAppt.reason}</div>
+                <div className="p-3.5 bg-clinic-bg rounded-xl sm:col-span-2 space-y-0.5">
+                  <div className="text-[11px] text-gray-500 font-semibold uppercase tracking-wider">
+                    Reason for Consultation
+                  </div>
+                  <div className="text-sm text-gray-800 font-medium">
+                    {confirmedAppt.reason}
+                  </div>
                 </div>
               )}
             </div>
 
-            {/* Instructions */}
-            <div className="text-xs text-gray-700 text-left bg-amber-50 border border-amber-200 p-4 rounded-xl space-y-1.5">
-              <p className="font-bold text-amber-900">Clinic Guidelines for Patient:</p>
-              <ul className="list-disc pl-4 space-y-1 text-amber-800">
-                <li>Please arrive at the clinic <strong>5 minutes before your scheduled time ({confirmedAppt.startTime})</strong>.</li>
-                <li>Mention your name (<strong>{confirmedAppt.name}</strong>) and mobile number at the reception desk.</li>
-                <li>Bring previous medical reports or prescription slips if you have any.</li>
-              </ul>
+            {/* Official Confirmation Dispatch Notice */}
+            <div className="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-left text-xs text-emerald-900 space-y-2">
+              <div className="flex items-center gap-2 font-bold text-emerald-800">
+                <CheckCircle className="w-4 h-4 text-emerald-600 flex-shrink-0" />
+                <span>Appointment Forwarded to Doctor</span>
+              </div>
+              <p className="text-[11px] text-emerald-700 leading-relaxed">
+                An official notification has been dispatched to Dr. Rahatwilkar's email (<strong>dr.mohammed999777@gmail.com</strong>).
+                Please tap below to send the message directly to the clinic's WhatsApp for instant confirmation.
+              </p>
             </div>
 
-            {/* Actions */}
-            <div className="flex flex-col sm:flex-row gap-3 justify-center pt-2">
+            {/* Actions: Primary WhatsApp Button */}
+            <div className="space-y-3 pt-2">
               <a
-                href={`https://wa.me/918779622311?text=${encodeURIComponent(
-                  `*Batool Clinic Appointment Confirmed*\nName: ${confirmedAppt.name}\nPhone: ${confirmedAppt.phone}\nDate: ${confirmedAppt.date} at ${confirmedAppt.startTime}\nDoctor: Dr. Mohammad Amanulla Rahatwilkar`
-                )}`}
+                href={
+                  confirmedAppt.whatsAppLinks?.doctorWhatsAppUrl ||
+                  `https://wa.me/918779622311?text=${encodeURIComponent(
+                    `*Batool Clinic - Appointment Request*\nPatient: ${confirmedAppt.name}\nPhone: +91 ${confirmedAppt.phone}\nDate: ${confirmedAppt.date}\nSession: ${confirmedAppt.session === 'evening' ? 'Evening OPD (4:00 PM – 8:30 PM)' : 'Morning OPD (9:30 AM – 2:00 PM)'}\nReason: ${confirmedAppt.reason || 'General Consultation'}`
+                  )}`
+                }
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-md transition"
+                className="w-full inline-flex items-center justify-center gap-2.5 py-4 px-6 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm sm:text-base shadow-lg hover:shadow-xl transition transform active:scale-[0.99]"
               >
-                <Share2 className="w-4 h-4" />
-                <span>Confirm on WhatsApp (+91 87796 22311)</span>
+                <Share2 className="w-5 h-5" />
+                <span>Send to Doctor on WhatsApp (+91 87796 22311)</span>
               </a>
 
-              <button
-                onClick={handleDownloadCalendar}
-                className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-white border border-gray-300 hover:bg-gray-50 text-gray-800 font-bold text-sm shadow-sm transition"
-              >
-                <Download className="w-4 h-4 text-clinic-primary" />
-                <span>Add to Calendar</span>
-              </button>
+              <div className="flex flex-col sm:flex-row gap-2 justify-center pt-1">
+                <button
+                  onClick={handleDownloadCalendar}
+                  className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-white border border-gray-300 hover:bg-gray-50 text-gray-700 font-semibold text-xs transition"
+                >
+                  <Download className="w-4 h-4 text-clinic-primary" />
+                  <span>Add to Calendar</span>
+                </button>
+
+                <button
+                  onClick={resetBookingForm}
+                  className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-clinic-tint/60 hover:bg-clinic-tint text-clinic-dark font-semibold text-xs transition"
+                >
+                  <RotateCcw className="w-3.5 h-3.5" />
+                  <span>Book Another Appointment</span>
+                </button>
+              </div>
             </div>
 
-            <div className="pt-2">
-              <button
-                onClick={resetBookingForm}
-                className="inline-flex items-center gap-1.5 text-xs text-clinic-primary hover:underline font-semibold"
-              >
-                <RotateCcw className="w-3.5 h-3.5" />
-                <span>Book Another Appointment</span>
-              </button>
+            {/* Clinic Address Reminder */}
+            <div className="text-[11px] text-gray-500 pt-2 border-t border-gray-100 text-center">
+              Batool Clinic &bull; Near Apla Bazaar, Beside Sangeeta Milk Dairy, Gandhi Chowk, Nagothane &bull; Phone: +91 87796 22311
             </div>
           </div>
         ) : (
-          /* MAIN FORM */
+          /* =========================================================================
+              MAIN APPOINTMENT BOOKING FORM
+              ========================================================================= */
           <div className="bg-white rounded-3xl p-6 sm:p-10 border border-gray-200/90 shadow-xl space-y-8">
             <form onSubmit={handleFormSubmit} className="space-y-8">
               
+              {/* HIDDEN HONEYPOT FIELD (Spam Bot Trap) */}
+              <input
+                type="text"
+                name="website_hp"
+                value={formData.website_hp}
+                onChange={handleInputChange}
+                style={{ display: 'none' }}
+                tabIndex={-1}
+                autoComplete="off"
+              />
+
               {/* STEP 1: DATE PICKER */}
               <div className="space-y-3">
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-2.5">
-                    <span className="w-7 h-7 rounded-full bg-clinic-primary text-white text-xs font-bold flex items-center justify-center">
-                      1
-                    </span>
-                    <h2 className="text-base sm:text-lg font-bold text-clinic-dark">
-                      Select Appointment Date
-                    </h2>
-                  </div>
-                  <span className="text-xs text-gray-500 font-medium hidden sm:inline">
-                    Advance booking up to 30 days
+                <div className="flex items-center gap-2.5">
+                  <span className="w-7 h-7 rounded-full bg-clinic-primary text-white text-xs font-bold flex items-center justify-center">
+                    1
                   </span>
+                  <h2 className="text-base sm:text-lg font-bold text-clinic-dark">
+                    Select Consultation Date
+                  </h2>
                 </div>
 
                 <div className="flex flex-col sm:flex-row items-center gap-4">
@@ -331,135 +378,100 @@ export default function BookAppointmentPage() {
                       value={selectedDate}
                       min={new Date().toISOString().slice(0, 10)}
                       onChange={(e) => setSelectedDate(e.target.value)}
-                      className="w-full pl-10 pr-4 py-3 bg-gray-50 border border-gray-300 rounded-xl font-medium text-sm text-clinic-dark focus:bg-white focus:ring-2 focus:ring-clinic-primary outline-none transition cursor-pointer"
+                      required
+                      className="w-full px-4 py-3 bg-clinic-bg border border-gray-300 rounded-xl text-sm font-bold text-clinic-dark focus:bg-white focus:ring-2 focus:ring-clinic-primary outline-none transition"
                     />
-                    <CalendarIcon className="w-4 h-4 text-clinic-primary absolute left-3.5 top-3.5 pointer-events-none" />
+                    <CalendarIcon className="w-4 h-4 text-clinic-primary absolute right-3.5 top-3.5 pointer-events-none" />
                   </div>
-
-                  <div className="text-xs text-gray-500 flex items-center gap-1.5">
-                    <ShieldCheck className="w-4 h-4 text-clinic-primary" />
-                    <span>Sundays are closed. Morning &amp; Evening sessions run Monday through Saturday.</span>
-                  </div>
+                  
+                  <span className="text-xs text-gray-500">
+                    OPD open Mon – Sat &bull; <strong className="text-rose-600">Sunday Closed</strong>
+                  </span>
                 </div>
               </div>
 
-              {/* STEP 2: TIME SLOTS */}
-              <div className="space-y-3">
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-2.5">
-                    <span className="w-7 h-7 rounded-full bg-clinic-primary text-white text-xs font-bold flex items-center justify-center">
-                      2
-                    </span>
-                    <h2 className="text-base sm:text-lg font-bold text-clinic-dark">
-                      Choose Consultation Slot
-                    </h2>
-                  </div>
-                  {slotsData.availableCount > 0 ? (
-                    <span className="text-xs bg-emerald-100 text-emerald-800 font-bold px-2.5 py-0.5 rounded-full">
-                      {slotsData.availableCount} Open Slots
-                    </span>
-                  ) : (
-                    <span className="text-xs bg-amber-100 text-amber-800 font-bold px-2.5 py-0.5 rounded-full">
-                      0 Open Slots (Select another date)
-                    </span>
-                  )}
+              {/* STEP 2: CHOOSE SESSION (MORNING OR EVENING) */}
+              <div className="space-y-3 pt-2 border-t border-gray-100">
+                <div className="flex items-center gap-2.5">
+                  <span className="w-7 h-7 rounded-full bg-clinic-primary text-white text-xs font-bold flex items-center justify-center">
+                    2
+                  </span>
+                  <h2 className="text-base sm:text-lg font-bold text-clinic-dark">
+                    Choose OPD Consultation Session
+                  </h2>
                 </div>
 
-                {loadingSlots ? (
-                  <div className="py-8 text-center text-sm text-gray-500 flex items-center justify-center gap-2">
-                    <div className="w-4 h-4 border-2 border-clinic-primary border-t-transparent rounded-full animate-spin" />
-                    <span>Fetching live availability for {selectedDate}...</span>
-                  </div>
-                ) : slotError ? (
-                  <div className="p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-sm flex items-center gap-2">
-                    <AlertCircle className="w-5 h-5 flex-shrink-0" />
-                    <span>{slotError}</span>
-                  </div>
-                ) : (
-                  <div className="space-y-6 pt-2">
-                    
-                    {/* Morning Session */}
-                    <div className="bg-clinic-bg rounded-2xl p-4 sm:p-5 border border-gray-200 space-y-3">
-                      <div className="flex items-center justify-between pb-2 border-b border-gray-200">
-                        <div className="flex items-center gap-2 text-sm font-bold text-clinic-dark">
-                          <span className="w-2.5 h-2.5 rounded-full bg-amber-500" />
-                          <span>Morning Session (9:30 AM – 2:00 PM)</span>
-                        </div>
-                        <span className="text-xs text-gray-500">18 Slots &bull; 15 mins</span>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
+                  {/* Morning Session Option */}
+                  <label
+                    className={`cursor-pointer rounded-2xl p-4 sm:p-5 border-2 transition-all flex items-start gap-4 ${
+                      selectedSession === 'morning'
+                        ? 'border-clinic-primary bg-clinic-tint/40 shadow-md ring-2 ring-clinic-primary/20'
+                        : 'border-gray-200 hover:border-clinic-light/80 bg-clinic-bg/40'
+                    }`}
+                  >
+                    <input
+                      type="radio"
+                      name="session"
+                      value="morning"
+                      checked={selectedSession === 'morning'}
+                      onChange={() => setSelectedSession('morning')}
+                      className="mt-1 text-clinic-primary focus:ring-clinic-primary"
+                    />
+                    <div className="space-y-1">
+                      <div className="flex items-center gap-2">
+                        <Sun className="w-4 h-4 text-amber-500" />
+                        <span className="font-bold text-clinic-dark text-sm sm:text-base">Morning OPD</span>
                       </div>
-
-                      <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-2">
-                        {slotsData.morning.map((slot) => {
-                          const isSelected = selectedSlot?.start === slot.start;
-                          return (
-                            <button
-                              type="button"
-                              key={slot.start}
-                              disabled={!slot.available}
-                              onClick={() => setSelectedSlot(slot)}
-                              className={`py-2 px-1 text-xs font-bold rounded-lg transition-all text-center ${
-                                isSelected
-                                  ? 'bg-clinic-primary text-white shadow-md ring-2 ring-clinic-primary ring-offset-1'
-                                  : slot.available
-                                  ? 'bg-white text-clinic-dark hover:bg-clinic-tint hover:border-clinic-primary border border-gray-200 shadow-sm'
-                                  : 'bg-gray-100 text-gray-400 cursor-not-allowed line-through'
-                              }`}
-                              title={slot.available ? 'Click to select' : slot.reason || 'Booked'}
-                            >
-                              {slot.label}
-                            </button>
-                          );
-                        })}
+                      <div className="text-xs font-bold text-clinic-primary font-mono">
+                        9:30 AM – 2:00 PM
                       </div>
+                      <p className="text-[11px] text-gray-500 pt-0.5">
+                        Consultations for general fever, diagnostic checkups &amp; routine medicine.
+                      </p>
                     </div>
+                  </label>
 
-                    {/* Lunch Break Notice */}
-                    <div className="bg-amber-50 border border-amber-200/80 rounded-xl p-3 flex items-center justify-center gap-2 text-xs font-semibold text-amber-900">
-                      <Clock className="w-4 h-4 text-amber-700" />
-                      <span>Clinic Closed for Lunch Break: 2:00 PM – 4:00 PM (No slots)</span>
-                    </div>
-
-                    {/* Evening Session */}
-                    <div className="bg-clinic-bg rounded-2xl p-4 sm:p-5 border border-gray-200 space-y-3">
-                      <div className="flex items-center justify-between pb-2 border-b border-gray-200">
-                        <div className="flex items-center gap-2 text-sm font-bold text-clinic-dark">
-                          <span className="w-2.5 h-2.5 rounded-full bg-clinic-primary" />
-                          <span>Evening Session (4:00 PM – 8:30 PM)</span>
-                        </div>
-                        <span className="text-xs text-gray-500">18 Slots &bull; 15 mins</span>
+                  {/* Evening Session Option */}
+                  <label
+                    className={`cursor-pointer rounded-2xl p-4 sm:p-5 border-2 transition-all flex items-start gap-4 ${
+                      selectedSession === 'evening'
+                        ? 'border-clinic-primary bg-clinic-tint/40 shadow-md ring-2 ring-clinic-primary/20'
+                        : 'border-gray-200 hover:border-clinic-light/80 bg-clinic-bg/40'
+                    }`}
+                  >
+                    <input
+                      type="radio"
+                      name="session"
+                      value="evening"
+                      checked={selectedSession === 'evening'}
+                      onChange={() => setSelectedSession('evening')}
+                      className="mt-1 text-clinic-primary focus:ring-clinic-primary"
+                    />
+                    <div className="space-y-1">
+                      <div className="flex items-center gap-2">
+                        <Moon className="w-4 h-4 text-clinic-primary" />
+                        <span className="font-bold text-clinic-dark text-sm sm:text-base">Evening OPD</span>
                       </div>
-
-                      <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-2">
-                        {slotsData.evening.map((slot) => {
-                          const isSelected = selectedSlot?.start === slot.start;
-                          return (
-                            <button
-                              type="button"
-                              key={slot.start}
-                              disabled={!slot.available}
-                              onClick={() => setSelectedSlot(slot)}
-                              className={`py-2 px-1 text-xs font-bold rounded-lg transition-all text-center ${
-                                isSelected
-                                  ? 'bg-clinic-primary text-white shadow-md ring-2 ring-clinic-primary ring-offset-1'
-                                  : slot.available
-                                  ? 'bg-white text-clinic-dark hover:bg-clinic-tint hover:border-clinic-primary border border-gray-200 shadow-sm'
-                                  : 'bg-gray-100 text-gray-400 cursor-not-allowed line-through'
-                              }`}
-                              title={slot.available ? 'Click to select' : slot.reason || 'Booked'}
-                            >
-                              {slot.label}
-                            </button>
-                          );
-                        })}
+                      <div className="text-xs font-bold text-clinic-primary font-mono">
+                        4:00 PM – 8:30 PM
                       </div>
+                      <p className="text-[11px] text-gray-500 pt-0.5">
+                        After-work consultations, wound dressings, diabetes review &amp; chronic care.
+                      </p>
                     </div>
+                  </label>
+                </div>
 
-                  </div>
-                )}
+                {/* Lunch break advisory */}
+                <div className="p-3 bg-amber-50/80 rounded-xl border border-amber-200/60 text-xs text-amber-900 flex items-center gap-2">
+                  <Clock className="w-4 h-4 text-amber-700 flex-shrink-0" />
+                  <span>Note: Clinic is closed for lunch break between 2:00 PM and 4:00 PM.</span>
+                </div>
               </div>
 
-              {/* STEP 3: PATIENT DETAILS */}
-              <div className="space-y-4 pt-2">
+              {/* STEP 3: PATIENT INFORMATION */}
+              <div className="space-y-4 pt-2 border-t border-gray-100">
                 <div className="flex items-center gap-2.5">
                   <span className="w-7 h-7 rounded-full bg-clinic-primary text-white text-xs font-bold flex items-center justify-center">
                     3
@@ -481,12 +493,12 @@ export default function BookAppointmentPage() {
                         name="name"
                         value={formData.name}
                         onChange={handleInputChange}
-                        placeholder="e.g. Ayesha Khan"
+                        placeholder="e.g. Ramesh Patil"
                         maxLength={80}
                         required
-                        className="w-full pl-9 pr-3.5 py-2.5 bg-gray-50 border border-gray-300 rounded-xl text-sm focus:bg-white focus:ring-2 focus:ring-clinic-primary outline-none"
+                        className="w-full pl-9 pr-3.5 py-3 bg-clinic-bg border border-gray-300 rounded-xl text-sm focus:bg-white focus:ring-2 focus:ring-clinic-primary outline-none"
                       />
-                      <User className="w-4 h-4 text-gray-400 absolute left-3 top-3" />
+                      <User className="w-4 h-4 text-gray-400 absolute left-3 top-3.5" />
                     </div>
                   </div>
 
@@ -501,12 +513,12 @@ export default function BookAppointmentPage() {
                         name="phone"
                         value={formData.phone}
                         onChange={handleInputChange}
-                        placeholder="e.g. 8779622311"
+                        placeholder="e.g. 9876543210"
                         maxLength={15}
                         required
-                        className="w-full pl-9 pr-3.5 py-2.5 bg-gray-50 border border-gray-300 rounded-xl text-sm focus:bg-white focus:ring-2 focus:ring-clinic-primary outline-none"
+                        className="w-full pl-9 pr-3.5 py-3 bg-clinic-bg border border-gray-300 rounded-xl text-sm focus:bg-white focus:ring-2 focus:ring-clinic-primary outline-none font-mono"
                       />
-                      <Phone className="w-4 h-4 text-gray-400 absolute left-3 top-3" />
+                      <Phone className="w-4 h-4 text-gray-400 absolute left-3 top-3.5" />
                     </div>
                   </div>
 
@@ -522,8 +534,8 @@ export default function BookAppointmentPage() {
                       max={120}
                       value={formData.age}
                       onChange={handleInputChange}
-                      placeholder="e.g. 28"
-                      className="w-full px-3.5 py-2.5 bg-gray-50 border border-gray-300 rounded-xl text-sm focus:bg-white focus:ring-2 focus:ring-clinic-primary outline-none"
+                      placeholder="e.g. 35"
+                      className="w-full px-3.5 py-3 bg-clinic-bg border border-gray-300 rounded-xl text-sm focus:bg-white focus:ring-2 focus:ring-clinic-primary outline-none"
                     />
                   </div>
 
@@ -536,60 +548,65 @@ export default function BookAppointmentPage() {
                       name="gender"
                       value={formData.gender}
                       onChange={handleInputChange}
-                      className="w-full px-3.5 py-2.5 bg-gray-50 border border-gray-300 rounded-xl text-sm focus:bg-white focus:ring-2 focus:ring-clinic-primary outline-none cursor-pointer"
+                      className="w-full px-3.5 py-3 bg-clinic-bg border border-gray-300 rounded-xl text-sm focus:bg-white focus:ring-2 focus:ring-clinic-primary outline-none"
                     >
-                      <option value="">Prefer not to state</option>
+                      <option value="">Select Gender</option>
                       <option value="male">Male</option>
                       <option value="female">Female</option>
                       <option value="other">Other</option>
                     </select>
                   </div>
-
-                  {/* Reason */}
-                  <div className="sm:col-span-2 space-y-1">
-                    <label className="text-xs font-bold text-gray-700">
-                      Reason for Consultation / Health Problem <span className="text-gray-400 font-normal">(Optional)</span>
-                    </label>
-                    <div className="relative">
-                      <textarea
-                        name="reason"
-                        value={formData.reason}
-                        onChange={handleInputChange}
-                        rows={2}
-                        maxLength={300}
-                        placeholder="e.g. Fever since 2 days, body ache, dressing or BP check"
-                        className="w-full pl-9 pr-3.5 py-2.5 bg-gray-50 border border-gray-300 rounded-xl text-sm focus:bg-white focus:ring-2 focus:ring-clinic-primary outline-none resize-none"
-                      />
-                      <MessageSquare className="w-4 h-4 text-gray-400 absolute left-3 top-3.5" />
-                    </div>
-                  </div>
                 </div>
 
+                {/* Chief Complaint / Reason */}
+                <div className="space-y-2">
+                  <div className="flex justify-between items-center">
+                    <label className="text-xs font-bold text-gray-700">
+                      Health Concern / Reason for Consultation <span className="text-clinic-red">*</span>
+                    </label>
+                    <span className="text-[11px] text-gray-400">{formData.reason.length}/300</span>
+                  </div>
+
+                  <div className="relative">
+                    <textarea
+                      name="reason"
+                      rows={3}
+                      value={formData.reason}
+                      onChange={handleInputChange}
+                      placeholder="Describe your symptoms or procedure (e.g. High fever for 2 days, trauma cut needing stitches, blood pressure check)..."
+                      maxLength={300}
+                      required
+                      className="w-full pl-9 pr-3.5 py-2.5 bg-clinic-bg border border-gray-300 rounded-xl text-sm focus:bg-white focus:ring-2 focus:ring-clinic-primary outline-none resize-none"
+                    />
+                    <MessageSquare className="w-4 h-4 text-gray-400 absolute left-3 top-3" />
+                  </div>
+
+                  {/* Quick Reason Click Pills */}
+                  <div className="flex flex-wrap gap-1.5 pt-1">
+                    {quickReasons.map((qr) => (
+                      <button
+                        type="button"
+                        key={qr}
+                        onClick={() => setFormData((prev) => ({ ...prev, reason: qr }))}
+                        className="text-[11px] px-2.5 py-1 rounded-lg bg-clinic-tint/60 hover:bg-clinic-tint text-clinic-dark font-medium transition"
+                      >
+                        + {qr}
+                      </button>
+                    ))}
+                  </div>
+                </div>
               </div>
 
-              {/* Selected Slot Summary Strip */}
-              {selectedSlot && (
-                <div className="p-4 rounded-xl bg-clinic-tint/60 border border-clinic-light/60 flex flex-wrap items-center justify-between gap-3 text-sm">
-                  <div className="flex items-center gap-2">
-                    <Clock className="w-4 h-4 text-clinic-primary" />
-                    <span>Booking for <strong>{selectedDate}</strong> at <strong className="text-clinic-dark font-serif text-base">{selectedSlot.label}</strong></span>
-                  </div>
-                  <span className="text-xs font-bold text-clinic-primary bg-white px-2.5 py-1 rounded-full border border-clinic-light">
-                    15 Min Consultation
-                  </span>
-                </div>
-              )}
-
-              {/* Error Box */}
+              {/* Error Display */}
               {submitError && (
-                <div className="p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-sm flex items-center gap-2">
-                  <AlertCircle className="w-5 h-5 flex-shrink-0" />
+                <div className="p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs sm:text-sm flex items-center gap-2.5">
+                  <AlertCircle className="w-5 h-5 flex-shrink-0 text-rose-600" />
                   <span>{submitError}</span>
                 </div>
               )}
 
               {/* Submit Button */}
-              <div>
+              <div className="pt-2">
                 <button
                   type="submit"
                   disabled={submitting}
@@ -598,17 +615,24 @@ export default function BookAppointmentPage() {
                   {submitting ? (
                     <>
                       <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" />
-                      <span>Confirming Appointment...</span>
+                      <span>Transmitting Appointment Details...</span>
                     </>
                   ) : (
                     <>
-                      <CheckCircle className="w-5 h-5 text-clinic-tint" />
-                      <span>Confirm Appointment Booking</span>
+                      <Send className="w-5 h-5 text-clinic-tint" />
+                      <span>Confirm Appointment Request</span>
                     </>
                   )}
                 </button>
-                <div className="text-center text-xs text-gray-500 mt-3">
-                  <span>Free online appointment reservation &bull; Pay consultation fee directly at the clinic</span>
+
+                <div className="flex flex-col sm:flex-row items-center justify-between text-xs text-gray-500 mt-3 px-1 gap-1">
+                  <span className="flex items-center gap-1">
+                    <ShieldCheck className="w-3.5 h-3.5 text-clinic-primary" />
+                    <span>Free online reservation &bull; Pay consultation fee at clinic</span>
+                  </span>
+                  <span className="text-[11px] text-gray-400">
+                    Details sent to doctor's WhatsApp &amp; Email
+                  </span>
                 </div>
               </div>
 
@@ -620,4 +644,3 @@ export default function BookAppointmentPage() {
     </div>
   );
 }
-

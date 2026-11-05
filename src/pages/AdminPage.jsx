@@ -24,11 +24,20 @@ import {
 import { API_BASE_URL } from '../config/api';
 
 export default function AdminPage() {
-  const [token, setToken] = useState(() => localStorage.getItem('batool_admin_token') || '');
+  // Always require password to open - never auto-open directly!
+  const [token, setToken] = useState('');
   const [emailInput, setEmailInput] = useState('dr.mohammed999777@gmail.com');
   const [passwordInput, setPasswordInput] = useState('');
   const [loginError, setLoginError] = useState(null);
   const [loginLoading, setLoginLoading] = useState(false);
+
+  // Clear any cached tokens on initial mount so password is always required
+  useEffect(() => {
+    try {
+      localStorage.removeItem('batool_admin_token');
+      sessionStorage.removeItem('batool_admin_token');
+    } catch {}
+  }, []);
 
   // Dashboard states
   const [selectedDate, setSelectedDate] = useState(() => new Date().toISOString().slice(0, 10));
@@ -45,7 +54,7 @@ export default function AdminPage() {
 
   // Walk-in modal
   const [showWalkInModal, setShowWalkInModal] = useState(false);
-  const [walkInData, setWalkInData] = useState({ name: '', phone: '', startTime: '09:30', reason: '' });
+  const [walkInData, setWalkInData] = useState({ name: '', phone: '', session: 'morning', reason: '' });
   const [walkInSubmitting, setWalkInSubmitting] = useState(false);
 
   // Status Filter
@@ -77,7 +86,6 @@ export default function AdminPage() {
       }
 
       setToken(data.token);
-      localStorage.setItem('batool_admin_token', data.token);
       setPasswordInput('');
     } catch {
       setLoginLoading(false);
@@ -87,7 +95,10 @@ export default function AdminPage() {
 
   const handleLogout = () => {
     setToken('');
-    localStorage.removeItem('batool_admin_token');
+    try {
+      localStorage.removeItem('batool_admin_token');
+      sessionStorage.removeItem('batool_admin_token');
+    } catch {}
     setAppointments([]);
   };
 
@@ -185,7 +196,7 @@ export default function AdminPage() {
       }
 
       setShowWalkInModal(false);
-      setWalkInData({ name: '', phone: '', startTime: '09:30', reason: '' });
+      setWalkInData({ name: '', phone: '', session: 'morning', reason: '' });
       loadAppointments();
     } catch {
       setWalkInSubmitting(false);
@@ -231,10 +242,7 @@ export default function AdminPage() {
             </div>
 
             <div className="space-y-1.5">
-              <div className="flex justify-between items-center">
-                <label className="text-xs font-bold text-gray-700 block">Password</label>
-                <span className="text-[10px] text-gray-400 font-mono">default: batoolclinic</span>
-              </div>
+              <label className="text-xs font-bold text-gray-700 block">Doctor Password</label>
               <input
                 type="password"
                 placeholder="Enter password"
@@ -404,9 +412,9 @@ export default function AdminPage() {
             </div>
 
             <div className="bg-white p-4 rounded-2xl border border-gray-200 shadow-sm col-span-2 sm:col-span-1">
-              <div className="text-[11px] text-amber-700 font-bold uppercase tracking-wider">Free Slots Left</div>
+              <div className="text-[11px] text-amber-700 font-bold uppercase tracking-wider">In Queue</div>
               <div className="text-2xl sm:text-3xl font-serif font-bold text-amber-700 mt-1">
-                {freeSlots} <span className="text-xs font-normal text-gray-400">/ 36</span>
+                {counts.booked}
               </div>
             </div>
           </div>
@@ -504,7 +512,7 @@ export default function AdminPage() {
                 <thead className="bg-clinic-bg text-gray-500 uppercase font-bold text-[10px] tracking-wider border-b border-gray-200">
                   <tr>
                     <th className="py-3 px-4">#</th>
-                    <th className="py-3 px-4">Time Slot</th>
+                    <th className="py-3 px-4">OPD Session</th>
                     <th className="py-3 px-4">Patient Details</th>
                     <th className="py-3 px-4">Consultation Note</th>
                     <th className="py-3 px-4">Status</th>
@@ -535,9 +543,14 @@ export default function AdminPage() {
                           </span>
                         </td>
 
-                        {/* Time */}
+                        {/* Session / Time */}
                         <td className="py-3.5 px-4">
-                          <div className="font-bold text-clinic-dark text-sm">{appt.timeLabel}</div>
+                          <div className="font-bold text-clinic-dark text-xs uppercase tracking-wider">
+                            {appt.session === 'evening' ? 'Evening OPD' : 'Morning OPD'}
+                          </div>
+                          <div className="text-[11px] text-gray-500 font-mono">
+                            {appt.session === 'evening' ? '4:00 PM – 8:30 PM' : '9:30 AM – 2:00 PM'}
+                          </div>
                         </td>
 
                         {/* Patient Info */}
@@ -674,15 +687,15 @@ export default function AdminPage() {
               </div>
 
               <div>
-                <label className="font-bold text-gray-700 block mb-1">Consultation Time *</label>
-                <input
-                  type="text"
-                  required
-                  value={walkInData.startTime}
-                  onChange={(e) => setWalkInData({ ...walkInData, startTime: e.target.value })}
-                  className="w-full px-3.5 py-2.5 border border-gray-300 rounded-xl outline-none font-mono focus:ring-2 focus:ring-clinic-primary"
-                  placeholder="e.g. 10:00 or 17:15"
-                />
+                <label className="font-bold text-gray-700 block mb-1">OPD Session *</label>
+                <select
+                  value={walkInData.session || 'morning'}
+                  onChange={(e) => setWalkInData({ ...walkInData, session: e.target.value })}
+                  className="w-full px-3.5 py-2.5 border border-gray-300 rounded-xl outline-none focus:ring-2 focus:ring-clinic-primary bg-white"
+                >
+                  <option value="morning">Morning OPD (9:30 AM – 2:00 PM)</option>
+                  <option value="evening">Evening OPD (4:00 PM – 8:30 PM)</option>
+                </select>
               </div>
 
               <div>

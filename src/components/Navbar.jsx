@@ -30,18 +30,10 @@ export default function Navbar() {
             </span>
           </div>
           <div className="flex items-center gap-3">
-            <span className="hidden sm:inline text-gray-300 flex items-center gap-1">
+            <span className="text-gray-300 flex items-center gap-1">
               <MapPin className="w-3 h-3 text-clinic-light" />
               <span>Gandhi Chowk, Nagothane</span>
             </span>
-            <Link
-              to="/admin"
-              className="text-clinic-tint hover:text-white transition flex items-center gap-1 underline underline-offset-2 ml-2"
-              title="Doctor & Staff Portal"
-            >
-              <ShieldCheck className="w-3.5 h-3.5" />
-              <span>Doctor Portal</span>
-            </Link>
           </div>
         </div>
       </div>
@@ -147,15 +139,6 @@ export default function Navbar() {
               <Phone className="w-4 h-4 text-clinic-red" />
               <span>Call Helpline: +91 87796 22311</span>
             </a>
-
-            <Link
-              to="/admin"
-              onClick={() => setMobileMenuOpen(false)}
-              className="flex items-center justify-center gap-1.5 py-2.5 text-sm font-bold text-clinic-dark bg-gray-100 hover:bg-gray-200 rounded-xl"
-            >
-              <ShieldCheck className="w-4 h-4 text-clinic-primary" />
-              <span>Doctor Portal Login</span>
-            </Link>
           </div>
         </div>
       )}
