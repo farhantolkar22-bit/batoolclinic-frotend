@@ -1,6 +1,6 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
-import { Phone, Mail, MapPin, ShieldCheck, Heart } from 'lucide-react';
+import Link from 'next/link';
+import { Phone, Mail, MapPin, ShieldCheck } from 'lucide-react';
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
@@ -45,12 +45,12 @@ export default function Footer() {
               Navigation
             </h4>
             <ul className="space-y-1.5">
-              <li><Link to="/" className="hover:text-clinic-tint transition">Home</Link></li>
-              <li><Link to="/about" className="hover:text-clinic-tint transition">About Doctor</Link></li>
-              <li><Link to="/specialties" className="hover:text-clinic-tint transition">Specialities</Link></li>
-              <li><Link to="/book" className="hover:text-clinic-tint transition font-bold text-clinic-tint">Book Appointment</Link></li>
-              <li><Link to="/contact" className="hover:text-clinic-tint transition">Contact &amp; Timings</Link></li>
-              <li><Link to="/admin" className="hover:text-clinic-tint transition">Doctor Portal</Link></li>
+              <li><Link href="/" className="hover:text-clinic-tint transition">Home</Link></li>
+              <li><Link href="/about" className="hover:text-clinic-tint transition">About Doctor</Link></li>
+              <li><Link href="/specialties" className="hover:text-clinic-tint transition">Specialities</Link></li>
+              <li><Link href="/book" className="hover:text-clinic-tint transition font-bold text-clinic-tint">Book Appointment</Link></li>
+              <li><Link href="/contact" className="hover:text-clinic-tint transition">Contact &amp; Timings</Link></li>
+              <li><Link href="/admin" className="hover:text-clinic-tint transition">Doctor Portal</Link></li>
             </ul>
           </div>
 
@@ -92,7 +92,7 @@ export default function Footer() {
 
             <div className="pt-2">
               <Link
-                to="/admin"
+                href="/admin"
                 className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-clinic-tint transition text-[11px] font-semibold"
               >
                 <ShieldCheck className="w-3.5 h-3.5" />
@@ -100,19 +100,17 @@ export default function Footer() {
               </Link>
             </div>
           </div>
-
         </div>
 
-        {/* Disclaimer & Copyright */}
-        <div className="pt-8 border-t border-white/10 text-center space-y-2 text-[11px] text-gray-400">
-          <p>
-            Disclaimer: Batool Clinic website is an appointment booking and patient care portal. It does not replace emergency room critical care. In critical life-threatening conditions, please visit the nearest hospital casualty emergency immediately.
-          </p>
-          <p>
-            &copy; {currentYear} Batool Clinic, Nagothane. All Rights Reserved. &bull; Dr. Mohammad Amanulla Rahatwilkar (M.B.B.S.)
+        {/* Bottom bar */}
+        <div className="border-t border-clinic-primary/50 pt-6 flex flex-col sm:flex-row justify-between items-center text-xs text-gray-400 gap-3">
+          <p>&copy; {currentYear} Batool Clinic, Nagothane. All rights reserved.</p>
+          <p className="flex items-center gap-1">
+            <span>Official Healthcare Portal</span>
+            <span>&bull;</span>
+            <span className="text-clinic-tint">Dr. Mohammad Amanulla Rahatwilkar (M.B.B.S.)</span>
           </p>
         </div>
-
       </div>
     </footer>
   );

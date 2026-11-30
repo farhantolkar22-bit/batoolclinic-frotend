@@ -1,5 +1,7 @@
-import React, { useState, useEffect } from 'react';
-import { useSearchParams } from 'react-router-dom';
+'use client';
+
+import React, { useState, useEffect, Suspense } from 'react';
+import { useSearchParams } from 'next/navigation';
 import confetti from 'canvas-confetti';
 import { 
   Calendar as CalendarIcon, 
@@ -16,14 +18,13 @@ import {
   ShieldCheck, 
   Sun, 
   Moon, 
-  Send,
-  Mail
+  Send 
 } from 'lucide-react';
-import { API_BASE_URL } from '../config/api';
+import { clinicApi } from '../../lib/api';
 
-export default function BookAppointmentPage() {
-  const [searchParams] = useSearchParams();
-  const prefillReason = searchParams.get('reason') || '';
+function BookingContent() {
+  const searchParams = useSearchParams();
+  const prefillReason = searchParams ? (searchParams.get('reason') || '') : '';
 
   const [selectedDate, setSelectedDate] = useState('');
   const [selectedSession, setSelectedSession] = useState('morning'); // 'morning' | 'evening'
@@ -35,7 +36,7 @@ export default function BookAppointmentPage() {
     age: '',
     gender: '',
     reason: prefillReason,
-    website_hp: '' // Hidden Honeypot bot protection
+    website_hp: '', // Hidden Honeypot bot protection
   });
 
   const [submitting, setSubmitting] = useState(false);
@@ -81,7 +82,6 @@ export default function BookAppointmentPage() {
 
     // Anti-bot check
     if (formData.website_hp) {
-      // Bot trapped silently
       return;
     }
 
@@ -111,22 +111,17 @@ export default function BookAppointmentPage() {
     setSubmitting(true);
 
     try {
-      const res = await fetch(`${API_BASE_URL}/api/appointments`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          name: formData.name.trim(),
-          phone: cleanPhone,
-          age: formData.age ? Number(formData.age) : null,
-          gender: formData.gender,
-          reason: formData.reason.trim(),
-          date: selectedDate,
-          session: selectedSession,
-          website_hp: formData.website_hp
-        })
+      const result = await clinicApi.createAppointment({
+        name: formData.name.trim(),
+        phone: cleanPhone,
+        age: formData.age ? Number(formData.age) : null,
+        gender: formData.gender,
+        reason: formData.reason.trim(),
+        date: selectedDate,
+        session: selectedSession,
+        website_hp: formData.website_hp,
       });
 
-      const result = await res.json();
       setSubmitting(false);
 
       if (!result.ok) {
@@ -136,7 +131,7 @@ export default function BookAppointmentPage() {
 
       setConfirmedAppt({
         ...result.appointment,
-        whatsAppLinks: result.whatsAppLinks
+        whatsAppLinks: result.whatsAppLinks,
       });
 
       // Celebration confetti
@@ -144,12 +139,12 @@ export default function BookAppointmentPage() {
         confetti({
           particleCount: 80,
           spread: 70,
-          origin: { y: 0.6 }
+          origin: { y: 0.6 },
         });
       } catch {}
-    } catch {
+    } catch (err) {
       setSubmitting(false);
-      setSubmitError('Network failure connecting to clinic server. Please check your internet connection.');
+      setSubmitError(err?.error || 'Network failure connecting to clinic server. Please check your internet connection.');
     }
   };
 
@@ -161,15 +156,16 @@ export default function BookAppointmentPage() {
       age: '',
       gender: '',
       reason: '',
-      website_hp: ''
+      website_hp: '',
     });
   };
 
   const handleDownloadCalendar = () => {
     if (!confirmedAppt) return;
-    const sessionLabel = confirmedAppt.session === 'evening' 
-      ? 'Evening OPD (4:00 PM – 8:30 PM)' 
-      : 'Morning OPD (9:30 AM – 2:00 PM)';
+    const sessionLabel =
+      confirmedAppt.session === 'evening'
+        ? 'Evening OPD (4:00 PM – 8:30 PM)'
+        : 'Morning OPD (9:30 AM – 2:00 PM)';
 
     const dStr = confirmedAppt.date.replace(/-/g, '');
     const startTimeStr = confirmedAppt.session === 'evening' ? '160000' : '093000';
@@ -187,7 +183,7 @@ export default function BookAppointmentPage() {
       `DTEND:${dStr}T${endTimeStr}`,
       'STATUS:CONFIRMED',
       'END:VEVENT',
-      'END:VCALENDAR'
+      'END:VCALENDAR',
     ].join('\r\n');
 
     const blob = new Blob([icsData], { type: 'text/calendar;charset=utf-8' });
@@ -209,7 +205,7 @@ export default function BookAppointmentPage() {
     'Blood Pressure / Hypertension Check',
     'Asthma / Breathing Wheezing',
     'Skin Allergy & Infection Treatment',
-    'First Aid & Accidental Dressing'
+    'First Aid & Accidental Dressing',
   ];
 
   return (
@@ -226,7 +222,7 @@ export default function BookAppointmentPage() {
             Book Clinic Consultation
           </h1>
           <p className="text-gray-600 text-sm md:text-base">
-            Select your consultation date and preferred OPD session. Your appointment request will be delivered directly to Dr. Rahatwilkar's official phone and email.
+            Select your consultation date and preferred OPD session. Your appointment request will be delivered directly to Dr. Rahatwilkar&apos;s official phone and email.
           </p>
         </div>
 
@@ -296,8 +292,8 @@ export default function BookAppointmentPage() {
                 <span>Appointment Forwarded to Doctor</span>
               </div>
               <p className="text-[11px] text-emerald-700 leading-relaxed">
-                An official notification has been dispatched to Dr. Rahatwilkar's email (<strong>dr.mohammed999777@gmail.com</strong>).
-                Please tap below to send the message directly to the clinic's WhatsApp for instant confirmation.
+                An official notification has been dispatched to Dr. Rahatwilkar&apos;s email (<strong>dr.mohammed999777@gmail.com</strong>).
+                Please tap below to send the message directly to the clinic&apos;s WhatsApp for instant confirmation.
               </p>
             </div>
 
@@ -631,7 +627,7 @@ export default function BookAppointmentPage() {
                     <span>Free online reservation &bull; Pay consultation fee at clinic</span>
                   </span>
                   <span className="text-[11px] text-gray-400">
-                    Details sent to doctor's WhatsApp &amp; Email
+                    Details sent to doctor&apos;s WhatsApp &amp; Email
                   </span>
                 </div>
               </div>
@@ -642,5 +638,19 @@ export default function BookAppointmentPage() {
 
       </div>
     </div>
+  );
+}
+
+export default function BookAppointmentPage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="min-h-[70vh] flex items-center justify-center">
+          <div className="w-10 h-10 border-4 border-clinic-tint border-t-clinic-primary rounded-full animate-spin" />
+        </div>
+      }
+    >
+      <BookingContent />
+    </Suspense>
   );
 }

@@ -1,30 +1,24 @@
+'use client';
+
 import React, { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import Link from 'next/link';
 import { 
-  Lock, 
-  User, 
   Calendar, 
   Clock, 
-  CheckCircle, 
-  XCircle, 
   AlertCircle, 
   Search, 
   Plus, 
   Printer, 
   LogOut, 
-  Phone, 
   X,
   MessageCircle,
   RefreshCw,
-  ShieldCheck,
-  Award,
-  Stethoscope,
-  Filter
+  ShieldCheck
 } from 'lucide-react';
-import { API_BASE_URL } from '../config/api';
+import { adminApi, apiClient } from '../../lib/api';
 
 export default function AdminPage() {
-  // Always require password to open - never auto-open directly!
+  // Always require password to open - never auto-open directly
   const [token, setToken] = useState('');
   const [emailInput, setEmailInput] = useState('dr.mohammed999777@gmail.com');
   const [passwordInput, setPasswordInput] = useState('');
@@ -43,7 +37,6 @@ export default function AdminPage() {
   const [selectedDate, setSelectedDate] = useState(() => new Date().toISOString().slice(0, 10));
   const [appointments, setAppointments] = useState([]);
   const [counts, setCounts] = useState({ total: 0, booked: 0, completed: 0, cancelled: 0, noShow: 0 });
-  const [freeSlots, setFreeSlots] = useState(0);
   const [dataLoading, setDataLoading] = useState(false);
   const [dataError, setDataError] = useState(null);
 
@@ -72,12 +65,7 @@ export default function AdminPage() {
     setLoginLoading(true);
 
     try {
-      const res = await fetch(`${API_BASE_URL}/api/admin/login`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email: emailInput.trim(), password: passwordInput.trim() })
-      });
-      const data = await res.json();
+      const data = await adminApi.login(emailInput.trim(), passwordInput.trim());
       setLoginLoading(false);
 
       if (!data.ok) {
@@ -86,10 +74,11 @@ export default function AdminPage() {
       }
 
       setToken(data.token);
+      sessionStorage.setItem('batool_admin_token', data.token);
       setPasswordInput('');
-    } catch {
+    } catch (err) {
       setLoginLoading(false);
-      setLoginError('Connection failure. Check if server is running.');
+      setLoginError(err?.error || 'Connection failure. Check if server is running.');
     }
   };
 
@@ -107,48 +96,36 @@ export default function AdminPage() {
     setDataError(null);
 
     try {
-      const res = await fetch(`${API_BASE_URL}/api/admin/appointments?date=${encodeURIComponent(selectedDate)}`, {
-        headers: { Authorization: `Bearer ${token}` }
-      });
-      const data = await res.json();
+      const data = await adminApi.getAppointments(selectedDate);
       setDataLoading(false);
 
       if (!data.ok) {
-        if (res.status === 401) {
-          handleLogout();
-          return;
-        }
         setDataError(data.error || 'Failed to fetch appointments.');
         return;
       }
 
       setAppointments(data.appointments || []);
       setCounts(data.counts || { total: 0, booked: 0, completed: 0, cancelled: 0, noShow: 0 });
-      setFreeSlots(data.freeSlots || 0);
-    } catch {
+    } catch (err) {
       setDataLoading(false);
+      if (err?.status === 401) {
+        handleLogout();
+        return;
+      }
       setDataError('Connection error loading schedule.');
     }
   };
 
   const handleStatusUpdate = async (id, newStatus) => {
     try {
-      const res = await fetch(`${API_BASE_URL}/api/admin/appointments/${id}`, {
-        method: 'PATCH',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${token}`
-        },
-        body: JSON.stringify({ status: newStatus })
-      });
-      const data = await res.json();
+      const data = await adminApi.updateStatus(id, newStatus);
       if (data.ok) {
         loadAppointments();
       } else {
         alert(data.error || 'Status update failed.');
       }
-    } catch {
-      alert('Error updating status.');
+    } catch (err) {
+      alert(err?.error || 'Error updating status.');
     }
   };
 
@@ -158,10 +135,7 @@ export default function AdminPage() {
     setSearching(true);
 
     try {
-      const res = await fetch(`${API_BASE_URL}/api/admin/search?q=${encodeURIComponent(searchQuery.trim())}`, {
-        headers: { Authorization: `Bearer ${token}` }
-      });
-      const data = await res.json();
+      const data = await adminApi.search(searchQuery.trim());
       setSearching(false);
       if (data.ok) {
         setSearchResults(data.results);
@@ -176,18 +150,10 @@ export default function AdminPage() {
     setWalkInSubmitting(true);
 
     try {
-      const res = await fetch(`${API_BASE_URL}/api/admin/appointments`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${token}`
-        },
-        body: JSON.stringify({
-          ...walkInData,
-          date: selectedDate
-        })
+      const data = await adminApi.createWalkIn({
+        ...walkInData,
+        date: selectedDate,
       });
-      const data = await res.json();
       setWalkInSubmitting(false);
 
       if (!data.ok) {
@@ -198,9 +164,9 @@ export default function AdminPage() {
       setShowWalkInModal(false);
       setWalkInData({ name: '', phone: '', session: 'morning', reason: '' });
       loadAppointments();
-    } catch {
+    } catch (err) {
       setWalkInSubmitting(false);
-      alert('Connection error adding walk-in.');
+      alert(err?.error || 'Connection error adding walk-in.');
     }
   };
 
@@ -269,7 +235,7 @@ export default function AdminPage() {
             </button>
 
             <div className="pt-2 text-center text-xs text-gray-500">
-              <Link to="/" className="text-clinic-primary hover:underline font-semibold">
+              <Link href="/" className="text-clinic-primary hover:underline font-semibold">
                 &larr; Return to Patient Website
               </Link>
             </div>
@@ -382,7 +348,7 @@ export default function AdminPage() {
           </div>
 
           {/* Stats Bar */}
-          <div className="grid grid-cols-2 sm:grid-cols-5 gap-3.5">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
             <div className="bg-white p-4 rounded-2xl border border-gray-200 shadow-sm">
               <div className="text-[11px] text-gray-500 font-bold uppercase tracking-wider">Total Booked</div>
               <div className="text-2xl sm:text-3xl font-serif font-bold text-clinic-dark mt-1">
@@ -408,13 +374,6 @@ export default function AdminPage() {
               <div className="text-[11px] text-rose-700 font-bold uppercase tracking-wider">Cancelled</div>
               <div className="text-2xl sm:text-3xl font-serif font-bold text-rose-700 mt-1">
                 {counts.cancelled}
-              </div>
-            </div>
-
-            <div className="bg-white p-4 rounded-2xl border border-gray-200 shadow-sm col-span-2 sm:col-span-1">
-              <div className="text-[11px] text-amber-700 font-bold uppercase tracking-wider">In Queue</div>
-              <div className="text-2xl sm:text-3xl font-serif font-bold text-amber-700 mt-1">
-                {counts.booked}
               </div>
             </div>
           </div>
@@ -530,7 +489,7 @@ export default function AdminPage() {
                     <tr>
                       <td colSpan="6" className="py-12 text-center text-gray-500 space-y-2">
                         <p className="font-semibold text-gray-600">No appointments found matching filter for {selectedDate}.</p>
-                        <p className="text-[11px] text-gray-400">Click "Add Walk-In Patient" above to book an offline patient immediately.</p>
+                        <p className="text-[11px] text-gray-400">Click &quot;Add Walk-In Patient&quot; above to book an offline patient immediately.</p>
                       </td>
                     </tr>
                   ) : (
@@ -733,4 +692,3 @@ export default function AdminPage() {
     </div>
   );
 }
-

@@ -1,20 +1,17 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
+import Link from 'next/link';
 import { 
-  Award, 
-  Stethoscope, 
-  Activity, 
-  Scissors, 
-  Syringe, 
-  HeartPulse, 
-  ShieldCheck, 
-  CheckCircle2, 
-  UserCheck, 
   Calendar, 
-  MapPin, 
-  Phone,
-  Sparkles
+  CheckCircle2, 
+  ShieldCheck, 
+  UserCheck 
 } from 'lucide-react';
+
+export const metadata = {
+  title: 'About Dr. Mohammad Amanulla Rahatwilkar (M.B.B.S.) • Batool Clinic',
+  description:
+    'Profile, clinical qualifications, 10 years medical and surgical experience of Dr. Mohammad Amanulla Rahatwilkar, Family Physician & Surgeon at Batool Clinic, Nagothane.',
+};
 
 export default function AboutPage() {
   const clinicalSkills = [
@@ -127,7 +124,7 @@ export default function AboutPage() {
               {/* Action Button */}
               <div className="pt-2">
                 <Link
-                  to="/book"
+                  href="/book"
                   className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-clinic-primary hover:bg-clinic-dark text-white font-bold text-sm shadow-md hover:shadow-lg transition"
                 >
                   <Calendar className="w-4 h-4 text-clinic-tint" />
@@ -225,4 +222,3 @@ export default function AboutPage() {
     </div>
   );
 }
-

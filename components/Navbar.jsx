@@ -1,10 +1,13 @@
+'use client';
+
 import React, { useState } from 'react';
-import { NavLink, Link, useNavigate } from 'react-router-dom';
-import { Phone, Calendar, UserCheck, ShieldCheck, Clock, Menu, X, Stethoscope, MapPin } from 'lucide-react';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import { Phone, Calendar, Clock, Menu, X, MapPin } from 'lucide-react';
 
 export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const navigate = useNavigate();
+  const pathname = usePathname();
 
   const navLinks = [
     { to: '/', label: 'Home' },
@@ -42,7 +45,7 @@ export default function Navbar() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
         
         {/* Brand logo & title */}
-        <Link to="/" className="flex items-center gap-3 group">
+        <Link href="/" className="flex items-center gap-3 group">
           <img
             src="/assets/logo.png"
             alt="Batool Clinic Logo"
@@ -65,21 +68,22 @@ export default function Navbar() {
 
         {/* Desktop Nav Links */}
         <nav className="hidden lg:flex items-center gap-1">
-          {navLinks.map((link) => (
-            <NavLink
-              key={link.to}
-              to={link.to}
-              className={({ isActive }) =>
-                `px-3 py-2 rounded-xl text-xs font-bold transition-colors ${
+          {navLinks.map((link) => {
+            const isActive = pathname === link.to;
+            return (
+              <Link
+                key={link.to}
+                href={link.to}
+                className={`px-3 py-2 rounded-xl text-xs font-bold transition-colors ${
                   isActive
                     ? 'bg-clinic-tint text-clinic-primary font-extrabold'
                     : 'text-gray-700 hover:text-clinic-primary hover:bg-gray-50'
-                }`
-              }
-            >
-              {link.label}
-            </NavLink>
-          ))}
+                }`}
+              >
+                {link.label}
+              </Link>
+            );
+          })}
         </nav>
 
         {/* Action items */}
@@ -93,51 +97,52 @@ export default function Navbar() {
           </a>
 
           <Link
-            to="/book"
+            href="/book"
             className="inline-flex items-center gap-1.5 px-4 md:px-5 py-2.5 text-xs md:text-sm font-bold text-white bg-clinic-primary hover:bg-clinic-dark rounded-full shadow-md hover:shadow-lg transition transform active:scale-95"
           >
             <Calendar className="w-4 h-4 text-clinic-tint" />
             <span>Book Appointment</span>
           </Link>
 
-          {/* Mobile hamburger button */}
+          {/* Mobile hamburger menu toggle */}
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="lg:hidden p-2 rounded-xl text-gray-700 hover:bg-gray-100 transition"
-            aria-label="Toggle Navigation Menu"
+            className="lg:hidden p-2 rounded-xl text-gray-600 hover:text-clinic-primary hover:bg-gray-100 transition"
+            aria-label="Toggle navigation menu"
           >
             {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>
         </div>
       </div>
 
-      {/* Mobile menu dropdown */}
+      {/* Mobile drop-down drawer */}
       {mobileMenuOpen && (
-        <div className="lg:hidden bg-white border-b border-gray-200 px-4 pt-2 pb-6 space-y-2 shadow-xl animate-fade-in">
-          {navLinks.map((link) => (
-            <NavLink
-              key={link.to}
-              to={link.to}
-              onClick={() => setMobileMenuOpen(false)}
-              className={({ isActive }) =>
-                `block px-4 py-2.5 rounded-xl text-sm font-bold transition ${
+        <div className="lg:hidden bg-white border-t border-gray-100 px-4 pt-3 pb-6 space-y-2 shadow-xl animate-fade-in">
+          {navLinks.map((link) => {
+            const isActive = pathname === link.to;
+            return (
+              <Link
+                key={link.to}
+                href={link.to}
+                onClick={() => setMobileMenuOpen(false)}
+                className={`block px-4 py-3 rounded-xl text-sm font-bold transition ${
                   isActive
-                    ? 'bg-clinic-tint text-clinic-primary'
-                    : 'text-gray-800 hover:bg-gray-50'
-                }`
-              }
-            >
-              {link.label}
-            </NavLink>
-          ))}
-          
-          <div className="pt-2 border-t border-gray-100 flex flex-col gap-2">
+                    ? 'bg-clinic-tint text-clinic-primary font-extrabold'
+                    : 'text-gray-700 hover:bg-gray-50 hover:text-clinic-primary'
+                }`}
+              >
+                {link.label}
+              </Link>
+            );
+          })}
+
+          <div className="pt-3 border-t border-gray-100 flex flex-col gap-2">
             <a
               href="tel:+918779622311"
-              className="flex items-center justify-center gap-2 py-2.5 text-sm font-semibold text-clinic-primary border border-clinic-light rounded-xl"
+              className="flex items-center justify-center gap-2 py-3 rounded-xl bg-clinic-bg text-clinic-primary font-bold text-sm"
             >
               <Phone className="w-4 h-4 text-clinic-red" />
-              <span>Call Helpline: +91 87796 22311</span>
+              <span>Call Clinic (+91 87796 22311)</span>
             </a>
           </div>
         </div>

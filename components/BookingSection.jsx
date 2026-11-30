@@ -1,3 +1,5 @@
+'use client';
+
 import React, { useState, useEffect } from 'react';
 import confetti from 'canvas-confetti';
 import { 
@@ -14,7 +16,7 @@ import {
   Sparkles,
   ShieldCheck
 } from 'lucide-react';
-import { API_BASE_URL } from '../config/api';
+import { API_BASE_URL } from '../lib/api';
 
 export default function BookingSection({ prefilledReason = '', onClearPrefill }) {
   const [selectedDate, setSelectedDate] = useState('');

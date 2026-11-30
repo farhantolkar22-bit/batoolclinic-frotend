@@ -1,3 +1,5 @@
+'use client';
+
 import React, { useState, useEffect } from 'react';
 import { 
   Lock, 
@@ -16,7 +18,7 @@ import {
   MessageCircle,
   RefreshCw
 } from 'lucide-react';
-import { API_BASE_URL } from '../config/api';
+import { API_BASE_URL } from '../lib/api';
 
 export default function AdminPanel({ isOpen, onClose }) {
   const [token, setToken] = useState(() => localStorage.getItem('batool_admin_token') || '');

@@ -1,5 +1,5 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
+import Link from 'next/link';
 import { 
   Stethoscope, 
   Bandage, 
@@ -8,11 +8,16 @@ import {
   BriefcaseMedical, 
   HeartHandshake, 
   Wind, 
-  Sparkles,
-  ArrowRight,
-  Calendar,
-  CheckCircle2
+  Sparkles, 
+  Calendar, 
+  CheckCircle2 
 } from 'lucide-react';
+
+export const metadata = {
+  title: 'Clinical Specialities & Treatments • Batool Clinic Nagothane',
+  description:
+    'General Checkups, Suturing & Minor Surgeries, Diabetes, Hypertension, Fevers, Asthma nebulization, and First Aid at Batool Clinic, Nagothane.',
+};
 
 export default function SpecialtiesPage() {
   const specialties = [
@@ -140,7 +145,7 @@ export default function SpecialtiesPage() {
                         {item.title}
                       </h2>
                       <p className="text-xs font-semibold text-clinic-primary italic mt-0.5">
-                        "{item.tagline}"
+                        &quot;{item.tagline}&quot;
                       </p>
                     </div>
                   </div>
@@ -176,7 +181,7 @@ export default function SpecialtiesPage() {
                 {/* Bottom CTA */}
                 <div className="pt-2 border-t border-gray-100">
                   <Link
-                    to={`/book?reason=${encodeURIComponent(item.title)}`}
+                    href={`/book?reason=${encodeURIComponent(item.title)}`}
                     className="w-full inline-flex items-center justify-center gap-2 py-3 px-6 rounded-full bg-clinic-primary hover:bg-clinic-dark text-white font-bold text-xs shadow-md transition"
                   >
                     <Calendar className="w-4 h-4 text-clinic-tint" />
@@ -201,7 +206,7 @@ export default function SpecialtiesPage() {
           </p>
           <div className="pt-2 flex flex-wrap justify-center gap-3">
             <Link
-              to="/book"
+              href="/book"
               className="px-6 py-2.5 rounded-full bg-clinic-primary text-white font-bold text-xs shadow"
             >
               Book General Consultation
@@ -219,4 +224,3 @@ export default function SpecialtiesPage() {
     </div>
   );
 }
-

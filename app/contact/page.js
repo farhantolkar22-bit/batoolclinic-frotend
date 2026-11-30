@@ -1,5 +1,5 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
+import Link from 'next/link';
 import { 
   MapPin, 
   Phone, 
@@ -11,9 +11,14 @@ import {
   Navigation, 
   Compass,
   AlertTriangle,
-  Building,
-  CheckCircle2
+  Building
 } from 'lucide-react';
+
+export const metadata = {
+  title: 'Clinic Location, Map & Timings • Batool Clinic Nagothane',
+  description:
+    'Near Apla Bazaar, Beside Sangeeta Milk Dairy, Gandhi Chowk, Nagothane 402106. Morning OPD 9:30 AM–2:00 PM, Evening OPD 4:00 PM–8:30 PM. Call +91 87796 22311.',
+};
 
 export default function ContactPage() {
   return (
@@ -319,7 +324,7 @@ export default function ContactPage() {
                 </p>
               </div>
               <Link
-                to="/book"
+                href="/book"
                 className="px-6 py-2.5 rounded-full bg-clinic-primary hover:bg-clinic-dark text-white font-bold text-xs shadow-md transition whitespace-nowrap flex items-center gap-2"
               >
                 <Calendar className="w-3.5 h-3.5 text-clinic-tint" />
@@ -352,4 +357,3 @@ export default function ContactPage() {
     </div>
   );
 }
-

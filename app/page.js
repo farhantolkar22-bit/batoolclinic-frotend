@@ -1,19 +1,13 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
+import Link from 'next/link';
 import { 
   Calendar, 
   Award, 
   Clock, 
   MapPin, 
   CheckCircle2, 
-  ShieldCheck, 
   HeartPulse, 
-  Stethoscope, 
-  ArrowRight, 
-  Phone,
-  Sparkles,
-  UserCheck,
-  Activity
+  ArrowRight
 } from 'lucide-react';
 
 export default function HomePage() {
@@ -117,7 +111,7 @@ export default function HomePage() {
               {/* Call to Actions */}
               <div className="flex flex-col sm:flex-row items-center gap-3 pt-2 justify-center lg:justify-start">
                 <Link
-                  to="/book"
+                  href="/book"
                   className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-3.5 text-base font-bold text-white bg-clinic-primary hover:bg-clinic-dark rounded-full shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-0.5 active:translate-y-0"
                 >
                   <Calendar className="w-5 h-5 text-clinic-tint" />
@@ -125,7 +119,7 @@ export default function HomePage() {
                 </Link>
                 
                 <Link
-                  to="/about"
+                  href="/about"
                   className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm font-semibold text-clinic-dark bg-white border border-clinic-light hover:bg-clinic-tint/30 rounded-full transition"
                 >
                   <span>Dr. Rahatwilkar's Profile</span>
@@ -189,7 +183,7 @@ export default function HomePage() {
                     <div className="text-[11px] text-gray-500 truncate">
                       Beside Sangeeta Milk Dairy, Nagothane
                     </div>
-                    <Link to="/contact" className="text-[11px] font-bold text-clinic-primary hover:underline mt-0.5 inline-block">
+                    <Link href="/contact" className="text-[11px] font-bold text-clinic-primary hover:underline mt-0.5 inline-block">
                       View Timings &amp; Location Map &rarr;
                     </Link>
                   </div>
@@ -225,7 +219,7 @@ export default function HomePage() {
             </h2>
           </div>
           <Link
-            to="/specialties"
+            href="/specialties"
             className="inline-flex items-center gap-1.5 text-xs font-bold text-clinic-primary hover:text-clinic-dark hover:underline"
           >
             <span>Explore All 8 Specialities</span>
@@ -253,7 +247,7 @@ export default function HomePage() {
 
               <div className="pt-4 mt-4 border-t border-gray-100">
                 <Link
-                  to={`/book?reason=${encodeURIComponent(item.title)}`}
+                  href={`/book?reason=${encodeURIComponent(item.title)}`}
                   className="text-xs font-bold text-clinic-red hover:underline flex items-center justify-between"
                 >
                   <span>Book for this</span>
@@ -303,7 +297,7 @@ export default function HomePage() {
 
             <div className="lg:col-span-4 flex flex-col items-center lg:items-end justify-center">
               <Link
-                to="/about"
+                href="/about"
                 className="w-full sm:w-auto px-8 py-3.5 rounded-full bg-white text-clinic-dark hover:bg-clinic-tint font-bold text-sm shadow-md transition text-center"
               >
                 Read Full Doctor Profile &rarr;
@@ -327,7 +321,7 @@ export default function HomePage() {
           </p>
           <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
             <Link
-              to="/book"
+              href="/book"
               className="w-full sm:w-auto px-8 py-3.5 bg-clinic-primary hover:bg-clinic-dark text-white font-bold rounded-full shadow-lg transition"
             >
               Choose Date &amp; Time Slot
@@ -339,4 +333,3 @@ export default function HomePage() {
     </div>
   );
 }
-
