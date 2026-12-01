@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { 
   Lock, 
   User, 
@@ -24,8 +24,8 @@ import { API_BASE_URL } from '../lib/api';
 
 export default function AdminPanel({ isOpen, onClose }) {
   const [token, setToken] = useState('');
-  const [emailInput, setEmailInput] = useState('');
-  const [passwordInput, setPasswordInput] = useState('');
+  const emailRef = useRef(null);
+  const passwordRef = useRef(null);
   const [showPassword, setShowPassword] = useState(false);
   const [loginError, setLoginError] = useState(null);
   const [loginLoading, setLoginLoading] = useState(false);
@@ -60,13 +60,22 @@ export default function AdminPanel({ isOpen, onClose }) {
   const handleLogin = async (e) => {
     e.preventDefault();
     setLoginError(null);
+
+    const email = String(emailRef.current?.value || '').trim();
+    const password = String(passwordRef.current?.value || '').trim();
+
+    if (!email || !password) {
+      setLoginError('Please enter both doctor email and password.');
+      return;
+    }
+
     setLoginLoading(true);
 
     try {
       const res = await fetch(`${API_BASE_URL}/api/admin/login`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email: emailInput.trim(), password: passwordInput.trim() })
+        body: JSON.stringify({ email, password })
       });
       const data = await res.json();
       setLoginLoading(false);
@@ -77,8 +86,9 @@ export default function AdminPanel({ isOpen, onClose }) {
       }
 
       setToken(data.token);
-      localStorage.setItem('batool_admin_token', data.token);
-      setPasswordInput('');
+      sessionStorage.setItem('batool_admin_token', data.token);
+      setShowPassword(false);
+      if (passwordRef.current) passwordRef.current.value = '';
     } catch {
       setLoginLoading(false);
       setLoginError('Connection failure. Check if server is running.');
@@ -253,35 +263,53 @@ export default function AdminPanel({ isOpen, onClose }) {
 
               <form onSubmit={handleLogin} className="space-y-4 bg-clinic-bg p-6 rounded-2xl border border-gray-200">
                 <div className="space-y-1">
-                  <label className="text-xs font-bold text-gray-700">Doctor Email</label>
+                  <label htmlFor="panel-email" className="text-xs font-bold text-gray-700">Doctor Email</label>
                   <input
+                    id="panel-email"
+                    ref={emailRef}
                     type="email"
-                    value={emailInput}
-                    onChange={(e) => setEmailInput(e.target.value)}
+                    name="email"
+                    autoComplete="username"
+                    placeholder="Enter doctor email"
+                    defaultValue=""
                     required
                     className="w-full px-3.5 py-2.5 bg-white border border-gray-300 rounded-xl text-sm focus:ring-2 focus:ring-clinic-primary outline-none"
                   />
                 </div>
 
                 <div className="space-y-1">
-                  <label className="text-xs font-bold text-gray-700">Password</label>
+                  <label htmlFor="panel-password" className="text-xs font-bold text-gray-700">Password</label>
                   <div className="relative">
                     <input
+                      id="panel-password"
+                      ref={passwordRef}
                       type={showPassword ? 'text' : 'password'}
+                      name="password"
+                      autoComplete="current-password"
                       placeholder="Enter password"
-                      value={passwordInput}
-                      onChange={(e) => setPasswordInput(e.target.value)}
+                      defaultValue=""
                       required
-                      className="w-full pl-3.5 pr-10 py-2.5 bg-white border border-gray-300 rounded-xl text-sm focus:ring-2 focus:ring-clinic-primary outline-none"
+                      className="w-full pl-3.5 pr-20 py-2.5 bg-white border border-gray-300 rounded-xl text-sm focus:ring-2 focus:ring-clinic-primary outline-none"
                     />
                     <button
                       type="button"
+                      onMouseDown={(e) => e.preventDefault()}
                       onClick={() => setShowPassword((prev) => !prev)}
                       aria-label={showPassword ? 'Hide password' : 'Show password'}
                       title={showPassword ? 'Hide password' : 'Show password'}
-                      className="absolute right-2.5 top-1/2 -translate-y-1/2 text-gray-500 hover:text-clinic-primary p-1 transition"
+                      className="absolute right-2 top-1/2 -translate-y-1/2 z-10 inline-flex items-center gap-1 px-2 py-1 rounded-lg text-xs font-semibold text-gray-600 hover:text-clinic-primary hover:bg-clinic-tint/40 cursor-pointer transition select-none"
                     >
-                      {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                      {showPassword ? (
+                        <>
+                          <EyeOff className="w-4 h-4" />
+                          <span>Hide</span>
+                        </>
+                      ) : (
+                        <>
+                          <Eye className="w-4 h-4" />
+                          <span>Show</span>
+                        </>
+                      )}
                     </button>
                   </div>
                 </div>
