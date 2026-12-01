@@ -564,6 +564,11 @@ export default function AdminPage() {
                             {appt.age && <span>&bull; {appt.age}y</span>}
                             {appt.gender && <span>&bull; {appt.gender}</span>}
                           </div>
+                          {appt.email && (
+                            <div className="text-[11px] text-clinic-primary truncate mt-0.5">
+                              {appt.email}
+                            </div>
+                          )}
                         </td>
 
                         {/* Reason */}
