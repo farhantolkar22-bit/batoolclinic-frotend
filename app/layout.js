@@ -2,7 +2,10 @@ import './globals.css';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 
+const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || '').replace(/\/+$/, '');
+
 export const metadata = {
+  ...(siteUrl ? { metadataBase: new URL(siteUrl) } : {}),
   title: 'Batool Clinic • Dr. Mohammad Amanulla Rahatwilkar (M.B.B.S.) Nagothane',
   description:
     'Official website & OPD appointment booking for Batool Clinic, Gandhi Chowk, Nagothane. Dr. Mohammad Amanulla Rahatwilkar, Family Physician & Surgeon with 10 years experience.',

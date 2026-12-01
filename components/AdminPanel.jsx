@@ -21,8 +21,8 @@ import {
 import { API_BASE_URL } from '../lib/api';
 
 export default function AdminPanel({ isOpen, onClose }) {
-  const [token, setToken] = useState(() => localStorage.getItem('batool_admin_token') || '');
-  const [emailInput, setEmailInput] = useState('dr.mohammed999777@gmail.com');
+  const [token, setToken] = useState('');
+  const [emailInput, setEmailInput] = useState('');
   const [passwordInput, setPasswordInput] = useState('');
   const [loginError, setLoginError] = useState(null);
   const [loginLoading, setLoginLoading] = useState(false);

@@ -20,7 +20,7 @@ import { adminApi, apiClient } from '../../lib/api';
 export default function AdminPage() {
   // Always require password to open - never auto-open directly
   const [token, setToken] = useState('');
-  const [emailInput, setEmailInput] = useState('dr.mohammed999777@gmail.com');
+  const [emailInput, setEmailInput] = useState('');
   const [passwordInput, setPasswordInput] = useState('');
   const [loginError, setLoginError] = useState(null);
   const [loginLoading, setLoginLoading] = useState(false);
@@ -200,6 +200,7 @@ export default function AdminPage() {
               <label className="text-xs font-bold text-gray-700 block">Doctor Email</label>
               <input
                 type="email"
+                placeholder="Enter doctor email"
                 value={emailInput}
                 onChange={(e) => setEmailInput(e.target.value)}
                 required
