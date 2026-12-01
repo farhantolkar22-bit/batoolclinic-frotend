@@ -13,7 +13,9 @@ import {
   X,
   MessageCircle,
   RefreshCw,
-  ShieldCheck
+  ShieldCheck,
+  Eye,
+  EyeOff
 } from 'lucide-react';
 import { adminApi, apiClient } from '../../lib/api';
 
@@ -22,6 +24,7 @@ export default function AdminPage() {
   const [token, setToken] = useState('');
   const [emailInput, setEmailInput] = useState('');
   const [passwordInput, setPasswordInput] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
   const [loginError, setLoginError] = useState(null);
   const [loginLoading, setLoginLoading] = useState(false);
 
@@ -182,7 +185,8 @@ export default function AdminPage() {
           IF NOT AUTHENTICATED: LOGIN SCREEN
           ========================================================================= */}
       {!token ? (
-        <div className="max-w-md mx-auto py-12 space-y-6">
+        <div className="min-h-[85vh] flex items-center justify-center">
+          <div className="max-w-md w-full mx-auto space-y-6">
           <div className="text-center space-y-3">
             <div className="w-16 h-16 bg-clinic-tint text-clinic-primary rounded-3xl mx-auto flex items-center justify-center shadow-inner">
               <ShieldCheck className="w-8 h-8 text-clinic-primary" />
@@ -210,14 +214,25 @@ export default function AdminPage() {
 
             <div className="space-y-1.5">
               <label className="text-xs font-bold text-gray-700 block">Doctor Password</label>
-              <input
-                type="password"
-                placeholder="Enter password"
-                value={passwordInput}
-                onChange={(e) => setPasswordInput(e.target.value)}
-                required
-                className="w-full px-4 py-3 bg-clinic-bg border border-gray-300 rounded-xl text-sm focus:ring-2 focus:ring-clinic-primary outline-none"
-              />
+              <div className="relative">
+                <input
+                  type={showPassword ? 'text' : 'password'}
+                  placeholder="Enter password"
+                  value={passwordInput}
+                  onChange={(e) => setPasswordInput(e.target.value)}
+                  required
+                  className="w-full pl-4 pr-11 py-3 bg-clinic-bg border border-gray-300 rounded-xl text-sm focus:ring-2 focus:ring-clinic-primary outline-none"
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword((prev) => !prev)}
+                  aria-label={showPassword ? 'Hide password' : 'Show password'}
+                  title={showPassword ? 'Hide password' : 'Show password'}
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-clinic-primary p-1 transition"
+                >
+                  {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                </button>
+              </div>
             </div>
 
             {loginError && (
@@ -241,6 +256,7 @@ export default function AdminPage() {
               </Link>
             </div>
           </form>
+          </div>
         </div>
       ) : (
         /* =========================================================================

@@ -1,8 +1,18 @@
+'use client';
+
 import React from 'react';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { Phone, Mail, MapPin, ShieldCheck } from 'lucide-react';
 
 export default function Footer() {
+  const pathname = usePathname();
+
+  // Hide site footer on Admin Panel & Login pages
+  if (pathname?.startsWith('/admin') || pathname?.startsWith('/login')) {
+    return null;
+  }
+
   const currentYear = new Date().getFullYear();
 
   return (

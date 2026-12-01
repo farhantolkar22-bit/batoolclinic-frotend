@@ -9,6 +9,11 @@ export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const pathname = usePathname();
 
+  // Hide site header on Admin Panel & Login pages
+  if (pathname?.startsWith('/admin') || pathname?.startsWith('/login')) {
+    return null;
+  }
+
   const navLinks = [
     { to: '/', label: 'Home' },
     { to: '/about', label: 'About Doctor' },
