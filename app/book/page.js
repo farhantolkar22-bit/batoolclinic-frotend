@@ -99,8 +99,8 @@ function BookingContent() {
     }
 
     const cleanEmail = formData.email.trim();
-    if (cleanEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(cleanEmail)) {
-      setSubmitError('Please enter a valid email address.');
+    if (!cleanEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(cleanEmail)) {
+      setSubmitError('Please enter a valid patient email address.');
       return;
     }
 
@@ -141,6 +141,7 @@ function BookingContent() {
       setConfirmedAppt({
         ...result.appointment,
         whatsAppLinks: result.whatsAppLinks,
+        emailStatus: result.emailStatus,
       });
 
       // Celebration confetti
@@ -307,8 +308,13 @@ function BookingContent() {
                 <span>Appointment Forwarded to Doctor</span>
               </div>
               <p className="text-[11px] text-emerald-700 leading-relaxed">
-                An official notification has been dispatched to Dr. Rahatwilkar&apos;s email (<strong>dr.mohammed999777@gmail.com</strong>).
-                Please tap below to send the message directly to the clinic&apos;s WhatsApp for instant confirmation.
+                {confirmedAppt.emailStatus?.adminSent
+                  ? 'Your booking email has been sent directly to Dr. Rahatwilkar.'
+                  : 'Your appointment has been recorded in Dr. Rahatwilkar’s clinic portal.'}
+                {confirmedAppt.emailStatus?.patientSent && confirmedAppt.email
+                  ? ` A confirmation copy has also been sent to ${confirmedAppt.email}.`
+                  : ''}
+                {' '}Please tap below to send the message directly to the clinic&apos;s WhatsApp for instant confirmation.
               </p>
             </div>
 
@@ -536,7 +542,7 @@ function BookingContent() {
                   {/* Email */}
                   <div className="space-y-1 sm:col-span-2">
                     <label className="text-xs font-bold text-gray-700">
-                      Patient Email Address <span className="text-gray-400 font-normal">(Optional — included in doctor alert)</span>
+                      Patient Email Address <span className="text-clinic-red">*</span>
                     </label>
                     <div className="relative">
                       <input
@@ -546,6 +552,7 @@ function BookingContent() {
                         onChange={handleInputChange}
                         placeholder="e.g. patient@gmail.com"
                         maxLength={120}
+                        required
                         className="w-full pl-9 pr-3.5 py-3 bg-clinic-bg border border-gray-300 rounded-xl text-sm focus:bg-white focus:ring-2 focus:ring-clinic-primary outline-none"
                       />
                       <Mail className="w-4 h-4 text-gray-400 absolute left-3 top-3.5" />

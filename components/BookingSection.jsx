@@ -14,7 +14,8 @@ import {
   Download, 
   RotateCcw,
   Sparkles,
-  ShieldCheck
+  ShieldCheck,
+  Mail
 } from 'lucide-react';
 import { API_BASE_URL } from '../lib/api';
 
@@ -29,6 +30,7 @@ export default function BookingSection({ prefilledReason = '', onClearPrefill })
   const [formData, setFormData] = useState({
     name: '',
     phone: '',
+    email: '',
     age: '',
     gender: '',
     reason: prefilledReason || ''
@@ -107,6 +109,11 @@ export default function BookingSection({ prefilledReason = '', onClearPrefill })
       setSubmitError('Please enter a valid 10-digit Indian mobile number (e.g. 8779622311).');
       return;
     }
+    const cleanEmail = formData.email.trim();
+    if (!cleanEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(cleanEmail)) {
+      setSubmitError('Please enter a valid patient email address.');
+      return;
+    }
     if (!selectedSlot) {
       setSubmitError('Please select a consultation time slot.');
       return;
@@ -121,6 +128,7 @@ export default function BookingSection({ prefilledReason = '', onClearPrefill })
         body: JSON.stringify({
           name: formData.name.trim(),
           phone: cleanPhone,
+          email: cleanEmail,
           age: formData.age ? Number(formData.age) : null,
           gender: formData.gender,
           reason: formData.reason.trim(),
@@ -183,6 +191,7 @@ export default function BookingSection({ prefilledReason = '', onClearPrefill })
     setFormData({
       name: '',
       phone: '',
+      email: '',
       age: '',
       gender: '',
       reason: ''
@@ -499,6 +508,26 @@ export default function BookingSection({ prefilledReason = '', onClearPrefill })
                         className="w-full pl-9 pr-3.5 py-2.5 bg-white border border-gray-300 rounded-xl text-sm focus:ring-2 focus:ring-clinic-primary focus:border-clinic-primary outline-none"
                       />
                       <Phone className="w-4 h-4 text-gray-400 absolute left-3 top-3" />
+                    </div>
+                  </div>
+
+                  {/* Email */}
+                  <div className="sm:col-span-2 space-y-1">
+                    <label className="text-xs font-bold text-gray-700">
+                      Patient Email Address <span className="text-clinic-red">*</span>
+                    </label>
+                    <div className="relative">
+                      <input
+                        type="email"
+                        name="email"
+                        value={formData.email}
+                        onChange={handleInputChange}
+                        placeholder="e.g. patient@gmail.com"
+                        maxLength={120}
+                        required
+                        className="w-full pl-9 pr-3.5 py-2.5 bg-white border border-gray-300 rounded-xl text-sm focus:ring-2 focus:ring-clinic-primary focus:border-clinic-primary outline-none"
+                      />
+                      <Mail className="w-4 h-4 text-gray-400 absolute left-3 top-3" />
                     </div>
                   </div>
 

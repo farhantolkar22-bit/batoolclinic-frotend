@@ -15,7 +15,8 @@ import {
   RefreshCw,
   ShieldCheck,
   Eye,
-  EyeOff
+  EyeOff,
+  Mail
 } from 'lucide-react';
 import { adminApi, apiClient } from '../../lib/api';
 
@@ -599,6 +600,19 @@ export default function AdminPage() {
                         {/* Actions & WhatsApp */}
                         <td className="py-3.5 px-4 text-right">
                           <div className="flex items-center justify-end gap-1.5">
+                            {/* Direct Email Patient Button */}
+                            {appt.email && (
+                              <a
+                                href={`mailto:${appt.email}?subject=${encodeURIComponent(
+                                  `Batool Clinic Appointment #${appt.tokenNumber} (${appt.date})`
+                                )}`}
+                                className="p-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-700 transition"
+                                title={`Email ${appt.email}`}
+                              >
+                                <Mail className="w-4 h-4" />
+                              </a>
+                            )}
+
                             {/* WhatsApp Patient Button */}
                             {appt.patientWhatsAppUrl && (
                               <a
