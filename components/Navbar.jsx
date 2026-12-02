@@ -9,8 +9,8 @@ export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const pathname = usePathname();
 
-  // Hide site header on Admin Panel & Login pages
-  if (pathname?.startsWith('/admin') || pathname?.startsWith('/login')) {
+  // Hide site header on Admin Panel routes
+  if (pathname?.startsWith('/admin')) {
     return null;
   }
 

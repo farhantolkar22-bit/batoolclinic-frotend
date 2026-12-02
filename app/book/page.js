@@ -141,7 +141,6 @@ function BookingContent() {
       setConfirmedAppt({
         ...result.appointment,
         whatsAppLinks: result.whatsAppLinks,
-        emailStatus: result.emailStatus,
       });
 
       // Celebration confetti
@@ -233,7 +232,7 @@ function BookingContent() {
             Book Clinic Consultation
           </h1>
           <p className="text-gray-600 text-sm md:text-base">
-            Select your consultation date and preferred OPD session. Your appointment request will be delivered directly to Dr. Rahatwilkar&apos;s official phone and email.
+            Select your consultation date and preferred OPD session. Your appointment and patient details are sent directly to Dr. Rahatwilkar&apos;s clinic portal.
           </p>
         </div>
 
@@ -262,6 +261,18 @@ function BookingContent() {
             <div className="bg-white rounded-2xl p-5 border border-clinic-light/60 shadow-sm grid grid-cols-1 sm:grid-cols-2 gap-4 text-left">
               <div className="p-3.5 bg-clinic-bg rounded-xl space-y-1">
                 <div className="text-[11px] text-gray-500 font-semibold uppercase tracking-wider">
+                  Queue Token &amp; Reference
+                </div>
+                <div className="text-xl font-serif font-bold text-clinic-primary">
+                  Token #{confirmedAppt.tokenNumber}
+                </div>
+                <div className="text-xs font-mono text-gray-600">
+                  Ref: {confirmedAppt.reference}
+                </div>
+              </div>
+
+              <div className="p-3.5 bg-clinic-bg rounded-xl space-y-1">
+                <div className="text-[11px] text-gray-500 font-semibold uppercase tracking-wider">
                   Consultation Date
                 </div>
                 <div className="text-base font-bold text-clinic-primary">
@@ -272,7 +283,7 @@ function BookingContent() {
                 </div>
               </div>
 
-              <div className="p-3.5 bg-clinic-bg rounded-xl space-y-1">
+              <div className="p-3.5 bg-clinic-bg rounded-xl sm:col-span-2 space-y-1">
                 <div className="text-[11px] text-gray-500 font-semibold uppercase tracking-wider">
                   Patient Information
                 </div>
@@ -305,16 +316,10 @@ function BookingContent() {
             <div className="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-left text-xs text-emerald-900 space-y-2">
               <div className="flex items-center gap-2 font-bold text-emerald-800">
                 <CheckCircle className="w-4 h-4 text-emerald-600 flex-shrink-0" />
-                <span>Appointment Forwarded to Doctor</span>
+                <span>Appointment Recorded in Doctor Portal</span>
               </div>
               <p className="text-[11px] text-emerald-700 leading-relaxed">
-                {confirmedAppt.emailStatus?.adminSent
-                  ? 'Your booking email has been sent directly to Dr. Rahatwilkar.'
-                  : 'Your appointment has been recorded in Dr. Rahatwilkar’s clinic portal.'}
-                {confirmedAppt.emailStatus?.patientSent && confirmedAppt.email
-                  ? ` A confirmation copy has also been sent to ${confirmedAppt.email}.`
-                  : ''}
-                {' '}Please tap below to send the message directly to the clinic&apos;s WhatsApp for instant confirmation.
+                Your booking and patient details are now live in Dr. Rahatwilkar&apos;s Admin Portal. Please tap below to send your booking details directly to the clinic&apos;s WhatsApp.
               </p>
             </div>
 
@@ -668,7 +673,7 @@ function BookingContent() {
                     <span>Free online reservation &bull; Pay consultation fee at clinic</span>
                   </span>
                   <span className="text-[11px] text-gray-400">
-                    Details sent to doctor&apos;s WhatsApp &amp; Email
+                    Recorded in Doctor Portal &bull; WhatsApp confirmation
                   </span>
                 </div>
               </div>

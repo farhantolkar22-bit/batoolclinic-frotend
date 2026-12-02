@@ -1,41 +1,24 @@
 'use client';
 
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { 
-  Calendar, 
-  Clock, 
-  AlertCircle, 
-  Search, 
-  Plus, 
-  Printer, 
-  LogOut, 
+import {
+  Calendar,
+  Search,
+  Plus,
   X,
   MessageCircle,
   RefreshCw,
-  ShieldCheck,
-  Eye,
-  EyeOff,
-  Mail
+  Mail,
+  UserCheck
 } from 'lucide-react';
-import { adminApi, apiClient } from '../../lib/api';
+import { adminApi } from '../../lib/api';
+import AdminLoginView from '../../components/AdminLoginView';
+import AdminHeader from '../../components/AdminHeader';
 
 export default function AdminPage() {
-  // Always require password to open - never auto-open directly
   const [token, setToken] = useState('');
-  const emailRef = useRef(null);
-  const passwordRef = useRef(null);
-  const [showPassword, setShowPassword] = useState(false);
-  const [loginError, setLoginError] = useState(null);
-  const [loginLoading, setLoginLoading] = useState(false);
-
-  // Clear any cached tokens on initial mount so password is always required
-  useEffect(() => {
-    try {
-      localStorage.removeItem('batool_admin_token');
-      sessionStorage.removeItem('batool_admin_token');
-    } catch {}
-  }, []);
+  const [checkingSession, setCheckingSession] = useState(true);
 
   // Dashboard states
   const [selectedDate, setSelectedDate] = useState(() => new Date().toISOString().slice(0, 10));
@@ -58,43 +41,40 @@ export default function AdminPage() {
   const [statusFilter, setStatusFilter] = useState('all');
 
   useEffect(() => {
+    let active = true;
+    async function verifyTabSession() {
+      try {
+        localStorage.removeItem('batool_admin_token');
+        const saved = sessionStorage.getItem('batool_admin_token');
+        if (!saved) {
+          if (active) setCheckingSession(false);
+          return;
+        }
+        const res = await adminApi.getProfile();
+        if (active && res?.ok) {
+          setToken(saved);
+        } else {
+          sessionStorage.removeItem('batool_admin_token');
+        }
+      } catch {
+        try {
+          sessionStorage.removeItem('batool_admin_token');
+        } catch {}
+      } finally {
+        if (active) setCheckingSession(false);
+      }
+    }
+    verifyTabSession();
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  useEffect(() => {
     if (token) {
       loadAppointments();
     }
   }, [token, selectedDate]);
-
-  const handleLogin = async (e) => {
-    e.preventDefault();
-    setLoginError(null);
-
-    const email = String(emailRef.current?.value || '').trim();
-    const password = String(passwordRef.current?.value || '').trim();
-
-    if (!email || !password) {
-      setLoginError('Please enter both doctor email and password.');
-      return;
-    }
-
-    setLoginLoading(true);
-
-    try {
-      const data = await adminApi.login(email, password);
-      setLoginLoading(false);
-
-      if (!data.ok) {
-        setLoginError(data.error || 'Login failed. Please verify credentials.');
-        return;
-      }
-
-      setToken(data.token);
-      sessionStorage.setItem('batool_admin_token', data.token);
-      setShowPassword(false);
-      if (passwordRef.current) passwordRef.current.value = '';
-    } catch (err) {
-      setLoginLoading(false);
-      setLoginError(err?.error || 'Connection failure. Check if server is running.');
-    }
-  };
 
   const handleLogout = () => {
     setToken('');
@@ -189,156 +169,24 @@ export default function AdminPage() {
     return appt.status === statusFilter;
   });
 
+  if (checkingSession) {
+    return (
+      <div className="min-h-[85vh] flex items-center justify-center">
+        <div className="w-10 h-10 border-4 border-clinic-tint border-t-clinic-primary rounded-full animate-spin" />
+      </div>
+    );
+  }
+
   return (
     <div className="py-8 md:py-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-8">
-      
-      {/* =========================================================================
-          IF NOT AUTHENTICATED: LOGIN SCREEN
-          ========================================================================= */}
       {!token ? (
-        <div className="min-h-[85vh] flex items-center justify-center">
-          <div className="max-w-md w-full mx-auto space-y-6">
-          <div className="text-center space-y-3">
-            <div className="w-16 h-16 bg-clinic-tint text-clinic-primary rounded-3xl mx-auto flex items-center justify-center shadow-inner">
-              <ShieldCheck className="w-8 h-8 text-clinic-primary" />
-            </div>
-            <h1 className="text-2xl sm:text-3xl font-serif font-bold text-clinic-dark">
-              Doctor &amp; Staff Portal
-            </h1>
-            <p className="text-xs text-gray-500">
-              Batool Clinic Administration &bull; Dr. Mohammad Amanulla Rahatwilkar
-            </p>
-          </div>
-
-          <form onSubmit={handleLogin} className="bg-white p-6 sm:p-8 rounded-3xl border border-gray-200/90 shadow-xl space-y-5">
-            <div className="space-y-1.5">
-              <label htmlFor="admin-email" className="text-xs font-bold text-gray-700 block">Doctor Email</label>
-              <input
-                id="admin-email"
-                ref={emailRef}
-                type="email"
-                name="email"
-                autoComplete="username"
-                placeholder="Enter doctor email"
-                defaultValue=""
-                required
-                className="w-full px-4 py-3 bg-clinic-bg border border-gray-300 rounded-xl text-sm focus:ring-2 focus:ring-clinic-primary outline-none"
-              />
-            </div>
-
-            <div className="space-y-1.5">
-              <label htmlFor="admin-password" className="text-xs font-bold text-gray-700 block">Doctor Password</label>
-              <div className="relative">
-                <input
-                  id="admin-password"
-                  ref={passwordRef}
-                  type={showPassword ? 'text' : 'password'}
-                  name="password"
-                  autoComplete="current-password"
-                  placeholder="Enter password"
-                  defaultValue=""
-                  required
-                  className="w-full pl-4 pr-20 py-3 bg-clinic-bg border border-gray-300 rounded-xl text-sm focus:ring-2 focus:ring-clinic-primary outline-none"
-                />
-                <button
-                  type="button"
-                  onMouseDown={(e) => e.preventDefault()}
-                  onClick={() => setShowPassword((prev) => !prev)}
-                  aria-label={showPassword ? 'Hide password' : 'Show password'}
-                  title={showPassword ? 'Hide password' : 'Show password'}
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 z-10 inline-flex items-center gap-1 px-2 py-1 rounded-lg text-xs font-semibold text-gray-600 hover:text-clinic-primary hover:bg-clinic-tint/40 cursor-pointer transition select-none"
-                >
-                  {showPassword ? (
-                    <>
-                      <EyeOff className="w-4 h-4" />
-                      <span>Hide</span>
-                    </>
-                  ) : (
-                    <>
-                      <Eye className="w-4 h-4" />
-                      <span>Show</span>
-                    </>
-                  )}
-                </button>
-              </div>
-            </div>
-
-            {loginError && (
-              <div className="p-3 bg-rose-50 border border-rose-200 text-rose-800 text-xs rounded-xl flex items-center gap-2">
-                <AlertCircle className="w-4 h-4 flex-shrink-0" />
-                <span>{loginError}</span>
-              </div>
-            )}
-
-            <button
-              type="submit"
-              disabled={loginLoading}
-              className="w-full py-3.5 rounded-xl bg-clinic-primary hover:bg-clinic-dark text-white font-bold text-sm shadow-md transition disabled:opacity-50"
-            >
-              {loginLoading ? 'Authenticating...' : 'Sign In to Portal'}
-            </button>
-
-            <div className="pt-2 text-center text-xs text-gray-500">
-              <Link href="/" className="text-clinic-primary hover:underline font-semibold">
-                &larr; Return to Patient Website
-              </Link>
-            </div>
-          </form>
-          </div>
-        </div>
+        <AdminLoginView onSuccess={(newToken) => setToken(newToken)} />
       ) : (
-        /* =========================================================================
-            ADMIN DASHBOARD VIEW
-            ========================================================================= */
         <div className="space-y-6">
-          
-          {/* Header Banner */}
-          <div className="bg-clinic-dark text-white rounded-3xl p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6 shadow-xl border border-white/10">
-            <div className="flex items-center gap-4">
-              <div className="w-14 h-14 rounded-2xl bg-clinic-primary flex items-center justify-center text-clinic-tint font-bold text-xl flex-shrink-0 shadow-inner">
-                BC
-              </div>
-              <div>
-                <div className="flex items-center gap-2">
-                  <h1 className="font-serif font-bold text-xl sm:text-2xl text-white">
-                    Batool Clinic &bull; Doctor OPD Portal
-                  </h1>
-                  <span className="bg-emerald-500/20 text-emerald-300 text-[10px] uppercase font-bold tracking-wider px-2.5 py-0.5 rounded-full border border-emerald-400/30">
-                    Active
-                  </span>
-                </div>
-                <p className="text-xs text-clinic-tint mt-0.5">
-                  Dr. Mohammad Amanulla Rahatwilkar (M.B.B.S.) &bull; Reg. 2020042955
-                </p>
-                <p className="text-[11px] text-gray-300">
-                  Gandhi Chowk, Nagothane &bull; Phone: +91 87796 22311
-                </p>
-              </div>
-            </div>
-
-            <div className="flex items-center gap-2 self-start md:self-center">
-              <button
-                onClick={() => window.print()}
-                className="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold transition flex items-center gap-2 border border-white/10"
-              >
-                <Printer className="w-3.5 h-3.5 text-clinic-light" />
-                <span>Print OPD Sheet</span>
-              </button>
-
-              <button
-                onClick={handleLogout}
-                className="px-4 py-2 rounded-xl bg-rose-600/80 hover:bg-rose-600 text-white text-xs font-bold transition flex items-center gap-2"
-              >
-                <LogOut className="w-3.5 h-3.5" />
-                <span>Sign Out</span>
-              </button>
-            </div>
-          </div>
+          <AdminHeader onLogout={handleLogout} printLabel="Print OPD Sheet" />
 
           {/* Controls & Quick Actions Bar */}
           <div className="bg-white p-5 rounded-2xl border border-gray-200/90 shadow-sm flex flex-wrap items-center justify-between gap-4">
-            
-            {/* Date Selector & Presets */}
             <div className="flex flex-wrap items-center gap-3">
               <span className="text-xs font-bold text-gray-700 flex items-center gap-1.5">
                 <Calendar className="w-4 h-4 text-clinic-primary" />
@@ -379,7 +227,6 @@ export default function AdminPage() {
               </button>
             </div>
 
-            {/* Quick Actions */}
             <div className="flex items-center gap-2">
               <button
                 onClick={() => setShowWalkInModal(true)}
@@ -389,8 +236,13 @@ export default function AdminPage() {
                 <span>Add Walk-In Patient</span>
               </button>
             </div>
-
           </div>
+
+          {dataError && (
+            <div className="p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs">
+              {dataError}
+            </div>
+          )}
 
           {/* Stats Bar */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
@@ -429,7 +281,7 @@ export default function AdminPage() {
               <div className="relative flex-1">
                 <input
                   type="text"
-                  placeholder="Search all patient records by name or 10-digit mobile number..."
+                  placeholder="Search bookings by name, 10-digit mobile number, or reference..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   className="w-full pl-9 pr-4 py-2.5 bg-clinic-bg border border-gray-200 rounded-xl text-xs focus:ring-2 focus:ring-clinic-primary outline-none"
@@ -446,7 +298,10 @@ export default function AdminPage() {
               {searchResults && (
                 <button
                   type="button"
-                  onClick={() => { setSearchResults(null); setSearchQuery(''); }}
+                  onClick={() => {
+                    setSearchResults(null);
+                    setSearchQuery('');
+                  }}
                   className="px-4 py-2.5 bg-gray-100 hover:bg-gray-200 text-xs font-bold rounded-xl"
                 >
                   Clear Results
@@ -454,7 +309,6 @@ export default function AdminPage() {
               )}
             </form>
 
-            {/* Search Results Display */}
             {searchResults && (
               <div className="bg-amber-50/70 p-4 rounded-xl border border-amber-200 space-y-2">
                 <div className="text-xs font-bold text-amber-900">
@@ -465,12 +319,18 @@ export default function AdminPage() {
                 ) : (
                   <div className="space-y-1.5 max-h-48 overflow-y-auto">
                     {searchResults.map((sr, idx) => (
-                      <div key={idx} className="bg-white p-3 rounded-lg border border-gray-200 text-xs flex justify-between items-center">
+                      <div key={idx} className="bg-white p-3 rounded-lg border border-gray-200 text-xs flex justify-between items-center gap-2">
                         <div>
-                          <span className="font-bold text-gray-900">{sr.name}</span> &bull; +91 {sr.phone}
+                          <Link
+                            href={`/admin/patients?phone=${encodeURIComponent(sr.phone)}`}
+                            className="font-bold text-clinic-primary hover:underline"
+                          >
+                            {sr.name}
+                          </Link>{' '}
+                          &bull; +91 {sr.phone}
                         </div>
                         <div className="text-gray-500">
-                          {sr.date} at {sr.timeLabel} &bull; <span className="font-bold capitalize">{sr.status}</span>
+                          {sr.date} ({sr.reference}) &bull; <span className="font-bold capitalize">{sr.status}</span>
                         </div>
                       </div>
                     ))}
@@ -492,7 +352,6 @@ export default function AdminPage() {
                 </p>
               </div>
 
-              {/* Status Filter Buttons */}
               <div className="flex items-center gap-1.5 bg-clinic-bg p-1 rounded-xl border border-gray-200 text-xs">
                 {['all', 'booked', 'completed', 'cancelled', 'no-show'].map((st) => (
                   <button
@@ -510,7 +369,6 @@ export default function AdminPage() {
               </div>
             </div>
 
-            {/* Appointments Table */}
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs border-collapse">
                 <thead className="bg-clinic-bg text-gray-500 uppercase font-bold text-[10px] tracking-wider border-b border-gray-200">
@@ -540,14 +398,12 @@ export default function AdminPage() {
                   ) : (
                     filteredAppointments.map((appt, idx) => (
                       <tr key={appt.id} className="hover:bg-clinic-bg/40 transition">
-                        {/* Serial */}
                         <td className="py-3.5 px-4">
                           <span className="w-7 h-7 rounded-lg bg-clinic-tint text-clinic-primary font-bold flex items-center justify-center font-serif text-xs shadow-sm">
-                            #{idx + 1}
+                            #{appt.tokenNumber || idx + 1}
                           </span>
                         </td>
 
-                        {/* Session / Time */}
                         <td className="py-3.5 px-4">
                           <div className="font-bold text-clinic-dark text-xs uppercase tracking-wider">
                             {appt.session === 'evening' ? 'Evening OPD' : 'Morning OPD'}
@@ -555,11 +411,18 @@ export default function AdminPage() {
                           <div className="text-[11px] text-gray-500 font-mono">
                             {appt.session === 'evening' ? '4:00 PM – 8:30 PM' : '9:30 AM – 2:00 PM'}
                           </div>
+                          <div className="text-[10px] text-gray-400 font-mono">
+                            Ref: {appt.reference}
+                          </div>
                         </td>
 
-                        {/* Patient Info */}
                         <td className="py-3.5 px-4">
-                          <div className="font-bold text-gray-900 text-sm">{appt.name}</div>
+                          <Link
+                            href={`/admin/patients?phone=${encodeURIComponent(appt.phone)}`}
+                            className="font-bold text-gray-900 hover:text-clinic-primary hover:underline text-sm inline-block"
+                          >
+                            {appt.name}
+                          </Link>
                           <div className="text-[11px] text-gray-500 flex items-center gap-1.5 mt-0.5">
                             <span className="font-mono">+91 {appt.phone}</span>
                             {appt.age && <span>&bull; {appt.age}y</span>}
@@ -572,7 +435,6 @@ export default function AdminPage() {
                           )}
                         </td>
 
-                        {/* Reason */}
                         <td className="py-3.5 px-4 max-w-xs text-gray-600">
                           <div className="truncate">{appt.reason || '—'}</div>
                           {appt.source === 'walk-in' && (
@@ -582,25 +444,32 @@ export default function AdminPage() {
                           )}
                         </td>
 
-                        {/* Status */}
                         <td className="py-3.5 px-4">
-                          <span className={`px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider ${
-                            appt.status === 'booked'
-                              ? 'bg-emerald-100 text-emerald-800'
-                              : appt.status === 'completed'
-                              ? 'bg-blue-100 text-blue-800'
-                              : appt.status === 'cancelled'
-                              ? 'bg-rose-100 text-rose-800'
-                              : 'bg-amber-100 text-amber-800'
-                          }`}>
+                          <span
+                            className={`px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider ${
+                              appt.status === 'booked'
+                                ? 'bg-emerald-100 text-emerald-800'
+                                : appt.status === 'completed'
+                                ? 'bg-blue-100 text-blue-800'
+                                : appt.status === 'cancelled'
+                                ? 'bg-rose-100 text-rose-800'
+                                : 'bg-amber-100 text-amber-800'
+                            }`}
+                          >
                             {appt.status}
                           </span>
                         </td>
 
-                        {/* Actions & WhatsApp */}
                         <td className="py-3.5 px-4 text-right">
                           <div className="flex items-center justify-end gap-1.5">
-                            {/* Direct Email Patient Button */}
+                            <Link
+                              href={`/admin/patients?phone=${encodeURIComponent(appt.phone)}`}
+                              className="p-1.5 rounded-lg bg-clinic-tint/60 hover:bg-clinic-tint text-clinic-primary transition"
+                              title="View Full User Details"
+                            >
+                              <UserCheck className="w-4 h-4" />
+                            </Link>
+
                             {appt.email && (
                               <a
                                 href={`mailto:${appt.email}?subject=${encodeURIComponent(
@@ -613,7 +482,6 @@ export default function AdminPage() {
                               </a>
                             )}
 
-                            {/* WhatsApp Patient Button */}
                             {appt.patientWhatsAppUrl && (
                               <a
                                 href={appt.patientWhatsAppUrl}
@@ -666,13 +534,10 @@ export default function AdminPage() {
               </table>
             </div>
           </div>
-
         </div>
       )}
 
-      {/* =========================================================================
-          WALK-IN MODAL POPUP
-          ========================================================================= */}
+      {/* Walk-In Modal */}
       {showWalkInModal && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
           <div className="bg-white rounded-3xl max-w-sm w-full p-6 space-y-4 shadow-2xl border border-gray-200 animate-fade-in">
@@ -751,7 +616,6 @@ export default function AdminPage() {
           </div>
         </div>
       )}
-
     </div>
   );
 }

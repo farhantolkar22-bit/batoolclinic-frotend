@@ -8,8 +8,8 @@ import { Phone, Mail, MapPin, ShieldCheck } from 'lucide-react';
 export default function Footer() {
   const pathname = usePathname();
 
-  // Hide site footer on Admin Panel & Login pages
-  if (pathname?.startsWith('/admin') || pathname?.startsWith('/login')) {
+  // Hide site footer on Admin Panel routes
+  if (pathname?.startsWith('/admin')) {
     return null;
   }
 
