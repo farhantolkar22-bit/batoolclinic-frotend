@@ -245,7 +245,7 @@ export default function ContactPage() {
                 </span>
               </div>
 
-              <div className="relative w-full h-[380px] sm:h-[460px] rounded-2xl overflow-hidden border border-gray-200 shadow-inner">
+              <div className="relative w-full h-[280px] sm:h-[400px] lg:h-[460px] rounded-2xl overflow-hidden border border-gray-200 shadow-inner">
                 <iframe
                   title="Batool Clinic Location Gandhi Chowk Nagothane"
                   src="https://maps.google.com/maps?q=Gandhi+Chowk,+Nagothane,+Maharashtra+402106&t=&z=16&ie=UTF8&iwloc=&output=embed"

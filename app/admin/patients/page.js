@@ -163,11 +163,11 @@ function PatientsDirectoryContent() {
   const returningCount = patients.filter((p) => p.totalBookings > 1).length;
 
   return (
-    <div className="py-8 md:py-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-8">
+    <div className="py-5 sm:py-8 md:py-12 px-3 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-6 sm:space-y-8">
       {!token ? (
         <AdminLoginView onSuccess={(newToken) => setToken(newToken)} />
       ) : (
-        <div className="space-y-6">
+        <div className="space-y-5 sm:space-y-6">
           <AdminHeader onLogout={handleLogout} printLabel="Print Patient List" />
 
           {/* Summary Stats */}
@@ -204,21 +204,21 @@ function PatientsDirectoryContent() {
           {/* Search & Refresh Bar */}
           <div className="bg-white p-4 rounded-2xl border border-gray-200 shadow-sm">
             <form onSubmit={handleSearchSubmit} className="flex flex-wrap gap-2">
-              <div className="relative flex-1 min-w-[220px]">
+              <div className="relative flex-1 min-w-[200px]">
                 <input
                   type="text"
-                  placeholder="Filter users by name, mobile number, email, or booking reference..."
+                  placeholder="Filter users by name, mobile, email, or booking ref..."
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
-                  className="w-full pl-9 pr-4 py-2.5 bg-clinic-bg border border-gray-200 rounded-xl text-xs focus:ring-2 focus:ring-clinic-primary outline-none"
+                  className="w-full pl-9 pr-4 py-2.5 bg-clinic-bg border border-gray-200 rounded-xl text-base sm:text-sm focus:ring-2 focus:ring-clinic-primary outline-none"
                 />
-                <Search className="w-4 h-4 text-gray-400 absolute left-3 top-3" />
+                <Search className="w-4 h-4 text-gray-500 absolute left-3 top-1/2 -translate-y-1/2" />
               </div>
 
               <button
                 type="submit"
                 disabled={loading}
-                className="px-5 py-2.5 bg-clinic-primary hover:bg-clinic-dark text-white text-xs font-bold rounded-xl transition"
+                className="w-full sm:w-auto px-5 py-2.5 bg-clinic-primary hover:bg-clinic-dark text-white text-xs sm:text-sm font-bold rounded-xl transition whitespace-nowrap"
               >
                 {loading ? 'Loading...' : 'Search Users'}
               </button>
@@ -270,7 +270,100 @@ function PatientsDirectoryContent() {
               </div>
             </div>
 
-            <div className="overflow-x-auto">
+            {/* Mobile Card List */}
+            <div className="md:hidden space-y-3">
+              {loading ? (
+                <div className="py-10 text-center text-xs text-gray-500">
+                  Loading patient records...
+                </div>
+              ) : patients.length === 0 ? (
+                <div className="py-10 text-center text-xs text-gray-500">
+                  No patient records found yet.
+                </div>
+              ) : (
+                patients.map((patient) => (
+                  <div
+                    key={patient.phone}
+                    className="p-4 rounded-2xl border border-gray-200 bg-clinic-bg/40 space-y-3"
+                  >
+                    <div className="flex items-start justify-between gap-2">
+                      <div>
+                        <div className="font-bold text-gray-900 text-sm">{patient.name}</div>
+                        <div className="text-[11px] text-gray-500">
+                          First visit: {patient.firstVisitDate}
+                        </div>
+                      </div>
+                      <span className="px-2.5 py-1 rounded-full bg-clinic-tint text-clinic-primary text-[11px] font-bold whitespace-nowrap">
+                        {patient.totalBookings} Total
+                      </span>
+                    </div>
+
+                    <div className="space-y-1 text-xs">
+                      <a
+                        href={`tel:+91${patient.phone}`}
+                        className="font-mono font-semibold text-clinic-dark flex items-center gap-1.5"
+                      >
+                        <Phone className="w-3.5 h-3.5 text-clinic-primary" />
+                        <span>+91 {patient.phone}</span>
+                      </a>
+                      {patient.email ? (
+                        <div className="text-[11px] text-clinic-primary flex items-center gap-1.5 truncate">
+                          <Mail className="w-3.5 h-3.5 shrink-0" />
+                          <span className="truncate">{patient.email}</span>
+                        </div>
+                      ) : (
+                        <div className="text-[11px] text-gray-400">No email provided</div>
+                      )}
+                      <div className="text-[11px] text-gray-600 capitalize">
+                        Age/Gender: {patient.age !== null ? `${patient.age} yrs` : '—'} &bull;{' '}
+                        {patient.gender || '—'}
+                      </div>
+                      <div className="pt-1 text-[11px] text-gray-600 bg-white/80 px-3 py-2 rounded-xl border border-gray-200/70">
+                        <span className="font-semibold text-clinic-dark">
+                          Last ({patient.lastVisitDate}):{' '}
+                        </span>
+                        {patient.lastReason || 'General Consultation'}
+                      </div>
+                    </div>
+
+                    <div className="flex flex-wrap gap-2 pt-1">
+                      <button
+                        onClick={() => setSelectedPatient(patient)}
+                        className="flex-1 inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-clinic-primary text-white font-bold text-xs transition"
+                      >
+                        <Eye className="w-3.5 h-3.5" />
+                        <span>Full Details</span>
+                      </button>
+
+                      {patient.patientWhatsAppUrl && (
+                        <a
+                          href={patient.patientWhatsAppUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="flex-1 inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-emerald-600 text-white font-bold text-xs transition"
+                        >
+                          <MessageCircle className="w-3.5 h-3.5" />
+                          <span>WhatsApp</span>
+                        </a>
+                      )}
+
+                      {patient.email && (
+                        <a
+                          href={`mailto:${patient.email}`}
+                          className="inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-blue-50 text-blue-700 font-bold text-xs transition"
+                        >
+                          <Mail className="w-3.5 h-3.5" />
+                          <span>Email</span>
+                        </a>
+                      )}
+                    </div>
+                  </div>
+                ))
+              )}
+            </div>
+
+            {/* Desktop Table */}
+            <div className="hidden md:block overflow-x-auto">
               <table className="w-full text-left text-xs border-collapse">
                 <thead className="bg-clinic-bg text-gray-500 uppercase font-bold text-[10px] tracking-wider border-b border-gray-200">
                   <tr>
@@ -397,8 +490,8 @@ function PatientsDirectoryContent() {
 
       {/* Full Patient Details & Booking History Modal */}
       {selectedPatient && (
-        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white rounded-3xl max-w-3xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 space-y-6 shadow-2xl border border-gray-200">
+        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+          <div className="bg-white rounded-3xl max-w-3xl w-full max-h-[92vh] overflow-y-auto p-4 sm:p-8 space-y-5 sm:space-y-6 shadow-2xl border border-gray-200 animate-fade-in">
             <div className="flex items-start justify-between gap-4 pb-4 border-b border-gray-100">
               <div className="flex items-center gap-3">
                 <div className="w-12 h-12 rounded-2xl bg-clinic-tint text-clinic-primary flex items-center justify-center">

@@ -219,8 +219,8 @@ function BookingContent() {
   ];
 
   return (
-    <div className="py-12 md:py-20 bg-clinic-bg min-h-[85vh]">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+    <div className="py-8 sm:py-12 md:py-16 bg-clinic-bg min-h-[85vh]">
+      <div className="max-w-4xl mx-auto px-3 sm:px-6 lg:px-8 space-y-8 sm:space-y-10">
         
         {/* Title Header */}
         <div className="text-center max-w-2xl mx-auto space-y-3">
@@ -340,10 +340,10 @@ function BookingContent() {
                 <span>Send to Doctor on WhatsApp (+91 87796 22311)</span>
               </a>
 
-              <div className="flex flex-col sm:flex-row gap-2 justify-center pt-1">
+              <div className="flex flex-col sm:flex-row gap-2.5 justify-center pt-1">
                 <button
                   onClick={handleDownloadCalendar}
-                  className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-white border border-gray-300 hover:bg-gray-50 text-gray-700 font-semibold text-xs transition"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-white border border-gray-300 hover:bg-gray-50 text-gray-700 font-semibold text-xs sm:text-sm transition"
                 >
                   <Download className="w-4 h-4 text-clinic-primary" />
                   <span>Add to Calendar</span>
@@ -351,7 +351,7 @@ function BookingContent() {
 
                 <button
                   onClick={resetBookingForm}
-                  className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-clinic-tint/60 hover:bg-clinic-tint text-clinic-dark font-semibold text-xs transition"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-clinic-tint/60 hover:bg-clinic-tint text-clinic-dark font-semibold text-xs sm:text-sm transition"
                 >
                   <RotateCcw className="w-3.5 h-3.5" />
                   <span>Book Another Appointment</span>
@@ -368,8 +368,8 @@ function BookingContent() {
           /* =========================================================================
               MAIN APPOINTMENT BOOKING FORM
               ========================================================================= */
-          <div className="bg-white rounded-3xl p-6 sm:p-10 border border-gray-200/90 shadow-xl space-y-8">
-            <form onSubmit={handleFormSubmit} className="space-y-8">
+          <div className="bg-white rounded-3xl p-4 sm:p-8 lg:p-10 border border-gray-200/90 shadow-xl space-y-6 sm:space-y-8">
+            <form onSubmit={handleFormSubmit} className="space-y-6 sm:space-y-8">
               
               {/* HIDDEN HONEYPOT FIELD (Spam Bot Trap) */}
               <input
@@ -402,7 +402,7 @@ function BookingContent() {
                       min={new Date().toISOString().slice(0, 10)}
                       onChange={(e) => setSelectedDate(e.target.value)}
                       required
-                      className="w-full pl-10 pr-4 py-3 bg-clinic-bg border border-gray-300 rounded-xl text-sm font-bold text-clinic-dark focus:bg-white focus:ring-2 focus:ring-clinic-primary outline-none transition"
+                      className="w-full pl-10 pr-4 py-3 bg-clinic-bg border border-gray-300 rounded-xl text-base sm:text-sm font-bold text-clinic-dark focus:bg-white focus:ring-2 focus:ring-clinic-primary outline-none transition"
                     />
                   </div>
                   
@@ -513,12 +513,13 @@ function BookingContent() {
                       <input
                         type="text"
                         name="name"
+                        autoComplete="name"
                         value={formData.name}
                         onChange={handleInputChange}
                         placeholder="e.g. Ramesh Patil"
                         maxLength={80}
                         required
-                        className="w-full pl-9 pr-3.5 py-3 bg-clinic-bg border border-gray-300 rounded-xl text-sm focus:bg-white focus:ring-2 focus:ring-clinic-primary outline-none"
+                        className="w-full pl-9 pr-3.5 py-3 bg-clinic-bg border border-gray-300 rounded-xl text-base sm:text-sm focus:bg-white focus:ring-2 focus:ring-clinic-primary outline-none"
                       />
                       <User className="w-4 h-4 text-gray-400 absolute left-3 top-3.5" />
                     </div>
@@ -532,13 +533,15 @@ function BookingContent() {
                     <div className="relative">
                       <input
                         type="tel"
+                        inputMode="tel"
+                        autoComplete="tel"
                         name="phone"
                         value={formData.phone}
                         onChange={handleInputChange}
                         placeholder="e.g. 9876543210"
                         maxLength={15}
                         required
-                        className="w-full pl-9 pr-3.5 py-3 bg-clinic-bg border border-gray-300 rounded-xl text-sm focus:bg-white focus:ring-2 focus:ring-clinic-primary outline-none font-mono"
+                        className="w-full pl-9 pr-3.5 py-3 bg-clinic-bg border border-gray-300 rounded-xl text-base sm:text-sm focus:bg-white focus:ring-2 focus:ring-clinic-primary outline-none font-mono"
                       />
                       <Phone className="w-4 h-4 text-gray-400 absolute left-3 top-3.5" />
                     </div>
@@ -552,13 +555,14 @@ function BookingContent() {
                     <div className="relative">
                       <input
                         type="email"
+                        autoComplete="email"
                         name="email"
                         value={formData.email}
                         onChange={handleInputChange}
                         placeholder="e.g. patient@gmail.com"
                         maxLength={120}
                         required
-                        className="w-full pl-9 pr-3.5 py-3 bg-clinic-bg border border-gray-300 rounded-xl text-sm focus:bg-white focus:ring-2 focus:ring-clinic-primary outline-none"
+                        className="w-full pl-9 pr-3.5 py-3 bg-clinic-bg border border-gray-300 rounded-xl text-base sm:text-sm focus:bg-white focus:ring-2 focus:ring-clinic-primary outline-none"
                       />
                       <Mail className="w-4 h-4 text-gray-400 absolute left-3 top-3.5" />
                     </div>
@@ -571,13 +575,14 @@ function BookingContent() {
                     </label>
                     <input
                       type="number"
+                      inputMode="numeric"
                       name="age"
                       min={0}
                       max={120}
                       value={formData.age}
                       onChange={handleInputChange}
                       placeholder="e.g. 35"
-                      className="w-full px-3.5 py-3 bg-clinic-bg border border-gray-300 rounded-xl text-sm focus:bg-white focus:ring-2 focus:ring-clinic-primary outline-none"
+                      className="w-full px-3.5 py-3 bg-clinic-bg border border-gray-300 rounded-xl text-base sm:text-sm focus:bg-white focus:ring-2 focus:ring-clinic-primary outline-none"
                     />
                   </div>
 
@@ -590,7 +595,7 @@ function BookingContent() {
                       name="gender"
                       value={formData.gender}
                       onChange={handleInputChange}
-                      className="w-full px-3.5 py-3 bg-clinic-bg border border-gray-300 rounded-xl text-sm focus:bg-white focus:ring-2 focus:ring-clinic-primary outline-none"
+                      className="w-full px-3.5 py-3 bg-clinic-bg border border-gray-300 rounded-xl text-base sm:text-sm focus:bg-white focus:ring-2 focus:ring-clinic-primary outline-none"
                     >
                       <option value="">Select Gender</option>
                       <option value="male">Male</option>
@@ -618,7 +623,7 @@ function BookingContent() {
                       placeholder="Describe your symptoms or procedure (e.g. High fever for 2 days, trauma cut needing stitches, blood pressure check)..."
                       maxLength={300}
                       required
-                      className="w-full pl-9 pr-3.5 py-2.5 bg-clinic-bg border border-gray-300 rounded-xl text-sm focus:bg-white focus:ring-2 focus:ring-clinic-primary outline-none resize-none"
+                      className="w-full pl-9 pr-3.5 py-2.5 bg-clinic-bg border border-gray-300 rounded-xl text-base sm:text-sm focus:bg-white focus:ring-2 focus:ring-clinic-primary outline-none resize-none"
                     />
                     <MessageSquare className="w-4 h-4 text-gray-400 absolute left-3 top-3" />
                   </div>

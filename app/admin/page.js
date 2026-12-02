@@ -194,16 +194,16 @@ export default function AdminPage() {
   }
 
   return (
-    <div className="py-8 md:py-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-8">
+    <div className="py-5 sm:py-8 md:py-12 px-3 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-6 sm:space-y-8">
       {!token ? (
         <AdminLoginView onSuccess={(newToken) => setToken(newToken)} />
       ) : (
-        <div className="space-y-6">
+        <div className="space-y-5 sm:space-y-6">
           <AdminHeader onLogout={handleLogout} printLabel="Print OPD Sheet" />
 
           {/* Controls & Quick Actions Bar */}
-          <div className="bg-white p-5 rounded-2xl border border-gray-200/90 shadow-sm flex flex-wrap items-center justify-between gap-4">
-            <div className="flex flex-wrap items-center gap-3">
+          <div className="bg-white p-4 sm:p-5 rounded-2xl border border-gray-200/90 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-3.5">
+            <div className="flex flex-wrap items-center gap-2.5 w-full lg:w-auto">
               <span className="text-xs font-bold text-gray-700 flex items-center gap-1.5">
                 <Calendar className="w-4 h-4 text-clinic-primary" />
                 <span>OPD Date:</span>
@@ -213,40 +213,42 @@ export default function AdminPage() {
                 type="date"
                 value={selectedDate}
                 onChange={(e) => handleDateChange(e.target.value)}
-                className="px-3 py-2 bg-clinic-bg border border-gray-300 rounded-xl text-xs font-bold text-clinic-dark focus:ring-2 focus:ring-clinic-primary outline-none"
+                className="w-full sm:w-auto px-3 py-2.5 bg-clinic-bg border border-gray-300 rounded-xl text-base sm:text-xs font-bold text-clinic-dark focus:ring-2 focus:ring-clinic-primary outline-none"
               />
 
-              <button
-                onClick={() => handleDateChange(new Date().toISOString().slice(0, 10))}
-                className="px-3 py-1.5 text-xs font-semibold rounded-lg bg-gray-100 hover:bg-gray-200 text-gray-700 transition"
-              >
-                Today
-              </button>
+              <div className="flex items-center gap-2">
+                <button
+                  onClick={() => handleDateChange(new Date().toISOString().slice(0, 10))}
+                  className="px-3.5 py-2 text-xs font-semibold rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-700 transition"
+                >
+                  Today
+                </button>
 
-              <button
-                onClick={() => {
-                  const d = new Date();
-                  d.setDate(d.getDate() + 1);
-                  handleDateChange(d.toISOString().slice(0, 10));
-                }}
-                className="px-3 py-1.5 text-xs font-semibold rounded-lg bg-gray-100 hover:bg-gray-200 text-gray-700 transition"
-              >
-                Tomorrow
-              </button>
+                <button
+                  onClick={() => {
+                    const d = new Date();
+                    d.setDate(d.getDate() + 1);
+                    handleDateChange(d.toISOString().slice(0, 10));
+                  }}
+                  className="px-3.5 py-2 text-xs font-semibold rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-700 transition"
+                >
+                  Tomorrow
+                </button>
 
-              <button
-                onClick={loadAppointments}
-                className="p-2 rounded-xl bg-clinic-tint hover:bg-clinic-light/50 text-clinic-dark transition"
-                title="Refresh Appointments"
-              >
-                <RefreshCw className="w-3.5 h-3.5" />
-              </button>
+                <button
+                  onClick={loadAppointments}
+                  className="p-2.5 rounded-xl bg-clinic-tint hover:bg-clinic-light/50 text-clinic-dark transition"
+                  title="Refresh Appointments"
+                >
+                  <RefreshCw className="w-4 h-4" />
+                </button>
+              </div>
             </div>
 
-            <div className="flex items-center gap-2">
+            <div className="w-full lg:w-auto">
               <button
                 onClick={() => setShowWalkInModal(true)}
-                className="px-4 py-2 bg-clinic-primary hover:bg-clinic-dark text-white text-xs font-bold rounded-xl shadow transition flex items-center gap-2"
+                className="w-full lg:w-auto px-4 py-2.5 bg-clinic-primary hover:bg-clinic-dark text-white text-xs sm:text-sm font-bold rounded-xl shadow transition flex items-center justify-center gap-2 whitespace-nowrap"
               >
                 <Plus className="w-4 h-4 text-clinic-tint" />
                 <span>Add Walk-In Patient</span>
@@ -294,20 +296,20 @@ export default function AdminPage() {
           {/* Global Search Bar */}
           <div className="bg-white p-4 sm:p-5 rounded-2xl border border-gray-200 shadow-sm space-y-3">
             <form onSubmit={handleSearch} className="flex flex-wrap gap-2.5">
-              <div className="relative flex-1 min-w-[220px]">
+              <div className="relative flex-1 min-w-[200px]">
                 <input
                   type="text"
-                  placeholder="Search bookings by name, 10-digit mobile number, or reference..."
+                  placeholder="Search bookings by name, mobile, or reference..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full pl-9 pr-4 py-2.5 bg-clinic-bg border border-gray-200 rounded-xl text-xs sm:text-sm focus:ring-2 focus:ring-clinic-primary outline-none"
+                  className="w-full pl-9 pr-4 py-2.5 bg-clinic-bg border border-gray-200 rounded-xl text-base sm:text-sm focus:ring-2 focus:ring-clinic-primary outline-none"
                 />
                 <Search className="w-4 h-4 text-gray-500 absolute left-3 top-1/2 -translate-y-1/2" />
               </div>
               <button
                 type="submit"
                 disabled={searching}
-                className="px-5 py-2.5 bg-clinic-tint hover:bg-clinic-light/60 text-clinic-dark text-xs sm:text-sm font-bold rounded-xl transition whitespace-nowrap"
+                className="w-full sm:w-auto px-5 py-2.5 bg-clinic-tint hover:bg-clinic-light/60 text-clinic-dark text-xs sm:text-sm font-bold rounded-xl transition whitespace-nowrap"
               >
                 {searching ? 'Searching...' : 'Search Patient'}
               </button>
@@ -335,7 +337,7 @@ export default function AdminPage() {
                 ) : (
                   <div className="space-y-1.5 max-h-48 overflow-y-auto">
                     {searchResults.map((sr, idx) => (
-                      <div key={idx} className="bg-white p-3 rounded-lg border border-gray-200 text-xs flex justify-between items-center gap-2">
+                      <div key={idx} className="bg-white p-3 rounded-lg border border-gray-200 text-xs flex flex-wrap justify-between items-center gap-2">
                         <div>
                           <Link
                             href={`/admin/patients?phone=${encodeURIComponent(sr.phone)}`}
@@ -388,7 +390,154 @@ export default function AdminPage() {
               </div>
             </div>
 
-            <div className="overflow-x-auto">
+            {/* Mobile Card List (Easy thumb management on phones) */}
+            <div className="md:hidden space-y-3">
+              {dataLoading ? (
+                <div className="py-10 text-center text-xs text-gray-500">
+                  Loading OPD schedule for {selectedDate}...
+                </div>
+              ) : appointments.length === 0 ? (
+                <div className="py-10 text-center text-xs text-gray-500 space-y-1.5">
+                  <p className="font-semibold text-gray-600">No appointments found matching filter for {selectedDate}.</p>
+                  <p className="text-[11px] text-gray-400">Tap &quot;Add Walk-In Patient&quot; above to book immediately.</p>
+                </div>
+              ) : (
+                appointments.map((appt, idx) => (
+                  <div
+                    key={appt.id}
+                    className="p-4 rounded-2xl border border-gray-200 bg-clinic-bg/40 space-y-3"
+                  >
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="flex items-center gap-2.5">
+                        <span className="w-8 h-8 rounded-xl bg-clinic-tint text-clinic-primary font-bold flex items-center justify-center font-serif text-sm shadow-sm shrink-0">
+                          #{appt.tokenNumber || idx + 1}
+                        </span>
+                        <div>
+                          <div className="font-bold text-clinic-dark text-xs uppercase tracking-wider">
+                            {appt.session === 'evening' ? 'Evening OPD' : 'Morning OPD'}
+                          </div>
+                          <div className="text-[11px] text-gray-500 font-mono">
+                            {appt.session === 'evening' ? '4:00 PM – 8:30 PM' : '9:30 AM – 2:00 PM'} &bull; {appt.reference}
+                          </div>
+                        </div>
+                      </div>
+
+                      <span
+                        className={`px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider whitespace-nowrap shrink-0 ${
+                          appt.status === 'booked'
+                            ? 'bg-emerald-100 text-emerald-800'
+                            : appt.status === 'completed'
+                            ? 'bg-blue-100 text-blue-800'
+                            : appt.status === 'cancelled'
+                            ? 'bg-rose-100 text-rose-800'
+                            : 'bg-amber-100 text-amber-800'
+                        }`}
+                      >
+                        {appt.status}
+                      </span>
+                    </div>
+
+                    <div className="space-y-1 text-xs">
+                      <Link
+                        href={`/admin/patients?phone=${encodeURIComponent(appt.phone)}`}
+                        className="font-bold text-gray-900 hover:text-clinic-primary text-sm inline-block"
+                      >
+                        {appt.name}
+                      </Link>
+                      <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-gray-600">
+                        <a href={`tel:+91${appt.phone}`} className="font-mono font-semibold text-clinic-primary">
+                          +91 {appt.phone}
+                        </a>
+                        {appt.age && <span>&bull; {appt.age}y</span>}
+                        {appt.gender && <span className="capitalize">&bull; {appt.gender}</span>}
+                      </div>
+                      {appt.email && (
+                        <div className="text-[11px] text-clinic-primary truncate">{appt.email}</div>
+                      )}
+                      <div className="pt-1 text-gray-700 bg-white/80 px-3 py-2 rounded-xl border border-gray-200/70">
+                        <span className="font-semibold text-gray-500">Note: </span>
+                        {appt.reason || 'General Consultation'}
+                        {appt.source === 'walk-in' && (
+                          <span className="ml-2 text-[9px] bg-purple-100 text-purple-700 px-1.5 py-0.5 rounded font-bold uppercase tracking-wider">
+                            Walk-in
+                          </span>
+                        )}
+                      </div>
+                    </div>
+
+                    {/* Touch-friendly Actions */}
+                    <div className="pt-1 space-y-2">
+                      {appt.status === 'booked' && (
+                        <div className="grid grid-cols-3 gap-2">
+                          <button
+                            onClick={() => handleStatusUpdate(appt.id, 'completed')}
+                            className="py-2 bg-blue-50 hover:bg-blue-100 text-blue-700 font-bold rounded-xl text-xs transition"
+                          >
+                            Done
+                          </button>
+                          <button
+                            onClick={() => handleStatusUpdate(appt.id, 'no-show')}
+                            className="py-2 bg-amber-50 hover:bg-amber-100 text-amber-700 font-bold rounded-xl text-xs transition"
+                          >
+                            No-show
+                          </button>
+                          <button
+                            onClick={() => handleStatusUpdate(appt.id, 'cancelled')}
+                            className="py-2 bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold rounded-xl text-xs transition"
+                          >
+                            Cancel
+                          </button>
+                        </div>
+                      )}
+
+                      {appt.status === 'cancelled' && (
+                        <button
+                          onClick={() => handleStatusUpdate(appt.id, 'booked')}
+                          className="w-full py-2 bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold rounded-xl text-xs transition"
+                        >
+                          Restore Booking
+                        </button>
+                      )}
+
+                      <div className="flex flex-wrap gap-2">
+                        <Link
+                          href={`/admin/patients?phone=${encodeURIComponent(appt.phone)}`}
+                          className="flex-1 inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-clinic-tint/80 text-clinic-dark font-bold text-xs transition"
+                        >
+                          <UserCheck className="w-3.5 h-3.5 text-clinic-primary" />
+                          <span>Details</span>
+                        </Link>
+                        {appt.patientWhatsAppUrl && (
+                          <a
+                            href={appt.patientWhatsAppUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="flex-1 inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-emerald-600 text-white font-bold text-xs transition"
+                          >
+                            <MessageCircle className="w-3.5 h-3.5" />
+                            <span>WhatsApp</span>
+                          </a>
+                        )}
+                        {appt.email && (
+                          <a
+                            href={`mailto:${appt.email}?subject=${encodeURIComponent(
+                              `Batool Clinic Appointment #${appt.tokenNumber} (${appt.date})`
+                            )}`}
+                            className="inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-blue-50 text-blue-700 font-bold text-xs transition"
+                          >
+                            <Mail className="w-3.5 h-3.5" />
+                            <span>Email</span>
+                          </a>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                ))
+              )}
+            </div>
+
+            {/* Desktop Table */}
+            <div className="hidden md:block overflow-x-auto">
               <table className="w-full text-left text-xs border-collapse">
                 <thead className="bg-clinic-bg text-gray-500 uppercase font-bold text-[10px] tracking-wider border-b border-gray-200">
                   <tr>
@@ -585,7 +734,7 @@ export default function AdminPage() {
                   required
                   value={walkInData.name}
                   onChange={(e) => setWalkInData({ ...walkInData, name: e.target.value })}
-                  className="w-full px-3.5 py-2.5 border border-gray-300 rounded-xl outline-none focus:ring-2 focus:ring-clinic-primary"
+                  className="w-full px-3.5 py-2.5 border border-gray-300 rounded-xl text-base sm:text-xs outline-none focus:ring-2 focus:ring-clinic-primary"
                   placeholder="e.g. Ramesh Patil"
                 />
               </div>
@@ -594,10 +743,11 @@ export default function AdminPage() {
                 <label className="font-bold text-gray-700 block mb-1">Mobile Number *</label>
                 <input
                   type="tel"
+                  inputMode="tel"
                   required
                   value={walkInData.phone}
                   onChange={(e) => setWalkInData({ ...walkInData, phone: e.target.value })}
-                  className="w-full px-3.5 py-2.5 border border-gray-300 rounded-xl outline-none focus:ring-2 focus:ring-clinic-primary"
+                  className="w-full px-3.5 py-2.5 border border-gray-300 rounded-xl text-base sm:text-xs outline-none focus:ring-2 focus:ring-clinic-primary"
                   placeholder="10-digit number"
                 />
               </div>
@@ -607,7 +757,7 @@ export default function AdminPage() {
                 <select
                   value={walkInData.session || 'morning'}
                   onChange={(e) => setWalkInData({ ...walkInData, session: e.target.value })}
-                  className="w-full px-3.5 py-2.5 border border-gray-300 rounded-xl outline-none focus:ring-2 focus:ring-clinic-primary bg-white"
+                  className="w-full px-3.5 py-2.5 border border-gray-300 rounded-xl text-base sm:text-xs outline-none focus:ring-2 focus:ring-clinic-primary bg-white"
                 >
                   <option value="morning">Morning OPD (9:30 AM – 2:00 PM)</option>
                   <option value="evening">Evening OPD (4:00 PM – 8:30 PM)</option>
@@ -620,7 +770,7 @@ export default function AdminPage() {
                   type="text"
                   value={walkInData.reason}
                   onChange={(e) => setWalkInData({ ...walkInData, reason: e.target.value })}
-                  className="w-full px-3.5 py-2.5 border border-gray-300 rounded-xl outline-none focus:ring-2 focus:ring-clinic-primary"
+                  className="w-full px-3.5 py-2.5 border border-gray-300 rounded-xl text-base sm:text-xs outline-none focus:ring-2 focus:ring-clinic-primary"
                   placeholder="e.g. Suturing, Fever, Dressing"
                 />
               </div>

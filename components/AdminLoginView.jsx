@@ -74,7 +74,7 @@ export default function AdminLoginView({ onSuccess }) {
               placeholder="Enter doctor email"
               defaultValue=""
               required
-              className="w-full px-4 py-3 bg-clinic-bg border border-gray-300 rounded-xl text-sm focus:ring-2 focus:ring-clinic-primary outline-none"
+              className="w-full px-4 py-3 bg-clinic-bg border border-gray-300 rounded-xl text-base sm:text-sm focus:ring-2 focus:ring-clinic-primary outline-none"
             />
           </div>
 
@@ -92,7 +92,7 @@ export default function AdminLoginView({ onSuccess }) {
                 placeholder="Enter password"
                 defaultValue=""
                 required
-                className="w-full pl-4 pr-20 py-3 bg-clinic-bg border border-gray-300 rounded-xl text-sm focus:ring-2 focus:ring-clinic-primary outline-none"
+                className="w-full pl-4 pr-20 py-3 bg-clinic-bg border border-gray-300 rounded-xl text-base sm:text-sm focus:ring-2 focus:ring-clinic-primary outline-none"
               />
               <button
                 type="button"

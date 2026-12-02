@@ -21,12 +21,12 @@ export default function HomePage() {
   ];
 
   return (
-    <div className="space-y-16 md:space-y-24 pb-16">
+    <div className="space-y-12 sm:space-y-16 md:space-y-24 pb-16">
       
       {/* =========================================================================
           HERO SECTION — FEATURING DR. RAHATWILKAR'S PORTRAIT & CLINIC PHOTOS
           ========================================================================= */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-clinic-tint/35 via-white to-clinic-bg pt-8 pb-16 md:pt-14 md:pb-24 border-b border-gray-100">
+      <section className="relative overflow-hidden bg-gradient-to-b from-clinic-tint/35 via-white to-clinic-bg pt-6 pb-12 sm:pt-10 sm:pb-16 lg:pt-14 lg:pb-24 border-b border-gray-100">
         
         {/* Decorative background blurs */}
         <div className="absolute top-0 right-0 -mr-24 -mt-24 w-96 h-96 rounded-full bg-clinic-light/25 blur-3xl pointer-events-none" />
@@ -131,7 +131,7 @@ export default function HomePage() {
 
             {/* Right Column: Doctor Portrait + Clinic Storefront Photos */}
             <div className="lg:col-span-5 relative">
-              <div className="relative mx-auto max-w-md lg:max-w-none space-y-4">
+              <div className="relative mx-auto max-w-sm sm:max-w-md lg:max-w-none space-y-4">
                 
                 {/* DOCTOR IMAGE SHOWCASE CARD */}
                 <div className="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white bg-white group">
