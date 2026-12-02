@@ -22,26 +22,41 @@ export default function Navbar() {
     { to: '/contact', label: 'Contact & Timings' },
   ];
 
+  const announcementStrip = (
+    <div className="flex items-center shrink-0 gap-6 pr-6 whitespace-nowrap">
+      <span className="flex items-center gap-1.5 text-clinic-tint">
+        <Clock className="w-3.5 h-3.5 text-clinic-light shrink-0" />
+        <span>
+          Today OPD: <strong>9:30 AM – 2:00 PM</strong> &amp; <strong>4:00 PM – 8:30 PM</strong>
+        </span>
+      </span>
+      <span className="text-gray-400">|</span>
+      <span className="text-gray-300">
+        Lunch Break: 2:00 PM – 4:00 PM
+      </span>
+      <span className="text-gray-400">|</span>
+      <span className="text-gray-200 flex items-center gap-1">
+        <MapPin className="w-3.5 h-3.5 text-clinic-light shrink-0" />
+        <span>Gandhi Chowk, Nagothane</span>
+      </span>
+      <span className="text-clinic-light/60 pl-2">&bull;</span>
+    </div>
+  );
+
   return (
     <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-gray-100 shadow-sm transition-all">
-      {/* Top announcement & emergency bar */}
-      <div className="bg-clinic-dark text-white text-xs py-1.5 px-4">
-        <div className="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-2">
-          <div className="flex items-center gap-4">
-            <span className="flex items-center gap-1.5 text-clinic-tint">
-              <Clock className="w-3.5 h-3.5 text-clinic-light" />
-              <span>Today OPD: <strong>9:30 AM – 2:00 PM</strong> &amp; <strong>4:00 PM – 8:30 PM</strong></span>
-            </span>
-            <span className="hidden md:inline text-gray-400">|</span>
-            <span className="hidden md:inline text-gray-300">
-              Lunch Break: 2:00 PM – 4:00 PM
-            </span>
+      {/* Top announcement & emergency bar (smooth left-to-right marquee) */}
+      <div className="bg-clinic-dark text-white text-xs py-1.5 overflow-hidden marquee-wrapper">
+        <div className="animate-marquee-right items-center">
+          <div className="flex items-center shrink-0">
+            {[0, 1, 2].map((idx) => (
+              <React.Fragment key={`track-a-${idx}`}>{announcementStrip}</React.Fragment>
+            ))}
           </div>
-          <div className="flex items-center gap-3">
-            <span className="text-gray-300 flex items-center gap-1">
-              <MapPin className="w-3 h-3 text-clinic-light" />
-              <span>Gandhi Chowk, Nagothane</span>
-            </span>
+          <div className="flex items-center shrink-0" aria-hidden="true">
+            {[0, 1, 2].map((idx) => (
+              <React.Fragment key={`track-b-${idx}`}>{announcementStrip}</React.Fragment>
+            ))}
           </div>
         </div>
       </div>
