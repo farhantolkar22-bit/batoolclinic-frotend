@@ -55,7 +55,11 @@ export default function Navbar() {
       window.removeEventListener('keydown', onKeyDown);
 
       if (!navigatingRef.current) {
-        window.scrollTo(0, savedScrollY);
+        try {
+          window.scrollTo({ top: savedScrollY, left: 0, behavior: 'instant' });
+        } catch {
+          window.scrollTo(0, savedScrollY);
+        }
       }
     };
   }, [mobileMenuOpen]);
@@ -101,9 +105,9 @@ export default function Navbar() {
 
   return (
     <>
-      <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-gray-100 shadow-sm transition-all">
+      <header className="sticky top-0 z-40 w-full bg-white/95 backdrop-blur-md border-b border-gray-100 shadow-sm transition-all">
         {/* Top announcement & emergency bar (smooth left-to-right marquee) */}
-        <div className="bg-clinic-dark text-white text-xs sm:text-[13px] py-2 overflow-hidden marquee-wrapper border-b border-white/10">
+        <div className="w-full max-w-full bg-clinic-dark text-white text-xs sm:text-[13px] py-2 overflow-hidden marquee-wrapper border-b border-white/10">
           <div
             className="animate-marquee-right items-center"
             style={mobileMenuOpen ? { animationPlayState: 'paused' } : undefined}

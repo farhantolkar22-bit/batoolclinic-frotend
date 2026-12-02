@@ -53,27 +53,29 @@ export default function HomePage() {
               </h1>
 
               {/* Doctor Card Banner */}
-              <div className="p-6 rounded-2xl bg-white border border-clinic-light/50 shadow-sm space-y-3 text-left">
-                <div className="flex flex-wrap items-center gap-2.5 justify-center lg:justify-start">
-                  <h2 className="text-xl sm:text-2xl font-bold text-clinic-dark font-serif">
+              <div className="p-5 sm:p-6 rounded-2xl bg-white border border-clinic-light/50 shadow-sm space-y-3 text-left">
+                <div className="flex flex-wrap items-center gap-2 justify-start">
+                  <h2 className="text-xl sm:text-2xl font-bold text-clinic-dark font-serif leading-snug">
                     Dr. Mohammad Amanulla Rahatwilkar
                   </h2>
-                  <span className="bg-clinic-tint text-clinic-primary font-bold text-xs px-3 py-1 rounded-full">
+                  <span className="bg-clinic-tint text-clinic-primary font-bold text-xs px-3 py-1 rounded-full shrink-0">
                     M.B.B.S.
                   </span>
                 </div>
 
-                <div className="flex flex-wrap items-center gap-2 justify-center lg:justify-start text-xs sm:text-[13px] font-bold text-clinic-red">
-                  <span>Family Physician &amp; Surgeon</span>
-                  <span>&bull;</span>
-                  <span>10+ Years Experience</span>
-                  <span>&bull;</span>
-                  <span className="bg-clinic-redSoft px-2.5 py-0.5 rounded-md text-clinic-red font-mono">
+                <div className="flex flex-wrap items-center gap-2 justify-start text-xs font-bold">
+                  <span className="bg-clinic-bg border border-clinic-light/40 text-clinic-dark px-2.5 py-1 rounded-lg">
+                    Family Physician &amp; Surgeon
+                  </span>
+                  <span className="bg-clinic-tint/60 text-clinic-primary px-2.5 py-1 rounded-lg">
+                    10+ Years Experience
+                  </span>
+                  <span className="bg-clinic-redSoft px-2.5 py-1 rounded-lg text-clinic-red font-mono">
                     Reg. No: 2020042955
                   </span>
                 </div>
 
-                <p className="text-sm text-gray-600 leading-relaxed pt-1 text-center lg:text-left">
+                <p className="text-sm text-gray-600 leading-relaxed pt-0.5 text-left">
                   Dedicated to providing compassionate clinical diagnoses, minor surgical procedures, sterile wound stitching, diabetes &amp; blood pressure management, and emergency primary care for patients of all age groups.
                 </p>
               </div>
@@ -142,36 +144,42 @@ export default function HomePage() {
                       className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
                     />
 
-                    {/* Gradient Overlay for Text */}
-                    <div className="absolute inset-0 bg-gradient-to-t from-clinic-dark/90 via-transparent to-transparent" />
-
-                    {/* Verified Tag */}
-                    <div className="absolute top-4 left-4 bg-white/95 backdrop-blur-md px-3 py-1.5 rounded-full flex items-center gap-2 shadow-sm text-xs font-bold text-clinic-dark">
-                      <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
-                      <span>Dr. M. A. Rahatwilkar &bull; M.B.B.S.</span>
-                    </div>
+                    {/* Gradient Overlay for Bottom Caption */}
+                    <div className="absolute inset-0 bg-gradient-to-t from-clinic-dark/90 via-clinic-dark/15 to-transparent" />
 
                     {/* Bottom Caption on Doctor Photo */}
                     <div className="absolute bottom-4 left-4 right-4 text-white">
                       <div className="text-xs uppercase tracking-wider text-clinic-tint font-bold">
                         Family Physician &amp; Surgeon
                       </div>
-                      <h3 className="text-xl font-serif font-bold text-white">
+                      <h3 className="text-lg sm:text-xl font-serif font-bold text-white leading-snug">
                         Dr. Mohammad Amanulla Rahatwilkar
                       </h3>
-                      <p className="text-xs text-gray-200">
-                        10 Years Practical Surgical &amp; Clinical Experience &bull; Reg. 2020042955
+                      <p className="text-xs text-gray-200 mt-0.5">
+                        M.B.B.S. &bull; Reg. No: 2020042955
                       </p>
                     </div>
+                  </div>
+
+                  {/* Clean Verified Credential Bar Below Photo (never overlaps portrait face) */}
+                  <div className="bg-white px-4 py-3 flex flex-wrap items-center justify-between gap-2 border-t border-gray-100">
+                    <span className="inline-flex items-center gap-2 text-xs font-bold text-clinic-dark">
+                      <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse shrink-0" />
+                      <span>MMC Registered Physician</span>
+                    </span>
+                    <span className="inline-flex items-center gap-1.5 bg-clinic-tint text-clinic-primary px-2.5 py-1 rounded-lg text-xs font-extrabold">
+                      <Award className="w-3.5 h-3.5 shrink-0" />
+                      <span>10+ Years Experience</span>
+                    </span>
                   </div>
                 </div>
 
                 {/* CLINIC FRONT STOREFRONT MINI SHOWCASE */}
-                <div className="rounded-2xl overflow-hidden border border-gray-200/80 shadow-lg bg-white flex items-center gap-4 p-3.5 hover:shadow-xl transition">
+                <div className="rounded-2xl overflow-hidden border border-gray-200/80 shadow-lg bg-white flex items-center gap-3.5 sm:gap-4 p-3.5 hover:shadow-xl transition">
                   <img
                     src="/assets/clinic-front.jpg"
                     alt="Batool Clinic Front Entrance, Gandhi Chowk, Nagothane"
-                    className="w-24 h-20 rounded-xl object-cover flex-shrink-0"
+                    className="w-20 h-20 sm:w-24 rounded-xl object-cover flex-shrink-0"
                   />
                   <div className="flex-1 min-w-0 space-y-0.5">
                     <div className="text-[11px] font-bold text-clinic-red uppercase tracking-wide">
@@ -186,15 +194,6 @@ export default function HomePage() {
                     <Link href="/contact" className="text-xs font-bold text-clinic-primary hover:underline pt-0.5 inline-block">
                       View Timings &amp; Location Map &rarr;
                     </Link>
-                  </div>
-                </div>
-
-                {/* Floating Experience Badge */}
-                <div className="absolute top-3 right-3 sm:-top-3 sm:-right-3 bg-clinic-primary text-white rounded-2xl px-3.5 py-2.5 shadow-xl border-2 border-white flex items-center gap-2 z-20">
-                  <Award className="w-5 h-5 text-clinic-tint" />
-                  <div>
-                    <div className="text-xs font-extrabold leading-tight">10+ Years</div>
-                    <div className="text-[10px] text-clinic-tint uppercase tracking-wider">Experience</div>
                   </div>
                 </div>
 

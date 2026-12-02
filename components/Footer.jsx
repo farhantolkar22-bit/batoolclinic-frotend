@@ -16,7 +16,7 @@ export default function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="bg-clinic-dark text-white pt-14 pb-8 border-t border-clinic-primary/40">
+    <footer className="bg-clinic-dark text-white pt-12 sm:pt-14 pb-8 border-t border-clinic-primary/40 overflow-x-clip">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
         
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-10 items-start">

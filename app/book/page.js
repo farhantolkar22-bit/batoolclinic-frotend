@@ -228,8 +228,8 @@ function BookingContent() {
         
         {/* Title Header */}
         <div className="text-center max-w-2xl mx-auto space-y-3">
-          <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-clinic-tint text-clinic-primary text-xs font-bold uppercase tracking-wider">
-            <Sparkles className="w-3.5 h-3.5 text-clinic-red" />
+          <div className="inline-flex items-center justify-center gap-1.5 px-3.5 py-1.5 rounded-2xl sm:rounded-full bg-clinic-tint text-clinic-primary text-xs font-bold uppercase tracking-wider max-w-full text-center leading-snug">
+            <Sparkles className="w-3.5 h-3.5 text-clinic-red shrink-0" />
             <span>Direct Appointment Booking &bull; Dr. Rahatwilkar (M.B.B.S.)</span>
           </div>
           <h1 className="text-3xl sm:text-4xl font-serif font-bold text-clinic-dark">
@@ -298,7 +298,7 @@ function BookingContent() {
                   +91 {confirmedAppt.phone}
                 </div>
                 {confirmedAppt.email && (
-                  <div className="text-xs text-gray-600 truncate">
+                  <div className="text-xs text-gray-600 break-all">
                     {confirmedAppt.email}
                   </div>
                 )}
@@ -407,7 +407,7 @@ function BookingContent() {
                       max={getISTDateISO(30)}
                       onChange={(e) => setSelectedDate(e.target.value)}
                       required
-                      className="w-full pl-10 pr-4 py-3 bg-clinic-bg border border-gray-300 rounded-xl text-base sm:text-sm font-bold text-clinic-dark focus:bg-white focus:ring-2 focus:ring-clinic-primary outline-none transition"
+                      className="block min-w-0 appearance-none w-full pl-10 pr-4 py-3 bg-clinic-bg border border-gray-300 rounded-xl text-base sm:text-sm font-bold text-clinic-dark focus:bg-white focus:ring-2 focus:ring-clinic-primary outline-none transition"
                     />
                   </div>
                   

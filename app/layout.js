@@ -38,8 +38,8 @@ export default function RootLayout({ children }) {
         {/* Global Navigation Bar */}
         <Navbar />
 
-        {/* Dynamic Route Pages */}
-        <main className="flex-1">{children}</main>
+        {/* Dynamic Route Pages (clip horizontal overflow here instead of html/body so sticky header & touch scroll stay native) */}
+        <main className="flex-1 overflow-x-clip">{children}</main>
 
         {/* Global Clinic Footer */}
         <Footer />
