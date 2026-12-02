@@ -62,39 +62,29 @@ export default function Navbar() {
       </div>
 
       {/* Main navigation */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <div className="max-w-7xl mx-auto px-4 sm:px-5 lg:px-6 h-16 sm:h-20 flex items-center justify-between gap-2 lg:gap-3">
         
-        {/* Brand logo & title */}
-        <Link href="/" className="flex items-center gap-3 group">
+        {/* Brand logo & name */}
+        <Link href="/" className="flex items-center gap-2 sm:gap-2.5 shrink-0 whitespace-nowrap group">
           <img
             src="/assets/logo.png"
             alt="Batool Clinic Logo"
-            className="h-12 w-auto object-contain rounded-lg shadow-sm group-hover:scale-105 transition-transform duration-200"
+            className="h-9 sm:h-11 w-auto object-contain rounded-lg shadow-sm group-hover:scale-105 transition-transform duration-200"
           />
-          <div className="flex flex-col">
-            <div className="flex items-center gap-2">
-              <span className="font-serif text-2xl font-bold tracking-tight text-clinic-dark">
-                Batool Clinic
-              </span>
-              <span className="bg-clinic-red text-white text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-full">
-                OPD
-              </span>
-            </div>
-            <span className="text-xs text-clinic-primary font-medium tracking-wide">
-              Your Health, Our Priority &bull; Dr. Rahatwilkar (M.B.B.S.)
-            </span>
-          </div>
+          <span className="font-serif text-lg sm:text-xl xl:text-2xl font-bold tracking-tight text-clinic-dark">
+            Batool Clinic
+          </span>
         </Link>
 
         {/* Desktop Nav Links */}
-        <nav className="hidden lg:flex items-center gap-1">
+        <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1 whitespace-nowrap">
           {navLinks.map((link) => {
             const isActive = pathname === link.to;
             return (
               <Link
                 key={link.to}
                 href={link.to}
-                className={`px-3 py-2 rounded-xl text-xs font-bold transition-colors ${
+                className={`px-2 xl:px-3 py-2 rounded-xl text-[11px] xl:text-xs font-bold whitespace-nowrap transition-colors ${
                   isActive
                     ? 'bg-clinic-tint text-clinic-primary font-extrabold'
                     : 'text-gray-700 hover:text-clinic-primary hover:bg-gray-50'
@@ -107,27 +97,27 @@ export default function Navbar() {
         </nav>
 
         {/* Action items */}
-        <div className="flex items-center gap-2 sm:gap-3">
+        <div className="flex items-center gap-2 shrink-0">
           <a
             href="tel:+918779622311"
-            className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-clinic-primary border border-clinic-light/60 hover:bg-clinic-tint/30 rounded-full transition"
+            className="hidden sm:inline-flex items-center gap-1.5 px-3 xl:px-3.5 py-2 text-[11px] xl:text-xs font-semibold text-clinic-primary border border-clinic-light/60 hover:bg-clinic-tint/30 rounded-full whitespace-nowrap shrink-0 transition"
           >
-            <Phone className="w-3.5 h-3.5 text-clinic-red" />
+            <Phone className="w-3.5 h-3.5 text-clinic-red shrink-0" />
             <span>+91 87796 22311</span>
           </a>
 
           <Link
             href="/book"
-            className="inline-flex items-center gap-1.5 px-4 md:px-5 py-2.5 text-xs md:text-sm font-bold text-white bg-clinic-primary hover:bg-clinic-dark rounded-full shadow-md hover:shadow-lg transition transform active:scale-95"
+            className="inline-flex items-center gap-1.5 px-3 sm:px-3.5 xl:px-5 py-2 xl:py-2.5 text-xs xl:text-sm font-bold text-white bg-clinic-primary hover:bg-clinic-dark rounded-full shadow-md hover:shadow-lg whitespace-nowrap shrink-0 transition transform active:scale-95"
           >
-            <Calendar className="w-4 h-4 text-clinic-tint" />
+            <Calendar className="w-3.5 h-3.5 xl:w-4 xl:h-4 text-clinic-tint shrink-0" />
             <span>Book Appointment</span>
           </Link>
 
           {/* Mobile hamburger menu toggle */}
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="lg:hidden p-2 rounded-xl text-gray-600 hover:text-clinic-primary hover:bg-gray-100 transition"
+            className="lg:hidden p-2 rounded-xl text-gray-600 hover:text-clinic-primary hover:bg-gray-100 shrink-0 transition"
             aria-label="Toggle navigation menu"
           >
             {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
