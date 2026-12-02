@@ -15,6 +15,7 @@ import {
 import { adminApi, setAuthToken, clearAuthToken } from '../../lib/api';
 import AdminLoginView from '../../components/AdminLoginView';
 import AdminHeader from '../../components/AdminHeader';
+import PaginationControls from '../../components/PaginationControls';
 
 export default function AdminPage() {
   const [token, setToken] = useState('');
@@ -37,8 +38,18 @@ export default function AdminPage() {
   const [walkInData, setWalkInData] = useState({ name: '', phone: '', session: 'morning', reason: '' });
   const [walkInSubmitting, setWalkInSubmitting] = useState(false);
 
-  // Status Filter
+  // Status Filter & Pagination
   const [statusFilter, setStatusFilter] = useState('all');
+  const [page, setPage] = useState(1);
+  const [limit, setLimit] = useState(10);
+  const [pagination, setPagination] = useState({
+    page: 1,
+    limit: 10,
+    totalRecords: 0,
+    totalPages: 1,
+    hasPrevPage: false,
+    hasNextPage: false
+  });
 
   useEffect(() => {
     let active = true;
@@ -75,7 +86,7 @@ export default function AdminPage() {
       setAuthToken(token);
       loadAppointments();
     }
-  }, [token, selectedDate]);
+  }, [token, selectedDate, statusFilter, page, limit]);
 
   const handleLogout = () => {
     setToken('');
@@ -88,7 +99,11 @@ export default function AdminPage() {
     setDataError(null);
 
     try {
-      const data = await adminApi.getAppointments(selectedDate);
+      const data = await adminApi.getAppointments(selectedDate, {
+        page,
+        limit,
+        status: statusFilter
+      });
       setDataLoading(false);
 
       if (!data.ok) {
@@ -98,6 +113,9 @@ export default function AdminPage() {
 
       setAppointments(data.appointments || []);
       setCounts(data.counts || { total: 0, booked: 0, completed: 0, cancelled: 0, noShow: 0 });
+      if (data.pagination) {
+        setPagination(data.pagination);
+      }
     } catch (err) {
       setDataLoading(false);
       if (err?.status === 401) {
@@ -162,10 +180,10 @@ export default function AdminPage() {
     }
   };
 
-  const filteredAppointments = appointments.filter((appt) => {
-    if (statusFilter === 'all') return true;
-    return appt.status === statusFilter;
-  });
+  const handleDateChange = (newDate) => {
+    setSelectedDate(newDate);
+    setPage(1);
+  };
 
   if (checkingSession) {
     return (
@@ -194,12 +212,12 @@ export default function AdminPage() {
               <input
                 type="date"
                 value={selectedDate}
-                onChange={(e) => setSelectedDate(e.target.value)}
+                onChange={(e) => handleDateChange(e.target.value)}
                 className="px-3 py-2 bg-clinic-bg border border-gray-300 rounded-xl text-xs font-bold text-clinic-dark focus:ring-2 focus:ring-clinic-primary outline-none"
               />
 
               <button
-                onClick={() => setSelectedDate(new Date().toISOString().slice(0, 10))}
+                onClick={() => handleDateChange(new Date().toISOString().slice(0, 10))}
                 className="px-3 py-1.5 text-xs font-semibold rounded-lg bg-gray-100 hover:bg-gray-200 text-gray-700 transition"
               >
                 Today
@@ -209,7 +227,7 @@ export default function AdminPage() {
                 onClick={() => {
                   const d = new Date();
                   d.setDate(d.getDate() + 1);
-                  setSelectedDate(d.toISOString().slice(0, 10));
+                  handleDateChange(d.toISOString().slice(0, 10));
                 }}
                 className="px-3 py-1.5 text-xs font-semibold rounded-lg bg-gray-100 hover:bg-gray-200 text-gray-700 transition"
               >
@@ -346,7 +364,7 @@ export default function AdminPage() {
                   OPD Schedule for {selectedDate}
                 </h2>
                 <p className="text-xs text-gray-500">
-                  Showing {filteredAppointments.length} appointment{filteredAppointments.length === 1 ? '' : 's'}
+                  Showing {appointments.length} of {pagination.totalRecords} appointment{pagination.totalRecords === 1 ? '' : 's'}
                 </p>
               </div>
 
@@ -354,7 +372,10 @@ export default function AdminPage() {
                 {['all', 'booked', 'completed', 'cancelled', 'no-show'].map((st) => (
                   <button
                     key={st}
-                    onClick={() => setStatusFilter(st)}
+                    onClick={() => {
+                      setStatusFilter(st);
+                      setPage(1);
+                    }}
                     className={`px-3 py-1 rounded-lg capitalize font-bold transition ${
                       statusFilter === st
                         ? 'bg-clinic-primary text-white shadow-sm'
@@ -386,7 +407,7 @@ export default function AdminPage() {
                         Loading OPD schedule for {selectedDate}...
                       </td>
                     </tr>
-                  ) : filteredAppointments.length === 0 ? (
+                  ) : appointments.length === 0 ? (
                     <tr>
                       <td colSpan="6" className="py-12 text-center text-gray-500 space-y-2">
                         <p className="font-semibold text-gray-600">No appointments found matching filter for {selectedDate}.</p>
@@ -394,7 +415,7 @@ export default function AdminPage() {
                       </td>
                     </tr>
                   ) : (
-                    filteredAppointments.map((appt, idx) => (
+                    appointments.map((appt, idx) => (
                       <tr key={appt.id} className="hover:bg-clinic-bg/40 transition">
                         <td className="py-3.5 px-4">
                           <span className="w-7 h-7 rounded-lg bg-clinic-tint text-clinic-primary font-bold flex items-center justify-center font-serif text-xs shadow-sm">
@@ -531,6 +552,16 @@ export default function AdminPage() {
                 </tbody>
               </table>
             </div>
+
+            <PaginationControls
+              pagination={pagination}
+              onPageChange={(nextPage) => setPage(nextPage)}
+              onLimitChange={(nextLimit) => {
+                setLimit(nextLimit);
+                setPage(1);
+              }}
+              itemLabel="bookings"
+            />
           </div>
         </div>
       )}

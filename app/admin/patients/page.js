@@ -17,6 +17,7 @@ import {
 import { adminApi, setAuthToken, clearAuthToken } from '../../../lib/api';
 import AdminLoginView from '../../../components/AdminLoginView';
 import AdminHeader from '../../../components/AdminHeader';
+import PaginationControls from '../../../components/PaginationControls';
 
 function PatientsDirectoryContent() {
   const searchParams = useSearchParams();
@@ -30,6 +31,16 @@ function PatientsDirectoryContent() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
   const [query, setQuery] = useState('');
+  const [page, setPage] = useState(1);
+  const [limit, setLimit] = useState(10);
+  const [pagination, setPagination] = useState({
+    page: 1,
+    limit: 10,
+    totalRecords: 0,
+    totalPages: 1,
+    hasNextPage: false,
+    hasPrevPage: false,
+  });
   const [selectedPatient, setSelectedPatient] = useState(null);
 
   useEffect(() => {
@@ -65,15 +76,18 @@ function PatientsDirectoryContent() {
   useEffect(() => {
     if (token) {
       setAuthToken(token);
-      loadPatients('');
+      loadPatients('', 1, limit);
     }
   }, [token]);
 
-  const loadPatients = async (searchText = query) => {
+  const loadPatients = async (searchText = query, nextPage = page, nextLimit = limit) => {
     setLoading(true);
     setError(null);
     try {
-      const data = await adminApi.getPatients(searchText);
+      const data = await adminApi.getPatients(searchText, {
+        page: nextPage,
+        limit: nextLimit,
+      });
       setLoading(false);
       if (!data.ok) {
         setError(data.error || 'Failed to load patient records.');
@@ -85,6 +99,19 @@ function PatientsDirectoryContent() {
         totalPatients: data.totalPatients || list.length,
         totalBookings: data.totalBookings || 0,
       });
+      if (data.pagination) {
+        setPagination(data.pagination);
+        setPage(data.pagination.page);
+      } else {
+        setPagination({
+          page: 1,
+          limit: nextLimit,
+          totalRecords: list.length,
+          totalPages: 1,
+          hasNextPage: false,
+          hasPrevPage: false,
+        });
+      }
 
       if (focusPhone && !selectedPatient) {
         const match = list.find((p) => String(p.phone) === String(focusPhone).slice(-10));
@@ -109,7 +136,19 @@ function PatientsDirectoryContent() {
 
   const handleSearchSubmit = (e) => {
     e.preventDefault();
-    loadPatients(query.trim());
+    setPage(1);
+    loadPatients(query.trim(), 1, limit);
+  };
+
+  const handlePageChange = (newPage) => {
+    setPage(newPage);
+    loadPatients(query.trim(), newPage, limit);
+  };
+
+  const handleLimitChange = (newLimit) => {
+    setLimit(newLimit);
+    setPage(1);
+    loadPatients(query.trim(), 1, newLimit);
   };
 
   if (checkingSession) {
@@ -189,7 +228,8 @@ function PatientsDirectoryContent() {
                   type="button"
                   onClick={() => {
                     setQuery('');
-                    loadPatients('');
+                    setPage(1);
+                    loadPatients('', 1, limit);
                   }}
                   className="px-4 py-2.5 bg-gray-100 hover:bg-gray-200 text-xs font-bold rounded-xl"
                 >
@@ -199,7 +239,7 @@ function PatientsDirectoryContent() {
 
               <button
                 type="button"
-                onClick={() => loadPatients(query)}
+                onClick={() => loadPatients(query.trim(), page, limit)}
                 className="p-2.5 rounded-xl bg-clinic-tint hover:bg-clinic-light/50 text-clinic-dark transition"
                 title="Refresh Patient Directory"
               >
@@ -344,6 +384,13 @@ function PatientsDirectoryContent() {
                 </tbody>
               </table>
             </div>
+
+            <PaginationControls
+              pagination={pagination}
+              onPageChange={handlePageChange}
+              onLimitChange={handleLimitChange}
+              itemLabel="patients"
+            />
           </div>
         </div>
       )}
