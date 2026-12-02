@@ -13,6 +13,7 @@ import {
   UserCheck
 } from 'lucide-react';
 import { adminApi, setAuthToken, clearAuthToken } from '../../lib/api';
+import { getISTDateISO } from '../../lib/date';
 import AdminLoginView from '../../components/AdminLoginView';
 import AdminHeader from '../../components/AdminHeader';
 import PaginationControls from '../../components/PaginationControls';
@@ -22,7 +23,7 @@ export default function AdminPage() {
   const [checkingSession, setCheckingSession] = useState(true);
 
   // Dashboard states
-  const [selectedDate, setSelectedDate] = useState(() => new Date().toISOString().slice(0, 10));
+  const [selectedDate, setSelectedDate] = useState(() => getISTDateISO(0));
   const [appointments, setAppointments] = useState([]);
   const [counts, setCounts] = useState({ total: 0, booked: 0, completed: 0, cancelled: 0, noShow: 0 });
   const [dataLoading, setDataLoading] = useState(false);
@@ -37,6 +38,7 @@ export default function AdminPage() {
   const [showWalkInModal, setShowWalkInModal] = useState(false);
   const [walkInData, setWalkInData] = useState({ name: '', phone: '', session: 'morning', reason: '' });
   const [walkInSubmitting, setWalkInSubmitting] = useState(false);
+  const [walkInError, setWalkInError] = useState(null);
 
   // Status Filter & Pagination
   const [statusFilter, setStatusFilter] = useState('all');
@@ -127,15 +129,16 @@ export default function AdminPage() {
   };
 
   const handleStatusUpdate = async (id, newStatus) => {
+    setDataError(null);
     try {
       const data = await adminApi.updateStatus(id, newStatus);
       if (data.ok) {
         loadAppointments();
       } else {
-        alert(data.error || 'Status update failed.');
+        setDataError(data.error || 'Status update failed.');
       }
     } catch (err) {
-      alert(err?.error || 'Error updating status.');
+      setDataError(err?.error || 'Error updating status.');
     }
   };
 
@@ -157,6 +160,7 @@ export default function AdminPage() {
 
   const handleAddWalkIn = async (e) => {
     e.preventDefault();
+    setWalkInError(null);
     setWalkInSubmitting(true);
 
     try {
@@ -167,16 +171,17 @@ export default function AdminPage() {
       setWalkInSubmitting(false);
 
       if (!data.ok) {
-        alert(data.error || 'Could not add walk-in.');
+        setWalkInError(data.error || 'Could not add walk-in.');
         return;
       }
 
       setShowWalkInModal(false);
+      setWalkInError(null);
       setWalkInData({ name: '', phone: '', session: 'morning', reason: '' });
       loadAppointments();
     } catch (err) {
       setWalkInSubmitting(false);
-      alert(err?.error || 'Connection error adding walk-in.');
+      setWalkInError(err?.error || 'Connection error adding walk-in.');
     }
   };
 
@@ -218,18 +223,14 @@ export default function AdminPage() {
 
               <div className="flex items-center gap-2">
                 <button
-                  onClick={() => handleDateChange(new Date().toISOString().slice(0, 10))}
+                  onClick={() => handleDateChange(getISTDateISO(0))}
                   className="px-3.5 py-2 text-xs font-semibold rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-700 transition"
                 >
                   Today
                 </button>
 
                 <button
-                  onClick={() => {
-                    const d = new Date();
-                    d.setDate(d.getDate() + 1);
-                    handleDateChange(d.toISOString().slice(0, 10));
-                  }}
+                  onClick={() => handleDateChange(getISTDateISO(1))}
                   className="px-3.5 py-2 text-xs font-semibold rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-700 transition"
                 >
                   Tomorrow
@@ -247,7 +248,10 @@ export default function AdminPage() {
 
             <div className="w-full lg:w-auto">
               <button
-                onClick={() => setShowWalkInModal(true)}
+                onClick={() => {
+                  setWalkInError(null);
+                  setShowWalkInModal(true);
+                }}
                 className="w-full lg:w-auto px-4 py-2.5 bg-clinic-primary hover:bg-clinic-dark text-white text-xs sm:text-sm font-bold rounded-xl shadow transition flex items-center justify-center gap-2 whitespace-nowrap"
               >
                 <Plus className="w-4 h-4 text-clinic-tint" />
@@ -775,10 +779,19 @@ export default function AdminPage() {
                 />
               </div>
 
+              {walkInError && (
+                <div className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs font-medium">
+                  {walkInError}
+                </div>
+              )}
+
               <div className="pt-2 flex gap-2">
                 <button
                   type="button"
-                  onClick={() => setShowWalkInModal(false)}
+                  onClick={() => {
+                    setWalkInError(null);
+                    setShowWalkInModal(false);
+                  }}
                   className="w-1/3 py-2.5 bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold rounded-xl transition"
                 >
                   Cancel

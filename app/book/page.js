@@ -22,6 +22,7 @@ import {
   Mail
 } from 'lucide-react';
 import { clinicApi } from '../../lib/api';
+import { getISTNow, addDaysISO, getISTDateISO, weekdayOfISO } from '../../lib/date';
 
 function BookingContent() {
   const searchParams = useSearchParams();
@@ -45,26 +46,30 @@ function BookingContent() {
   const [submitError, setSubmitError] = useState(null);
   const [confirmedAppt, setConfirmedAppt] = useState(null);
 
-  // Default to today or next weekday (if past 8:30 PM OPD close, auto-advance to tomorrow)
+  // Default to today in IST or next open clinic day (if past 8:30 PM IST or Sunday, auto-advance)
   useEffect(() => {
-    const now = new Date();
-    const hours = now.getHours();
-    const minutes = now.getMinutes();
+    const { dateISO, minutes } = getISTNow();
+    let candidate = dateISO;
+    let movedToNextDay = false;
 
-    // If past 8:30 PM, move to tomorrow
-    if (hours > 20 || (hours === 20 && minutes >= 30)) {
-      now.setDate(now.getDate() + 1);
+    // If past 8:30 PM IST (20:30), move to tomorrow
+    if (minutes >= 20 * 60 + 30) {
+      candidate = addDaysISO(candidate, 1);
+      movedToNextDay = true;
     }
 
     // If Sunday, move to Monday
-    if (now.getDay() === 0) {
-      now.setDate(now.getDate() + 1);
+    if (weekdayOfISO(candidate) === 0) {
+      candidate = addDaysISO(candidate, 1);
+      movedToNextDay = true;
     }
 
-    const yyyy = now.getFullYear();
-    const mm = String(now.getMonth() + 1).padStart(2, '0');
-    const dd = String(now.getDate()).padStart(2, '0');
-    setSelectedDate(`${yyyy}-${mm}-${dd}`);
+    setSelectedDate(candidate);
+
+    // If booking same-day after Morning OPD ends (2:00 PM IST), default to Evening OPD
+    if (!movedToNextDay && minutes >= 14 * 60) {
+      setSelectedSession('evening');
+    }
   }, []);
 
   useEffect(() => {
@@ -109,9 +114,8 @@ function BookingContent() {
       return;
     }
 
-    // Check Sunday
-    const chosenDay = new Date(selectedDate + 'T00:00:00').getDay();
-    if (chosenDay === 0) {
+    // Check Sunday using timezone-safe IST calendar check
+    if (weekdayOfISO(selectedDate) === 0) {
       setSubmitError('Batool Clinic is closed on Sundays. Please select Monday to Saturday.');
       return;
     }
@@ -399,7 +403,8 @@ function BookingContent() {
                     <input
                       type="date"
                       value={selectedDate}
-                      min={new Date().toISOString().slice(0, 10)}
+                      min={getISTDateISO(0)}
+                      max={getISTDateISO(30)}
                       onChange={(e) => setSelectedDate(e.target.value)}
                       required
                       className="w-full pl-10 pr-4 py-3 bg-clinic-bg border border-gray-300 rounded-xl text-base sm:text-sm font-bold text-clinic-dark focus:bg-white focus:ring-2 focus:ring-clinic-primary outline-none transition"
