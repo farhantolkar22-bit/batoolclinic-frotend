@@ -169,56 +169,56 @@ export default function ContactPage() {
 
               <div className="space-y-3 text-xs sm:text-sm">
                 {/* Morning Session */}
-                <div className="p-3 rounded-2xl bg-clinic-bg border border-gray-100 flex items-center justify-between">
+                <div className="p-3.5 rounded-2xl bg-clinic-bg border border-gray-100 flex flex-wrap items-center justify-between gap-2">
                   <div>
                     <div className="font-bold text-clinic-dark">Morning OPD Session</div>
-                    <div className="text-[11px] text-gray-500">18 Slots &bull; 15 min consultations</div>
+                    <div className="text-xs text-gray-500">18 Slots &bull; 15 min consultations</div>
                   </div>
                   <div className="text-right">
-                    <div className="font-bold text-clinic-primary font-mono">9:30 AM – 2:00 PM</div>
-                    <span className="text-[10px] bg-emerald-100 text-emerald-800 font-bold px-2 py-0.5 rounded-full">
+                    <div className="font-bold text-clinic-primary font-mono whitespace-nowrap">9:30 AM – 2:00 PM</div>
+                    <span className="inline-block text-[11px] bg-emerald-100 text-emerald-800 font-bold px-2.5 py-0.5 rounded-full mt-0.5">
                       Open
                     </span>
                   </div>
                 </div>
 
                 {/* Lunch Break - Closed */}
-                <div className="p-3 rounded-2xl bg-amber-50/80 border border-amber-200/60 flex items-center justify-between text-amber-900">
+                <div className="p-3.5 rounded-2xl bg-amber-50/80 border border-amber-200/70 flex flex-wrap items-center justify-between gap-2 text-amber-900">
                   <div>
                     <div className="font-bold">Afternoon Lunch Break</div>
-                    <div className="text-[11px] text-amber-700">Strictly no OPD consultations</div>
+                    <div className="text-xs text-amber-800">Strictly no OPD consultations</div>
                   </div>
                   <div className="text-right">
-                    <div className="font-bold font-mono">2:00 PM – 4:00 PM</div>
-                    <span className="text-[10px] bg-amber-200 text-amber-900 font-bold px-2 py-0.5 rounded-full">
+                    <div className="font-bold font-mono whitespace-nowrap">2:00 PM – 4:00 PM</div>
+                    <span className="inline-block text-[11px] bg-amber-200 text-amber-900 font-bold px-2.5 py-0.5 rounded-full mt-0.5">
                       Closed
                     </span>
                   </div>
                 </div>
 
                 {/* Evening Session */}
-                <div className="p-3 rounded-2xl bg-clinic-bg border border-gray-100 flex items-center justify-between">
+                <div className="p-3.5 rounded-2xl bg-clinic-bg border border-gray-100 flex flex-wrap items-center justify-between gap-2">
                   <div>
                     <div className="font-bold text-clinic-dark">Evening OPD Session</div>
-                    <div className="text-[11px] text-gray-500">18 Slots &bull; 15 min consultations</div>
+                    <div className="text-xs text-gray-500">18 Slots &bull; 15 min consultations</div>
                   </div>
                   <div className="text-right">
-                    <div className="font-bold text-clinic-primary font-mono">4:00 PM – 8:30 PM</div>
-                    <span className="text-[10px] bg-emerald-100 text-emerald-800 font-bold px-2 py-0.5 rounded-full">
+                    <div className="font-bold text-clinic-primary font-mono whitespace-nowrap">4:00 PM – 8:30 PM</div>
+                    <span className="inline-block text-[11px] bg-emerald-100 text-emerald-800 font-bold px-2.5 py-0.5 rounded-full mt-0.5">
                       Open
                     </span>
                   </div>
                 </div>
 
                 {/* Sunday */}
-                <div className="p-3 rounded-2xl bg-rose-50/70 border border-rose-200/60 flex items-center justify-between text-rose-900">
+                <div className="p-3.5 rounded-2xl bg-rose-50/80 border border-rose-200/70 flex flex-wrap items-center justify-between gap-2 text-rose-900">
                   <div>
                     <div className="font-bold">Sunday</div>
-                    <div className="text-[11px] text-rose-700">Weekly clinic off</div>
+                    <div className="text-xs text-rose-800">Weekly clinic off</div>
                   </div>
                   <div className="text-right">
-                    <div className="font-bold font-mono">Closed</div>
-                    <span className="text-[10px] bg-rose-200 text-rose-900 font-bold px-2 py-0.5 rounded-full">
+                    <div className="font-bold font-mono whitespace-nowrap">Closed</div>
+                    <span className="inline-block text-[11px] bg-rose-200 text-rose-900 font-bold px-2.5 py-0.5 rounded-full mt-0.5">
                       Holiday
                     </span>
                   </div>
@@ -245,7 +245,7 @@ export default function ContactPage() {
                 </span>
               </div>
 
-              <div className="relative w-full h-[400px] sm:h-[480px] rounded-2xl overflow-hidden border border-gray-200 shadow-inner">
+              <div className="relative w-full h-[380px] sm:h-[460px] rounded-2xl overflow-hidden border border-gray-200 shadow-inner">
                 <iframe
                   title="Batool Clinic Location Gandhi Chowk Nagothane"
                   src="https://maps.google.com/maps?q=Gandhi+Chowk,+Nagothane,+Maharashtra+402106&t=&z=16&ie=UTF8&iwloc=&output=embed"
@@ -254,23 +254,19 @@ export default function ContactPage() {
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
                 />
-
-                {/* Overlay Card on top of map */}
-                <div className="absolute top-3 left-3 bg-white/95 backdrop-blur-md p-3.5 rounded-2xl border border-gray-200 shadow-lg max-w-xs text-xs space-y-1">
-                  <div className="font-bold text-clinic-dark flex items-center gap-1.5">
-                    <MapPin className="w-4 h-4 text-clinic-red flex-shrink-0" />
-                    <span className="font-serif">Batool Clinic &bull; दवाखाना</span>
-                  </div>
-                  <div className="text-[11px] text-gray-600">
-                    Beside Sangeeta Milk Dairy &bull; Dr. Rahatwilkar
-                  </div>
-                  <div className="text-[10px] text-clinic-primary font-bold pt-1">
-                    Gandhi Chowk, Nagothane 402106
-                  </div>
-                </div>
               </div>
 
-              <div className="flex flex-col sm:flex-row items-center justify-between gap-3 px-2 text-xs text-gray-600">
+              <div className="p-3.5 rounded-2xl bg-clinic-bg border border-gray-200/70 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+                <div className="flex items-center gap-2 text-clinic-dark font-semibold">
+                  <MapPin className="w-4 h-4 text-clinic-red flex-shrink-0" />
+                  <span>Batool Clinic (दवाखाना) &bull; Beside Sangeeta Milk Dairy, Gandhi Chowk</span>
+                </div>
+                <span className="text-clinic-primary font-bold whitespace-nowrap">
+                  Nagothane 402106
+                </span>
+              </div>
+
+              <div className="flex flex-col sm:flex-row items-center justify-between gap-3 px-1 text-xs sm:text-[13px] text-gray-600">
                 <div className="flex items-center gap-1.5">
                   <ShieldCheck className="w-4 h-4 text-clinic-primary flex-shrink-0" />
                   <span>Two-wheeler &amp; auto drop-off available right outside the clinic.</span>
@@ -279,7 +275,7 @@ export default function ContactPage() {
                   href="https://www.google.com/maps/search/?api=1&query=Batool+Clinic+Gandhi+Chowk+Nagothane+Raigad+402106"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-bold text-clinic-primary hover:text-clinic-dark hover:underline flex items-center gap-1"
+                  className="font-bold text-clinic-primary hover:text-clinic-dark hover:underline flex items-center gap-1 whitespace-nowrap"
                 >
                   <span>Open Full Screen Map</span>
                   <ExternalLink className="w-3.5 h-3.5" />
@@ -298,17 +294,17 @@ export default function ContactPage() {
                 <img
                   src="/assets/clinic-front.jpg"
                   alt="Batool Clinic Front Board and Entrance at Gandhi Chowk, Nagothane"
-                  className="w-full h-72 sm:h-80 object-cover object-center group-hover:scale-102 transition duration-300"
+                  className="w-full h-72 sm:h-80 object-cover object-center group-hover:scale-105 transition duration-500"
                 />
-                <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent p-4 text-white text-xs">
-                  <div className="font-bold text-sm">Batool Clinic Signboard (दवाखाना)</div>
-                  <div className="text-clinic-tint text-[11px]">
+                <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/85 via-black/45 to-transparent p-4 text-white text-xs sm:text-sm">
+                  <div className="font-bold text-sm sm:text-base">Batool Clinic Signboard (दवाखाना)</div>
+                  <div className="text-clinic-tint text-xs mt-0.5">
                     Look for the red cross signboard beside Sangeeta Milk Dairy at Gandhi Chowk.
                   </div>
                 </div>
               </div>
 
-              <p className="text-xs text-gray-600 leading-relaxed">
+              <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
                 The clinic features a clean, air-ventilated waiting hall, sterile surgical suturing and examination cubicle, and structured queue scheduling for hassle-free consultations.
               </p>
             </div>

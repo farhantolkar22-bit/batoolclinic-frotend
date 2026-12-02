@@ -45,85 +45,85 @@ export default function HomePage() {
               </div>
 
               {/* Main Headline */}
-              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-serif font-bold text-clinic-dark leading-tight">
+              <h1 className="text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-serif font-bold text-clinic-dark leading-[1.15]">
                 Trusted Family Healthcare,{' '}
-                <span className="text-clinic-primary italic underline decoration-clinic-light/60 decoration-wavy decoration-2">
+                <span className="text-clinic-primary italic underline decoration-clinic-light/70 decoration-wavy decoration-2 underline-offset-4">
                   Personalized Care.
                 </span>
               </h1>
 
               {/* Doctor Card Banner */}
-              <div className="p-5 rounded-2xl bg-white border border-clinic-light/50 shadow-sm space-y-2.5">
-                <div className="flex flex-wrap items-center gap-2 justify-center lg:justify-start">
-                  <h2 className="text-xl sm:text-2xl font-bold text-clinic-dark">
+              <div className="p-6 rounded-2xl bg-white border border-clinic-light/50 shadow-sm space-y-3 text-left">
+                <div className="flex flex-wrap items-center gap-2.5 justify-center lg:justify-start">
+                  <h2 className="text-xl sm:text-2xl font-bold text-clinic-dark font-serif">
                     Dr. Mohammad Amanulla Rahatwilkar
                   </h2>
-                  <span className="bg-clinic-primary/10 text-clinic-primary font-bold text-xs px-2.5 py-0.5 rounded-full">
+                  <span className="bg-clinic-tint text-clinic-primary font-bold text-xs px-3 py-1 rounded-full">
                     M.B.B.S.
                   </span>
                 </div>
 
-                <div className="flex flex-wrap items-center gap-2 justify-center lg:justify-start text-xs font-bold text-clinic-red">
+                <div className="flex flex-wrap items-center gap-2 justify-center lg:justify-start text-xs sm:text-[13px] font-bold text-clinic-red">
                   <span>Family Physician &amp; Surgeon</span>
                   <span>&bull;</span>
                   <span>10+ Years Experience</span>
                   <span>&bull;</span>
-                  <span className="bg-clinic-redSoft px-2 py-0.5 rounded text-clinic-red font-mono">
+                  <span className="bg-clinic-redSoft px-2.5 py-0.5 rounded-md text-clinic-red font-mono">
                     Reg. No: 2020042955
                   </span>
                 </div>
 
-                <p className="text-xs sm:text-sm text-gray-600 leading-relaxed pt-1">
+                <p className="text-sm text-gray-600 leading-relaxed pt-1 text-center lg:text-left">
                   Dedicated to providing compassionate clinical diagnoses, minor surgical procedures, sterile wound stitching, diabetes &amp; blood pressure management, and emergency primary care for patients of all age groups.
                 </p>
               </div>
 
               {/* Quick OPD facts */}
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-1 text-left">
-                <div className="p-3 rounded-xl bg-white/90 border border-gray-100 shadow-sm">
-                  <div className="flex items-center gap-1.5 text-xs font-bold text-clinic-primary">
-                    <Clock className="w-3.5 h-3.5" />
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 pt-1 text-left">
+                <div className="p-4 rounded-2xl bg-white border border-gray-200/80 shadow-sm flex flex-col justify-between">
+                  <div className="flex items-center gap-1.5 text-xs font-bold text-clinic-primary uppercase tracking-wider">
+                    <Clock className="w-4 h-4 shrink-0" />
                     <span>Morning OPD</span>
                   </div>
-                  <div className="text-xs font-bold text-gray-900 mt-1">9:30 AM – 2:00 PM</div>
-                  <div className="text-[10px] text-gray-500">18 Slots &bull; 15 mins</div>
+                  <div className="text-sm font-bold text-clinic-dark mt-1.5">9:30 AM – 2:00 PM</div>
+                  <div className="text-xs text-gray-500 mt-0.5">18 Slots &bull; 15 mins</div>
                 </div>
 
-                <div className="p-3 rounded-xl bg-white/90 border border-gray-100 shadow-sm">
-                  <div className="flex items-center gap-1.5 text-xs font-bold text-clinic-primary">
-                    <Clock className="w-3.5 h-3.5" />
+                <div className="p-4 rounded-2xl bg-white border border-gray-200/80 shadow-sm flex flex-col justify-between">
+                  <div className="flex items-center gap-1.5 text-xs font-bold text-clinic-primary uppercase tracking-wider">
+                    <Clock className="w-4 h-4 shrink-0" />
                     <span>Evening OPD</span>
                   </div>
-                  <div className="text-xs font-bold text-gray-900 mt-1">4:00 PM – 8:30 PM</div>
-                  <div className="text-[10px] text-gray-500">18 Slots &bull; 15 mins</div>
+                  <div className="text-sm font-bold text-clinic-dark mt-1.5">4:00 PM – 8:30 PM</div>
+                  <div className="text-xs text-gray-500 mt-0.5">18 Slots &bull; 15 mins</div>
                 </div>
 
-                <div className="p-3 rounded-xl bg-white/90 border border-gray-100 shadow-sm col-span-2 sm:col-span-1">
-                  <div className="flex items-center gap-1.5 text-xs font-bold text-clinic-red">
-                    <HeartPulse className="w-3.5 h-3.5" />
-                    <span>Guaranteed Slot</span>
+                <div className="p-4 rounded-2xl bg-clinic-redSoft/60 border border-clinic-red/20 shadow-sm flex flex-col justify-between">
+                  <div className="flex items-center gap-1.5 text-xs font-bold text-clinic-red uppercase tracking-wider">
+                    <HeartPulse className="w-4 h-4 shrink-0" />
+                    <span>Direct Slot</span>
                   </div>
-                  <div className="text-xs font-bold text-gray-900 mt-1">Direct Slot</div>
-                  <div className="text-[10px] text-gray-500">No waiting in line</div>
+                  <div className="text-sm font-bold text-clinic-dark mt-1.5">Guaranteed Token</div>
+                  <div className="text-xs text-gray-600 mt-0.5">No waiting in line</div>
                 </div>
               </div>
 
               {/* Call to Actions */}
-              <div className="flex flex-col sm:flex-row items-center gap-3 pt-2 justify-center lg:justify-start">
+              <div className="flex flex-col sm:flex-row items-center gap-3.5 pt-2 justify-center lg:justify-start">
                 <Link
                   href="/book"
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-3.5 text-base font-bold text-white bg-clinic-primary hover:bg-clinic-dark rounded-full shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-0.5 active:translate-y-0"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 text-sm sm:text-base font-bold text-white bg-clinic-primary hover:bg-clinic-dark rounded-full shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-0.5 active:translate-y-0 whitespace-nowrap"
                 >
-                  <Calendar className="w-5 h-5 text-clinic-tint" />
+                  <Calendar className="w-5 h-5 text-clinic-tint shrink-0" />
                   <span>Book Appointment Online</span>
                 </Link>
                 
                 <Link
                   href="/about"
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm font-semibold text-clinic-dark bg-white border border-clinic-light hover:bg-clinic-tint/30 rounded-full transition"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm font-bold text-clinic-dark bg-white border border-clinic-light hover:bg-clinic-tint/40 rounded-full transition whitespace-nowrap"
                 >
-                  <span>Dr. Rahatwilkar's Profile</span>
-                  <ArrowRight className="w-4 h-4 text-clinic-primary" />
+                  <span>Dr. Rahatwilkar&apos;s Profile</span>
+                  <ArrowRight className="w-4 h-4 text-clinic-primary shrink-0" />
                 </Link>
               </div>
 
@@ -167,33 +167,33 @@ export default function HomePage() {
                 </div>
 
                 {/* CLINIC FRONT STOREFRONT MINI SHOWCASE */}
-                <div className="rounded-2xl overflow-hidden border-2 border-white shadow-lg bg-white flex items-center gap-4 p-3 hover:shadow-xl transition">
+                <div className="rounded-2xl overflow-hidden border border-gray-200/80 shadow-lg bg-white flex items-center gap-4 p-3.5 hover:shadow-xl transition">
                   <img
                     src="/assets/clinic-front.jpg"
                     alt="Batool Clinic Front Entrance, Gandhi Chowk, Nagothane"
                     className="w-24 h-20 rounded-xl object-cover flex-shrink-0"
                   />
-                  <div className="flex-1 min-w-0">
+                  <div className="flex-1 min-w-0 space-y-0.5">
                     <div className="text-[11px] font-bold text-clinic-red uppercase tracking-wide">
                       Clinic Premises &bull; Gandhi Chowk
                     </div>
-                    <div className="text-xs font-bold text-clinic-dark truncate">
+                    <div className="text-sm font-bold text-clinic-dark truncate">
                       Batool Clinic (दवाखाना)
                     </div>
-                    <div className="text-[11px] text-gray-500 truncate">
+                    <div className="text-xs text-gray-600 truncate">
                       Beside Sangeeta Milk Dairy, Nagothane
                     </div>
-                    <Link href="/contact" className="text-[11px] font-bold text-clinic-primary hover:underline mt-0.5 inline-block">
+                    <Link href="/contact" className="text-xs font-bold text-clinic-primary hover:underline pt-0.5 inline-block">
                       View Timings &amp; Location Map &rarr;
                     </Link>
                   </div>
                 </div>
 
                 {/* Floating Experience Badge */}
-                <div className="absolute -top-3 -right-3 bg-clinic-primary text-white rounded-2xl px-3.5 py-2.5 shadow-xl border border-white flex items-center gap-2">
+                <div className="absolute top-3 right-3 sm:-top-3 sm:-right-3 bg-clinic-primary text-white rounded-2xl px-3.5 py-2.5 shadow-xl border-2 border-white flex items-center gap-2 z-20">
                   <Award className="w-5 h-5 text-clinic-tint" />
                   <div>
-                    <div className="text-xs font-extrabold">10+ Years</div>
+                    <div className="text-xs font-extrabold leading-tight">10+ Years</div>
                     <div className="text-[10px] text-clinic-tint uppercase tracking-wider">Experience</div>
                   </div>
                 </div>
@@ -209,8 +209,8 @@ export default function HomePage() {
           KEY CLINICAL SPECIALTIES HIGHLIGHT
           ========================================================================= */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col md:flex-row items-center justify-between gap-4 mb-10 pb-4 border-b border-gray-200">
-          <div>
+        <div className="flex flex-col md:flex-row items-start md:items-end justify-between gap-4 mb-10 pb-4 border-b border-gray-200">
+          <div className="space-y-1">
             <div className="text-xs uppercase tracking-widest font-bold text-clinic-red">
               Outpatient Services
             </div>
@@ -220,7 +220,7 @@ export default function HomePage() {
           </div>
           <Link
             href="/specialties"
-            className="inline-flex items-center gap-1.5 text-xs font-bold text-clinic-primary hover:text-clinic-dark hover:underline"
+            className="inline-flex items-center gap-1.5 text-sm font-bold text-clinic-primary hover:text-clinic-dark hover:underline whitespace-nowrap"
           >
             <span>Explore All 8 Specialities</span>
             <ArrowRight className="w-4 h-4" />
@@ -231,27 +231,27 @@ export default function HomePage() {
           {quickSpecialties.map((item, idx) => (
             <div
               key={idx}
-              className="p-6 rounded-2xl bg-white border border-gray-200/80 hover:border-clinic-primary/50 shadow-sm hover:shadow-md transition group flex flex-col justify-between"
+              className="p-6 sm:p-7 rounded-2xl bg-white border border-gray-200/80 hover:border-clinic-primary/60 shadow-sm hover:shadow-md transition group flex flex-col justify-between"
             >
-              <div className="space-y-2">
-                <div className="w-10 h-10 rounded-xl bg-clinic-tint text-clinic-primary flex items-center justify-center font-bold">
-                  {idx + 1}
+              <div className="space-y-2.5">
+                <div className="w-10 h-10 rounded-xl bg-clinic-tint text-clinic-primary flex items-center justify-center font-bold text-sm">
+                  0{idx + 1}
                 </div>
-                <h3 className="font-bold text-base text-clinic-dark group-hover:text-clinic-primary transition">
+                <h3 className="font-bold text-lg text-clinic-dark group-hover:text-clinic-primary transition">
                   {item.title}
                 </h3>
-                <p className="text-xs text-gray-600 leading-relaxed">
+                <p className="text-sm text-gray-600 leading-relaxed">
                   {item.desc}
                 </p>
               </div>
 
-              <div className="pt-4 mt-4 border-t border-gray-100">
+              <div className="pt-4 mt-5 border-t border-gray-100">
                 <Link
                   href={`/book?reason=${encodeURIComponent(item.title)}`}
-                  className="text-xs font-bold text-clinic-red hover:underline flex items-center justify-between"
+                  className="text-xs sm:text-sm font-bold text-clinic-red hover:underline flex items-center justify-between"
                 >
                   <span>Book for this</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
+                  <ArrowRight className="w-4 h-4" />
                 </Link>
               </div>
             </div>
@@ -267,7 +267,7 @@ export default function HomePage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             
             <div className="lg:col-span-8 space-y-4">
-              <span className="bg-clinic-red text-white text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full">
+              <span className="inline-block bg-clinic-red text-white text-xs font-bold uppercase tracking-wider px-3.5 py-1 rounded-full">
                 Professional Physician &amp; Surgeon
               </span>
 
@@ -275,21 +275,21 @@ export default function HomePage() {
                 Dr. Mohammad Amanulla Rahatwilkar (M.B.B.S.)
               </h2>
 
-              <p className="text-sm text-gray-200 leading-relaxed">
+              <p className="text-sm sm:text-base text-gray-100/90 leading-relaxed">
                 With a 10-year dedicated clinical career, Dr. Rahatwilkar combines deep clinical knowledge in treating fevers, respiratory infections, diabetes, and hypertension, along with outpatient surgical expertise in trauma suturing and emergency wound management.
               </p>
 
-              <div className="flex flex-wrap items-center gap-4 text-xs text-clinic-tint pt-2">
-                <span className="flex items-center gap-1.5">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+              <div className="flex flex-wrap items-center gap-x-6 gap-y-2.5 text-xs sm:text-sm text-clinic-tint pt-2">
+                <span className="flex items-center gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
                   <span>Maharashtra Medical Council (MMC) Registered</span>
                 </span>
-                <span className="flex items-center gap-1.5">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+                <span className="flex items-center gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
                   <span>Outpatient Minor Surgeries &amp; Suturing</span>
                 </span>
-                <span className="flex items-center gap-1.5">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+                <span className="flex items-center gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
                   <span>Family Healthcare For All Ages</span>
                 </span>
               </div>
@@ -298,7 +298,7 @@ export default function HomePage() {
             <div className="lg:col-span-4 flex flex-col items-center lg:items-end justify-center">
               <Link
                 href="/about"
-                className="w-full sm:w-auto px-8 py-3.5 rounded-full bg-white text-clinic-dark hover:bg-clinic-tint font-bold text-sm shadow-md transition text-center"
+                className="w-full sm:w-auto px-8 py-3.5 rounded-full bg-white text-clinic-dark hover:bg-clinic-tint font-bold text-sm shadow-md transition text-center whitespace-nowrap"
               >
                 Read Full Doctor Profile &rarr;
               </Link>

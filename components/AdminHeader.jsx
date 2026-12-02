@@ -14,54 +14,54 @@ export default function AdminHeader({ onLogout, printLabel = 'Print Sheet' }) {
     <div className="space-y-4">
       {/* Main Admin Banner */}
       <div className="bg-clinic-dark text-white rounded-3xl p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6 shadow-xl border border-white/10">
-        <div className="flex items-center gap-4">
-          <div className="w-14 h-14 rounded-2xl bg-clinic-primary flex items-center justify-center text-clinic-tint font-bold text-xl flex-shrink-0 shadow-inner">
+        <div className="flex items-start sm:items-center gap-4">
+          <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-clinic-primary flex items-center justify-center text-clinic-tint font-bold text-lg sm:text-xl flex-shrink-0 shadow-inner">
             BC
           </div>
-          <div>
-            <div className="flex items-center gap-2">
+          <div className="space-y-1">
+            <div className="flex flex-wrap items-center gap-2">
               <h1 className="font-serif font-bold text-xl sm:text-2xl text-white">
                 Batool Clinic &bull; Doctor OPD Portal
               </h1>
-              <span className="bg-emerald-500/20 text-emerald-300 text-[10px] uppercase font-bold tracking-wider px-2.5 py-0.5 rounded-full border border-emerald-400/30">
+              <span className="bg-emerald-500/20 text-emerald-300 text-[11px] uppercase font-bold tracking-wider px-2.5 py-0.5 rounded-full border border-emerald-400/30">
                 Active
               </span>
             </div>
-            <p className="text-xs text-clinic-tint mt-0.5">
+            <p className="text-xs sm:text-sm text-clinic-tint font-medium">
               Dr. Mohammad Amanulla Rahatwilkar (M.B.B.S.) &bull; Reg. 2020042955
             </p>
-            <p className="text-[11px] text-gray-300">
+            <p className="text-xs text-gray-300">
               Gandhi Chowk, Nagothane &bull; Phone: +91 87796 22311
             </p>
           </div>
         </div>
 
-        <div className="flex items-center gap-2 self-start md:self-center">
+        <div className="flex flex-wrap items-center gap-2.5 self-start md:self-center shrink-0">
           <button
             onClick={() => window.print()}
-            className="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold transition flex items-center gap-2 border border-white/10"
+            className="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-bold transition flex items-center gap-2 border border-white/10 whitespace-nowrap"
           >
-            <Printer className="w-3.5 h-3.5 text-clinic-light" />
+            <Printer className="w-4 h-4 text-clinic-light" />
             <span>{printLabel}</span>
           </button>
 
           <button
             onClick={onLogout}
-            className="px-4 py-2 rounded-xl bg-rose-600/80 hover:bg-rose-600 text-white text-xs font-bold transition flex items-center gap-2"
+            className="px-4 py-2.5 rounded-xl bg-clinic-red hover:bg-rose-700 text-white text-xs sm:text-sm font-bold transition flex items-center gap-2 whitespace-nowrap shadow-sm"
           >
-            <LogOut className="w-3.5 h-3.5" />
+            <LogOut className="w-4 h-4" />
             <span>Sign Out</span>
           </button>
         </div>
       </div>
 
       {/* Admin Portal Section Navigation */}
-      <nav className="bg-white p-2 rounded-2xl border border-gray-200 shadow-sm inline-flex flex-wrap gap-2">
+      <nav className="bg-white p-1.5 rounded-2xl border border-gray-200 shadow-sm inline-flex flex-wrap gap-1.5">
         <Link
           href="/admin"
-          className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold transition ${
+          className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition ${
             isBookings
-              ? 'bg-clinic-primary text-white shadow'
+              ? 'bg-clinic-primary text-white shadow-sm'
               : 'text-gray-600 hover:bg-clinic-bg hover:text-clinic-dark'
           }`}
         >
@@ -71,9 +71,9 @@ export default function AdminHeader({ onLogout, printLabel = 'Print Sheet' }) {
 
         <Link
           href="/admin/patients"
-          className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold transition ${
+          className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition ${
             isPatients
-              ? 'bg-clinic-primary text-white shadow'
+              ? 'bg-clinic-primary text-white shadow-sm'
               : 'text-gray-600 hover:bg-clinic-bg hover:text-clinic-dark'
           }`}
         >

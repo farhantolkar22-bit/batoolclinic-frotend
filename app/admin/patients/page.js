@@ -345,11 +345,11 @@ function PatientsDirectoryContent() {
                           </div>
                         </td>
 
-                        <td className="py-3.5 px-4 text-right">
-                          <div className="flex items-center justify-end gap-1.5">
+                        <td className="py-3.5 px-4 text-right whitespace-nowrap">
+                          <div className="inline-flex items-center justify-end gap-1.5">
                             <button
                               onClick={() => setSelectedPatient(patient)}
-                              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-clinic-primary hover:bg-clinic-dark text-white font-bold text-[11px] transition"
+                              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-clinic-primary hover:bg-clinic-dark text-white font-bold text-xs whitespace-nowrap transition"
                             >
                               <Eye className="w-3.5 h-3.5" />
                               <span>Full Details</span>
@@ -484,8 +484,18 @@ function PatientsDirectoryContent() {
                           {b.reason || 'General Consultation'}
                         </td>
                         <td className="py-2.5 px-3 capitalize text-gray-500">{b.source}</td>
-                        <td className="py-2.5 px-3">
-                          <span className="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase bg-clinic-tint text-clinic-primary">
+                        <td className="py-2.5 px-3 whitespace-nowrap">
+                          <span
+                            className={`inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase ${
+                              b.status === 'booked'
+                                ? 'bg-emerald-100 text-emerald-800'
+                                : b.status === 'completed'
+                                ? 'bg-blue-100 text-blue-800'
+                                : b.status === 'cancelled'
+                                ? 'bg-rose-100 text-rose-800'
+                                : 'bg-amber-100 text-amber-800'
+                            }`}
+                          >
                             {b.status}
                           </span>
                         </td>

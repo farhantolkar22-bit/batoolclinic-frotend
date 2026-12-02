@@ -393,21 +393,21 @@ function BookingContent() {
                   </h2>
                 </div>
 
-                <div className="flex flex-col sm:flex-row items-center gap-4">
+                <div className="flex flex-col sm:flex-row sm:items-center gap-4">
                   <div className="relative w-full sm:w-72">
+                    <CalendarIcon className="w-4 h-4 text-clinic-primary absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                     <input
                       type="date"
                       value={selectedDate}
                       min={new Date().toISOString().slice(0, 10)}
                       onChange={(e) => setSelectedDate(e.target.value)}
                       required
-                      className="w-full px-4 py-3 bg-clinic-bg border border-gray-300 rounded-xl text-sm font-bold text-clinic-dark focus:bg-white focus:ring-2 focus:ring-clinic-primary outline-none transition"
+                      className="w-full pl-10 pr-4 py-3 bg-clinic-bg border border-gray-300 rounded-xl text-sm font-bold text-clinic-dark focus:bg-white focus:ring-2 focus:ring-clinic-primary outline-none transition"
                     />
-                    <CalendarIcon className="w-4 h-4 text-clinic-primary absolute right-3.5 top-3.5 pointer-events-none" />
                   </div>
                   
-                  <span className="text-xs text-gray-500">
-                    OPD open Mon – Sat &bull; <strong className="text-rose-600">Sunday Closed</strong>
+                  <span className="text-xs sm:text-sm text-gray-600">
+                    OPD open Mon – Sat &bull; <strong className="text-clinic-red">Sunday Closed</strong>
                   </span>
                 </div>
               </div>
@@ -426,7 +426,7 @@ function BookingContent() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
                   {/* Morning Session Option */}
                   <label
-                    className={`cursor-pointer rounded-2xl p-4 sm:p-5 border-2 transition-all flex items-start gap-4 ${
+                    className={`cursor-pointer rounded-2xl p-4 sm:p-5 border-2 transition-all flex items-start gap-3.5 ${
                       selectedSession === 'morning'
                         ? 'border-clinic-primary bg-clinic-tint/40 shadow-md ring-2 ring-clinic-primary/20'
                         : 'border-gray-200 hover:border-clinic-light/80 bg-clinic-bg/40'
@@ -438,17 +438,17 @@ function BookingContent() {
                       value="morning"
                       checked={selectedSession === 'morning'}
                       onChange={() => setSelectedSession('morning')}
-                      className="mt-1 text-clinic-primary focus:ring-clinic-primary"
+                      className="mt-1 w-4 h-4 accent-clinic-primary shrink-0"
                     />
                     <div className="space-y-1">
                       <div className="flex items-center gap-2">
-                        <Sun className="w-4 h-4 text-amber-500" />
+                        <Sun className="w-4 h-4 text-amber-500 shrink-0" />
                         <span className="font-bold text-clinic-dark text-sm sm:text-base">Morning OPD</span>
                       </div>
-                      <div className="text-xs font-bold text-clinic-primary font-mono">
+                      <div className="text-xs sm:text-sm font-bold text-clinic-primary font-mono">
                         9:30 AM – 2:00 PM
                       </div>
-                      <p className="text-[11px] text-gray-500 pt-0.5">
+                      <p className="text-xs text-gray-600 leading-relaxed pt-0.5">
                         Consultations for general fever, diagnostic checkups &amp; routine medicine.
                       </p>
                     </div>
@@ -456,7 +456,7 @@ function BookingContent() {
 
                   {/* Evening Session Option */}
                   <label
-                    className={`cursor-pointer rounded-2xl p-4 sm:p-5 border-2 transition-all flex items-start gap-4 ${
+                    className={`cursor-pointer rounded-2xl p-4 sm:p-5 border-2 transition-all flex items-start gap-3.5 ${
                       selectedSession === 'evening'
                         ? 'border-clinic-primary bg-clinic-tint/40 shadow-md ring-2 ring-clinic-primary/20'
                         : 'border-gray-200 hover:border-clinic-light/80 bg-clinic-bg/40'
@@ -468,17 +468,17 @@ function BookingContent() {
                       value="evening"
                       checked={selectedSession === 'evening'}
                       onChange={() => setSelectedSession('evening')}
-                      className="mt-1 text-clinic-primary focus:ring-clinic-primary"
+                      className="mt-1 w-4 h-4 accent-clinic-primary shrink-0"
                     />
                     <div className="space-y-1">
                       <div className="flex items-center gap-2">
-                        <Moon className="w-4 h-4 text-clinic-primary" />
+                        <Moon className="w-4 h-4 text-clinic-primary shrink-0" />
                         <span className="font-bold text-clinic-dark text-sm sm:text-base">Evening OPD</span>
                       </div>
-                      <div className="text-xs font-bold text-clinic-primary font-mono">
+                      <div className="text-xs sm:text-sm font-bold text-clinic-primary font-mono">
                         4:00 PM – 8:30 PM
                       </div>
-                      <p className="text-[11px] text-gray-500 pt-0.5">
+                      <p className="text-xs text-gray-600 leading-relaxed pt-0.5">
                         After-work consultations, wound dressings, diabetes review &amp; chronic care.
                       </p>
                     </div>
@@ -624,17 +624,24 @@ function BookingContent() {
                   </div>
 
                   {/* Quick Reason Click Pills */}
-                  <div className="flex flex-wrap gap-1.5 pt-1">
-                    {quickReasons.map((qr) => (
-                      <button
-                        type="button"
-                        key={qr}
-                        onClick={() => setFormData((prev) => ({ ...prev, reason: qr }))}
-                        className="text-[11px] px-2.5 py-1 rounded-lg bg-clinic-tint/60 hover:bg-clinic-tint text-clinic-dark font-medium transition"
-                      >
-                        + {qr}
-                      </button>
-                    ))}
+                  <div className="flex flex-wrap gap-2 pt-1.5">
+                    {quickReasons.map((qr) => {
+                      const active = formData.reason === qr;
+                      return (
+                        <button
+                          type="button"
+                          key={qr}
+                          onClick={() => setFormData((prev) => ({ ...prev, reason: qr }))}
+                          className={`text-xs px-3 py-1.5 rounded-xl font-semibold transition ${
+                            active
+                              ? 'bg-clinic-primary text-white shadow-sm'
+                              : 'bg-clinic-tint/60 hover:bg-clinic-tint text-clinic-dark'
+                          }`}
+                        >
+                          + {qr}
+                        </button>
+                      );
+                    })}
                   </div>
                 </div>
               </div>

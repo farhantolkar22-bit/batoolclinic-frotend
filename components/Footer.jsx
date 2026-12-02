@@ -19,93 +19,95 @@ export default function Footer() {
     <footer className="bg-clinic-dark text-white pt-14 pb-8 border-t border-clinic-primary/40">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
         
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
           
           {/* Brand info */}
-          <div className="md:col-span-5 space-y-4">
+          <div className="sm:col-span-2 lg:col-span-4 space-y-4">
             <div className="flex items-center gap-3">
               <img
                 src="/assets/logo.png"
                 alt="Batool Clinic"
-                className="h-12 w-auto bg-white p-1 rounded-lg"
+                className="h-12 w-auto bg-white p-1 rounded-lg shadow-sm"
               />
               <div>
-                <span className="font-serif text-2xl font-bold tracking-tight text-white block">
+                <span className="font-serif text-2xl font-bold tracking-tight text-white block leading-tight">
                   Batool Clinic
                 </span>
-                <span className="text-xs text-clinic-tint font-medium">
+                <span className="text-xs sm:text-sm text-clinic-tint font-medium">
                   Your Health, Our Priority
                 </span>
               </div>
             </div>
 
-            <p className="text-xs text-gray-300 leading-relaxed max-w-sm">
+            <p className="text-sm text-gray-200/90 leading-relaxed max-w-md">
               Providing skilled family medicine, emergency trauma response, chronic disease management, and minor surgical care with compassion in Nagothane.
             </p>
 
-            <div className="text-xs text-clinic-light">
-              <strong>Dr. Mohammad Amanulla Rahatwilkar</strong> &bull; M.B.B.S.<br />
+            <div className="text-xs sm:text-sm text-clinic-light leading-relaxed">
+              <strong className="text-white">Dr. Mohammad Amanulla Rahatwilkar</strong> &bull; M.B.B.S.<br />
               Family Physician &amp; Surgeon &bull; Reg. No. 2020042955
             </div>
           </div>
 
           {/* Quick Page Links */}
-          <div className="md:col-span-2 space-y-2 text-xs text-gray-300">
-            <h4 className="text-sm font-bold text-white uppercase tracking-wider mb-2">
+          <div className="lg:col-span-2 space-y-3 text-sm text-gray-200">
+            <h4 className="text-xs font-bold text-clinic-tint uppercase tracking-wider">
               Navigation
             </h4>
-            <ul className="space-y-1.5">
+            <ul className="space-y-2">
               <li><Link href="/" className="hover:text-clinic-tint transition">Home</Link></li>
               <li><Link href="/about" className="hover:text-clinic-tint transition">About Doctor</Link></li>
               <li><Link href="/specialties" className="hover:text-clinic-tint transition">Specialities</Link></li>
-              <li><Link href="/book" className="hover:text-clinic-tint transition font-bold text-clinic-tint">Book Appointment</Link></li>
+              <li><Link href="/book" className="hover:text-white transition font-bold text-clinic-tint">Book Appointment</Link></li>
               <li><Link href="/contact" className="hover:text-clinic-tint transition">Contact &amp; Timings</Link></li>
               <li><Link href="/admin" className="hover:text-clinic-tint transition">Doctor Portal</Link></li>
             </ul>
           </div>
 
           {/* Quick Contacts */}
-          <div className="md:col-span-3 space-y-3 text-xs text-gray-300">
-            <h4 className="text-sm font-bold text-white uppercase tracking-wider mb-2">
+          <div className="lg:col-span-3 space-y-3.5 text-sm text-gray-200">
+            <h4 className="text-xs font-bold text-clinic-tint uppercase tracking-wider">
               Contact &amp; Location
             </h4>
             
-            <p className="flex items-start gap-2">
-              <MapPin className="w-4 h-4 text-clinic-light flex-shrink-0 mt-0.5" />
+            <p className="flex items-start gap-2.5 leading-relaxed">
+              <MapPin className="w-4 h-4 text-clinic-light flex-shrink-0 mt-1" />
               <span>Near Apla Bazaar, Beside Sangeeta Milk Dairy, Nitya Chandra Darshan Society, Gandhi Chowk, Nagothane 402106</span>
             </p>
 
-            <p className="flex items-center gap-2">
+            <p className="flex items-center gap-2.5">
               <Phone className="w-4 h-4 text-clinic-red flex-shrink-0" />
-              <a href="tel:+918779622311" className="hover:text-white transition font-bold">
+              <a href="tel:+918779622311" className="hover:text-white transition font-bold whitespace-nowrap">
                 +91 87796 22311
               </a>
             </p>
 
-            <p className="flex items-center gap-2">
+            <p className="flex items-center gap-2.5">
               <Mail className="w-4 h-4 text-clinic-light flex-shrink-0" />
-              <a href="mailto:dr.mohammed999777@gmail.com" className="hover:text-white transition break-all">
+              <a href="mailto:dr.mohammed999777@gmail.com" className="hover:text-white transition break-all text-xs sm:text-sm">
                 dr.mohammed999777@gmail.com
               </a>
             </p>
           </div>
 
           {/* OPD Hours */}
-          <div className="md:col-span-2 space-y-2 text-xs text-gray-300">
-            <h4 className="text-sm font-bold text-white uppercase tracking-wider mb-2">
+          <div className="lg:col-span-3 space-y-3 text-sm text-gray-200">
+            <h4 className="text-xs font-bold text-clinic-tint uppercase tracking-wider">
               OPD Timings
             </h4>
-            <p><strong>Morning:</strong><br />9:30 AM – 2:00 PM</p>
-            <p className="text-amber-300"><strong>Lunch Break:</strong><br />2:00 PM – 4:00 PM</p>
-            <p><strong>Evening:</strong><br />4:00 PM – 8:30 PM</p>
-            <p className="text-rose-300"><strong>Sunday:</strong> Closed</p>
+            <div className="space-y-2 text-xs sm:text-sm">
+              <p><strong className="text-white">Morning:</strong> 9:30 AM – 2:00 PM</p>
+              <p className="text-amber-300"><strong>Lunch Break:</strong> 2:00 PM – 4:00 PM</p>
+              <p><strong className="text-white">Evening:</strong> 4:00 PM – 8:30 PM</p>
+              <p className="text-rose-300"><strong>Sunday:</strong> Closed</p>
+            </div>
 
-            <div className="pt-2">
+            <div className="pt-1">
               <Link
                 href="/admin"
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-clinic-tint transition text-[11px] font-semibold"
+                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-clinic-tint transition text-xs font-semibold border border-white/10"
               >
-                <ShieldCheck className="w-3.5 h-3.5" />
+                <ShieldCheck className="w-4 h-4" />
                 <span>Doctor Login</span>
               </Link>
             </div>
@@ -113,12 +115,12 @@ export default function Footer() {
         </div>
 
         {/* Bottom bar */}
-        <div className="border-t border-clinic-primary/50 pt-6 flex flex-col sm:flex-row justify-between items-center text-xs text-gray-400 gap-3">
+        <div className="border-t border-clinic-primary/50 pt-6 flex flex-col sm:flex-row justify-between items-center text-xs sm:text-sm text-gray-300 gap-3 text-center sm:text-left">
           <p>&copy; {currentYear} Batool Clinic, Nagothane. All rights reserved.</p>
-          <p className="flex items-center gap-1">
+          <p className="flex flex-wrap items-center justify-center gap-1.5">
             <span>Official Healthcare Portal</span>
             <span>&bull;</span>
-            <span className="text-clinic-tint">Dr. Mohammad Amanulla Rahatwilkar (M.B.B.S.)</span>
+            <span className="text-clinic-tint font-medium">Dr. Mohammad Amanulla Rahatwilkar (M.B.B.S.)</span>
           </p>
         </div>
       </div>

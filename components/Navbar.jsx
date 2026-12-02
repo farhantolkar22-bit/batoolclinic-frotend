@@ -46,7 +46,7 @@ export default function Navbar() {
   return (
     <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-gray-100 shadow-sm transition-all">
       {/* Top announcement & emergency bar (smooth left-to-right marquee) */}
-      <div className="bg-clinic-dark text-white text-xs py-1.5 overflow-hidden marquee-wrapper">
+      <div className="bg-clinic-dark text-white text-xs sm:text-[13px] py-2 overflow-hidden marquee-wrapper border-b border-white/10">
         <div className="animate-marquee-right items-center">
           <div className="flex items-center shrink-0">
             {[0, 1, 2].map((idx) => (

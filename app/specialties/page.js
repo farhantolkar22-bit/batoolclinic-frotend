@@ -137,14 +137,14 @@ export default function SpecialtiesPage() {
                     <div className="w-14 h-14 rounded-2xl bg-clinic-tint text-clinic-primary flex items-center justify-center flex-shrink-0 shadow-sm">
                       <Icon className="w-7 h-7" />
                     </div>
-                    <div>
-                      <span className="text-[11px] font-bold uppercase tracking-wider text-clinic-red block">
-                        Poster Speciality: {item.posterTitle}
+                    <div className="space-y-1">
+                      <span className="text-xs font-bold uppercase tracking-wider text-clinic-red block">
+                        Clinical Care &bull; {item.posterTitle}
                       </span>
-                      <h2 className="text-xl sm:text-2xl font-bold text-clinic-dark font-serif">
+                      <h2 className="text-xl sm:text-2xl font-bold text-clinic-dark font-serif leading-snug">
                         {item.title}
                       </h2>
-                      <p className="text-xs font-semibold text-clinic-primary italic mt-0.5">
+                      <p className="text-xs sm:text-sm font-semibold text-clinic-primary italic">
                         &quot;{item.tagline}&quot;
                       </p>
                     </div>
@@ -156,14 +156,14 @@ export default function SpecialtiesPage() {
                   </p>
 
                   {/* Common symptoms */}
-                  <div className="space-y-1.5 pt-2">
-                    <h3 className="text-xs font-bold text-gray-900 uppercase tracking-wide">
+                  <div className="space-y-2 pt-1">
+                    <h3 className="text-xs font-bold text-clinic-dark uppercase tracking-wider">
                       Common Symptoms &amp; When to Consult:
                     </h3>
-                    <ul className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs text-gray-600">
+                    <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs sm:text-[13px] text-gray-700">
                       {item.symptoms.map((sym, sIdx) => (
-                        <li key={sIdx} className="flex items-start gap-1.5">
-                          <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 flex-shrink-0 mt-0.5" />
+                        <li key={sIdx} className="flex items-start gap-2">
+                          <CheckCircle2 className="w-4 h-4 text-clinic-primary flex-shrink-0 mt-0.5" />
                           <span>{sym}</span>
                         </li>
                       ))}
@@ -171,7 +171,7 @@ export default function SpecialtiesPage() {
                   </div>
 
                   {/* Doctor's Approach */}
-                  <div className="p-3.5 rounded-xl bg-clinic-bg text-xs text-gray-700 border border-gray-100">
+                  <div className="p-4 rounded-2xl bg-clinic-bg text-xs sm:text-[13px] text-gray-700 border border-clinic-light/30 leading-relaxed">
                     <strong className="text-clinic-dark block mb-1">Clinical Approach:</strong>
                     {item.approach}
                   </div>
@@ -179,12 +179,12 @@ export default function SpecialtiesPage() {
                 </div>
 
                 {/* Bottom CTA */}
-                <div className="pt-2 border-t border-gray-100">
+                <div className="pt-3 border-t border-gray-100">
                   <Link
                     href={`/book?reason=${encodeURIComponent(item.title)}`}
-                    className="w-full inline-flex items-center justify-center gap-2 py-3 px-6 rounded-full bg-clinic-primary hover:bg-clinic-dark text-white font-bold text-xs shadow-md transition"
+                    className="w-full inline-flex items-center justify-center gap-2 py-3 px-6 rounded-full bg-clinic-primary hover:bg-clinic-dark text-white font-bold text-xs sm:text-sm shadow-md transition whitespace-nowrap"
                   >
-                    <Calendar className="w-4 h-4 text-clinic-tint" />
+                    <Calendar className="w-4 h-4 text-clinic-tint shrink-0" />
                     <span>Book Appointment for {item.posterTitle}</span>
                   </Link>
                 </div>

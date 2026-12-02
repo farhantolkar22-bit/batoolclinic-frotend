@@ -292,22 +292,22 @@ export default function AdminPage() {
           </div>
 
           {/* Global Search Bar */}
-          <div className="bg-white p-4 rounded-2xl border border-gray-200 shadow-sm space-y-3">
-            <form onSubmit={handleSearch} className="flex gap-2">
-              <div className="relative flex-1">
+          <div className="bg-white p-4 sm:p-5 rounded-2xl border border-gray-200 shadow-sm space-y-3">
+            <form onSubmit={handleSearch} className="flex flex-wrap gap-2.5">
+              <div className="relative flex-1 min-w-[220px]">
                 <input
                   type="text"
                   placeholder="Search bookings by name, 10-digit mobile number, or reference..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full pl-9 pr-4 py-2.5 bg-clinic-bg border border-gray-200 rounded-xl text-xs focus:ring-2 focus:ring-clinic-primary outline-none"
+                  className="w-full pl-9 pr-4 py-2.5 bg-clinic-bg border border-gray-200 rounded-xl text-xs sm:text-sm focus:ring-2 focus:ring-clinic-primary outline-none"
                 />
-                <Search className="w-4 h-4 text-gray-400 absolute left-3 top-3" />
+                <Search className="w-4 h-4 text-gray-500 absolute left-3 top-1/2 -translate-y-1/2" />
               </div>
               <button
                 type="submit"
                 disabled={searching}
-                className="px-5 py-2.5 bg-clinic-tint hover:bg-clinic-light/60 text-clinic-dark text-xs font-bold rounded-xl transition"
+                className="px-5 py-2.5 bg-clinic-tint hover:bg-clinic-light/60 text-clinic-dark text-xs sm:text-sm font-bold rounded-xl transition whitespace-nowrap"
               >
                 {searching ? 'Searching...' : 'Search Patient'}
               </button>
@@ -318,7 +318,7 @@ export default function AdminPage() {
                     setSearchResults(null);
                     setSearchQuery('');
                   }}
-                  className="px-4 py-2.5 bg-gray-100 hover:bg-gray-200 text-xs font-bold rounded-xl"
+                  className="px-4 py-2.5 bg-gray-100 hover:bg-gray-200 text-xs sm:text-sm font-bold rounded-xl whitespace-nowrap"
                 >
                   Clear Results
                 </button>
@@ -368,7 +368,7 @@ export default function AdminPage() {
                 </p>
               </div>
 
-              <div className="flex items-center gap-1.5 bg-clinic-bg p-1 rounded-xl border border-gray-200 text-xs">
+              <div className="flex flex-wrap items-center gap-1.5 bg-clinic-bg p-1 rounded-xl border border-gray-200 text-xs">
                 {['all', 'booked', 'completed', 'cancelled', 'no-show'].map((st) => (
                   <button
                     key={st}
@@ -376,7 +376,7 @@ export default function AdminPage() {
                       setStatusFilter(st);
                       setPage(1);
                     }}
-                    className={`px-3 py-1 rounded-lg capitalize font-bold transition ${
+                    className={`px-3 py-1.5 rounded-lg capitalize font-bold whitespace-nowrap transition ${
                       statusFilter === st
                         ? 'bg-clinic-primary text-white shadow-sm'
                         : 'text-gray-600 hover:text-clinic-dark'
@@ -463,9 +463,9 @@ export default function AdminPage() {
                           )}
                         </td>
 
-                        <td className="py-3.5 px-4">
+                        <td className="py-3.5 px-4 whitespace-nowrap">
                           <span
-                            className={`px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider ${
+                            className={`inline-block px-2.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider whitespace-nowrap ${
                               appt.status === 'booked'
                                 ? 'bg-emerald-100 text-emerald-800'
                                 : appt.status === 'completed'
@@ -479,11 +479,11 @@ export default function AdminPage() {
                           </span>
                         </td>
 
-                        <td className="py-3.5 px-4 text-right">
-                          <div className="flex items-center justify-end gap-1.5">
+                        <td className="py-3.5 px-4 text-right whitespace-nowrap">
+                          <div className="inline-flex items-center justify-end gap-1.5">
                             <Link
                               href={`/admin/patients?phone=${encodeURIComponent(appt.phone)}`}
-                              className="p-1.5 rounded-lg bg-clinic-tint/60 hover:bg-clinic-tint text-clinic-primary transition"
+                              className="p-1.5 rounded-lg bg-clinic-tint/70 hover:bg-clinic-tint text-clinic-primary transition"
                               title="View Full User Details"
                             >
                               <UserCheck className="w-4 h-4" />
@@ -517,19 +517,19 @@ export default function AdminPage() {
                               <>
                                 <button
                                   onClick={() => handleStatusUpdate(appt.id, 'completed')}
-                                  className="px-2.5 py-1 bg-blue-50 hover:bg-blue-100 text-blue-700 font-bold rounded-lg text-[10px] transition"
+                                  className="px-2.5 py-1 bg-blue-50 hover:bg-blue-100 text-blue-700 font-bold rounded-lg text-[11px] whitespace-nowrap transition"
                                 >
                                   Done
                                 </button>
                                 <button
                                   onClick={() => handleStatusUpdate(appt.id, 'no-show')}
-                                  className="px-2.5 py-1 bg-amber-50 hover:bg-amber-100 text-amber-700 font-bold rounded-lg text-[10px] transition"
+                                  className="px-2.5 py-1 bg-amber-50 hover:bg-amber-100 text-amber-700 font-bold rounded-lg text-[11px] whitespace-nowrap transition"
                                 >
                                   No-show
                                 </button>
                                 <button
                                   onClick={() => handleStatusUpdate(appt.id, 'cancelled')}
-                                  className="px-2.5 py-1 bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold rounded-lg text-[10px] transition"
+                                  className="px-2.5 py-1 bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold rounded-lg text-[11px] whitespace-nowrap transition"
                                 >
                                   Cancel
                                 </button>
@@ -539,7 +539,7 @@ export default function AdminPage() {
                             {appt.status === 'cancelled' && (
                               <button
                                 onClick={() => handleStatusUpdate(appt.id, 'booked')}
-                                className="px-2.5 py-1 bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold rounded-lg text-[10px] transition"
+                                className="px-2.5 py-1 bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold rounded-lg text-[11px] whitespace-nowrap transition"
                               >
                                 Restore
                               </button>
