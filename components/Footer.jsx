@@ -2,6 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { Phone, Mail, MapPin, ShieldCheck } from 'lucide-react';
 
@@ -24,9 +25,11 @@ export default function Footer() {
           {/* Brand info */}
           <div className="sm:col-span-2 lg:col-span-4 space-y-4">
             <div className="flex items-center gap-3">
-              <img
+              <Image
                 src="/assets/logo.png"
-                alt="Batool Clinic"
+                alt="Batool Clinic Nagothane Logo"
+                width={72}
+                height={48}
                 className="h-12 w-auto bg-white p-1 rounded-lg shadow-sm"
               />
               <div>
@@ -50,10 +53,10 @@ export default function Footer() {
           </div>
 
           {/* Quick Page Links */}
-          <div className="lg:col-span-2 space-y-3 text-sm text-gray-200">
-            <h4 className="text-xs font-bold text-clinic-tint uppercase tracking-wider">
+          <nav aria-label="Footer navigation" className="lg:col-span-2 space-y-3 text-sm text-gray-200">
+            <h2 className="text-xs font-bold text-clinic-tint uppercase tracking-wider font-sans">
               Navigation
-            </h4>
+            </h2>
             <ul className="space-y-2">
               <li><Link href="/" className="hover:text-clinic-tint transition">Home</Link></li>
               <li><Link href="/about" className="hover:text-clinic-tint transition">About Doctor</Link></li>
@@ -62,13 +65,13 @@ export default function Footer() {
               <li><Link href="/contact" className="hover:text-clinic-tint transition">Contact &amp; Timings</Link></li>
               <li><Link href="/admin" className="hover:text-clinic-tint transition">Doctor Portal</Link></li>
             </ul>
-          </div>
+          </nav>
 
           {/* Quick Contacts */}
           <div className="lg:col-span-3 space-y-3.5 text-sm text-gray-200">
-            <h4 className="text-xs font-bold text-clinic-tint uppercase tracking-wider">
+            <h2 className="text-xs font-bold text-clinic-tint uppercase tracking-wider font-sans">
               Contact &amp; Location
-            </h4>
+            </h2>
             
             <p className="flex items-start gap-2.5 leading-relaxed">
               <MapPin className="w-4 h-4 text-clinic-light flex-shrink-0 mt-1" />
@@ -92,9 +95,9 @@ export default function Footer() {
 
           {/* OPD Hours */}
           <div className="lg:col-span-3 space-y-3 text-sm text-gray-200">
-            <h4 className="text-xs font-bold text-clinic-tint uppercase tracking-wider">
+            <h2 className="text-xs font-bold text-clinic-tint uppercase tracking-wider font-sans">
               OPD Timings
-            </h4>
+            </h2>
             <div className="space-y-2 text-xs sm:text-sm">
               <p><strong className="text-white">Morning:</strong> 9:30 AM – 2:00 PM</p>
               <p className="text-amber-300"><strong>Lunch Break:</strong> 2:00 PM – 4:00 PM</p>

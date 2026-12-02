@@ -2,6 +2,15 @@ import React from 'react';
 import Link from 'next/link';
 import { Stethoscope, Home, Calendar } from 'lucide-react';
 
+export const metadata = {
+  title: 'Page Not Found (404)',
+  description: 'The requested page on Batool Clinic could not be found.',
+  robots: {
+    index: false,
+    follow: false,
+  },
+};
+
 export default function NotFound() {
   return (
     <div className="min-h-[70vh] flex items-center justify-center px-4 py-16">

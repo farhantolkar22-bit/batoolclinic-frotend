@@ -1,28 +1,50 @@
 import React from 'react';
 import Link from 'next/link';
-import { 
-  MapPin, 
-  Phone, 
-  Mail, 
-  Clock, 
-  ExternalLink, 
-  ShieldCheck, 
-  Calendar, 
-  Navigation, 
+import Image from 'next/image';
+import {
+  MapPin,
+  Phone,
+  Mail,
+  Clock,
+  ExternalLink,
+  ShieldCheck,
+  Calendar,
+  Navigation,
   Compass,
   AlertTriangle,
-  Building
+  Building,
 } from 'lucide-react';
+import JsonLd from '../../components/JsonLd';
+import {
+  buildPageMetadata,
+  buildContactJsonLd,
+  buildBreadcrumbJsonLd,
+} from '../../lib/seo';
 
-export const metadata = {
-  title: 'Clinic Location, Map & Timings • Batool Clinic Nagothane',
+export const metadata = buildPageMetadata({
+  title: 'Clinic Location, Map & OPD Timings — Gandhi Chowk, Nagothane',
   description:
-    'Near Apla Bazaar, Beside Sangeeta Milk Dairy, Gandhi Chowk, Nagothane 402106. Morning OPD 9:30 AM–2:00 PM, Evening OPD 4:00 PM–8:30 PM. Call +91 87796 22311.',
-};
+    'Visit Batool Clinic near Apla Bazaar, Beside Sangeeta Milk Dairy, Nitya Chandra Darshan Society, Gandhi Chowk, Nagothane 402106. Morning OPD 9:30 AM–2:00 PM, Evening OPD 4:00 PM–8:30 PM. Call +91 87796 22311.',
+  path: '/contact',
+  keywords: [
+    'Batool Clinic Address',
+    'Batool Clinic Gandhi Chowk Nagothane',
+    'Batool Clinic Timings',
+    'Doctor Phone Number Nagothane',
+    'Raigad 402106 Clinic',
+  ],
+});
 
 export default function ContactPage() {
   return (
     <div className="py-12 md:py-20 space-y-16">
+      <JsonLd data={buildContactJsonLd()} />
+      <JsonLd
+        data={buildBreadcrumbJsonLd([
+          { name: 'Home', path: '/' },
+          { name: 'Contact & Timings', path: '/contact' },
+        ])}
+      />
       
       {/* =========================================================================
           PAGE HEADER
@@ -63,9 +85,9 @@ export default function ContactPage() {
                   <span className="text-[11px] font-bold uppercase tracking-wider text-clinic-red block">
                     Exact Address &bull; Raigad
                   </span>
-                  <h3 className="text-base sm:text-lg font-bold text-clinic-dark font-serif">
+                  <h2 className="text-base sm:text-lg font-bold text-clinic-dark font-serif">
                     Batool Clinic (दवाखाना)
-                  </h3>
+                  </h2>
                   <p className="text-xs sm:text-sm text-gray-700 leading-relaxed pt-1">
                     Near Apla Bazaar, Beside Sangeeta Milk Dairy,<br />
                     Nitya Chandra Darshan Society, Gandhi Chowk,<br />
@@ -108,10 +130,10 @@ export default function ContactPage() {
 
             {/* Direct Doctor & Clinic Contacts */}
             <div className="bg-white rounded-2xl sm:rounded-3xl p-5 sm:p-7 border border-gray-200/80 shadow-sm space-y-5">
-              <h3 className="text-sm font-bold text-clinic-dark uppercase tracking-wider flex items-center gap-2 border-b border-gray-100 pb-3">
+              <h2 className="text-sm font-bold text-clinic-dark uppercase tracking-wider flex items-center gap-2 border-b border-gray-100 pb-3 font-sans">
                 <Phone className="w-4 h-4 text-clinic-red" />
                 <span>Direct Contact Channels</span>
-              </h3>
+              </h2>
 
               <div className="space-y-4 text-xs sm:text-sm">
                 {/* Phone */}
@@ -162,9 +184,9 @@ export default function ContactPage() {
             <div className="bg-white rounded-2xl sm:rounded-3xl p-5 sm:p-7 border border-gray-200/80 shadow-sm space-y-4">
               <div className="flex items-center gap-2 pb-3 border-b border-gray-100">
                 <Clock className="w-5 h-5 text-clinic-primary" />
-                <h3 className="text-sm font-bold text-clinic-dark uppercase tracking-wider">
+                <h2 className="text-sm font-bold text-clinic-dark uppercase tracking-wider font-sans">
                   Daily Consultation Schedule
-                </h3>
+                </h2>
               </div>
 
               <div className="space-y-3 text-xs sm:text-sm">
@@ -285,15 +307,18 @@ export default function ContactPage() {
 
             {/* Clinic Storefront Photo Showcase */}
             <div className="bg-white rounded-3xl p-6 sm:p-7 border border-gray-200/80 shadow-sm space-y-4">
-              <h3 className="text-sm font-bold text-clinic-dark uppercase tracking-wider flex items-center gap-2">
+              <h2 className="text-sm font-bold text-clinic-dark uppercase tracking-wider flex items-center gap-2 font-sans">
                 <Building className="w-4 h-4 text-clinic-primary" />
                 <span>Clinic Storefront &amp; Entrance</span>
-              </h3>
+              </h2>
 
               <div className="rounded-2xl overflow-hidden border border-gray-200 shadow-sm relative group">
-                <img
+                <Image
                   src="/assets/clinic-front.jpg"
-                  alt="Batool Clinic Front Board and Entrance at Gandhi Chowk, Nagothane"
+                  alt="Batool Clinic front board and entrance beside Sangeeta Milk Dairy at Gandhi Chowk, Nagothane"
+                  width={768}
+                  height={1024}
+                  sizes="(max-width: 1024px) 100vw, 700px"
                   className="w-full h-72 sm:h-80 object-cover object-center group-hover:scale-105 transition duration-500"
                 />
                 <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/85 via-black/45 to-transparent p-4 text-white text-xs sm:text-sm">
@@ -312,9 +337,9 @@ export default function ContactPage() {
             {/* CTA Box */}
             <div className="p-6 rounded-3xl bg-clinic-tint/60 border border-clinic-light/60 flex flex-col sm:flex-row items-center justify-between gap-4">
               <div className="space-y-1 text-center sm:text-left">
-                <h4 className="font-bold text-sm text-clinic-dark font-serif">
+                <h3 className="font-bold text-sm text-clinic-dark font-serif">
                   Schedule your consultation in advance
-                </h4>
+                </h3>
                 <p className="text-xs text-gray-600">
                   Book your preferred OPD time slot online in less than 60 seconds.
                 </p>
@@ -340,9 +365,9 @@ export default function ContactPage() {
         <div className="p-5 rounded-2xl bg-rose-50 border border-rose-200/80 flex items-start gap-3.5 text-xs text-rose-900">
           <AlertTriangle className="w-5 h-5 text-clinic-red flex-shrink-0 mt-0.5" />
           <div className="space-y-1">
-            <h4 className="font-bold uppercase tracking-wider text-clinic-red text-[11px]">
+            <h2 className="font-bold uppercase tracking-wider text-clinic-red text-[11px] font-sans">
               Critical Medical Emergency Advisory
-            </h4>
+            </h2>
             <p className="leading-relaxed">
               Batool Clinic provides primary care, outpatient wound suturing, and chronic illness consultations. For severe trauma, massive arterial hemorrhage, acute stroke symptoms, or cardiac arrest, please immediately rush the patient to the nearest multi-specialty hospital casualty with intensive emergency resuscitation facilities.
             </p>

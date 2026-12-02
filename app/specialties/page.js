@@ -10,14 +10,29 @@ import {
   Wind, 
   Sparkles, 
   Calendar, 
-  CheckCircle2 
+  CheckCircle2,
 } from 'lucide-react';
+import JsonLd from '../../components/JsonLd';
+import {
+  buildPageMetadata,
+  buildSpecialtiesJsonLd,
+  buildBreadcrumbJsonLd,
+} from '../../lib/seo';
 
-export const metadata = {
-  title: 'Clinical Specialities & Treatments • Batool Clinic Nagothane',
+export const metadata = buildPageMetadata({
+  title: 'Clinical Specialities & Treatments — Batool Clinic Nagothane',
   description:
-    'General Checkups, Suturing & Minor Surgeries, Diabetes, Hypertension, Fevers, Asthma nebulization, and First Aid at Batool Clinic, Nagothane.',
-};
+    'Outpatient treatments at Batool Clinic, Nagothane: General Health Checkups, Trauma Wound Suturing, Fever & Viral Care, Diabetes, Hypertension, Asthma Nebulization, First Aid & Skin Infections.',
+  path: '/specialties',
+  keywords: [
+    'Batool Clinic Specialities',
+    'Suturing Clinic Nagothane',
+    'Diabetes Doctor Nagothane',
+    'Hypertension Treatment Nagothane',
+    'Asthma Nebulization Nagothane',
+    'Skin Infection Doctor Nagothane',
+  ],
+});
 
 export default function SpecialtiesPage() {
   const specialties = [
@@ -105,6 +120,13 @@ export default function SpecialtiesPage() {
 
   return (
     <div className="py-8 sm:py-12 md:py-20 space-y-12 sm:space-y-16">
+      <JsonLd data={buildSpecialtiesJsonLd()} />
+      <JsonLd
+        data={buildBreadcrumbJsonLd([
+          { name: 'Home', path: '/' },
+          { name: 'Specialities', path: '/specialties' },
+        ])}
+      />
       
       {/* Page Header */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4">
@@ -196,11 +218,11 @@ export default function SpecialtiesPage() {
       </section>
 
       {/* Need Help Banner */}
-      <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6">
         <div className="bg-clinic-tint/40 p-6 sm:p-8 rounded-3xl border border-clinic-light/60 space-y-3">
-          <h3 className="text-xl font-bold font-serif text-clinic-dark">
+          <h2 className="text-xl sm:text-2xl font-bold font-serif text-clinic-dark">
             Unsure Which Speciality Fits Your Problem?
-          </h3>
+          </h2>
           <p className="text-xs sm:text-sm text-gray-600">
             You can always book a general consultation, or call the clinic reception directly for assistance.
           </p>
@@ -219,6 +241,14 @@ export default function SpecialtiesPage() {
             </a>
           </div>
         </div>
+
+        <p className="text-xs text-gray-500 max-w-2xl mx-auto leading-relaxed">
+          Clinical service information reviewed by{' '}
+          <strong className="text-clinic-dark">
+            Dr. Mohammad Amanulla Rahatwilkar (M.B.B.S., MMC Reg. No. 2020042955)
+          </strong>
+          . Content is for patient orientation and does not replace an in-person clinical examination.
+        </p>
       </section>
 
     </div>

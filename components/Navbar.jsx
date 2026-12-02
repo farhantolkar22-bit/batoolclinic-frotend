@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { Phone, Calendar, Clock, Menu, X, MapPin } from 'lucide-react';
 
@@ -130,9 +131,12 @@ export default function Navbar() {
           
           {/* Brand logo & name */}
           <Link href="/" className="flex items-center gap-2 sm:gap-2.5 shrink-0 whitespace-nowrap group">
-            <img
+            <Image
               src="/assets/logo.png"
               alt="Batool Clinic Logo"
+              width={72}
+              height={48}
+              priority
               className="h-8 sm:h-11 w-auto object-contain rounded-lg shadow-sm group-hover:scale-105 transition-transform duration-200"
             />
             <span className="font-serif text-base sm:text-xl xl:text-2xl font-bold tracking-tight text-clinic-dark">
@@ -215,9 +219,11 @@ export default function Navbar() {
                 onClick={closeForNavigation}
                 className="flex items-center gap-2 shrink-0 whitespace-nowrap"
               >
-                <img
+                <Image
                   src="/assets/logo.png"
                   alt="Batool Clinic Logo"
+                  width={60}
+                  height={40}
                   className="h-8 w-auto object-contain rounded-lg shadow-sm"
                 />
                 <span className="font-serif text-base sm:text-xl font-bold tracking-tight text-clinic-dark">

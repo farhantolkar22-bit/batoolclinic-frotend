@@ -1,14 +1,32 @@
 import React from 'react';
 import Link from 'next/link';
-import { 
-  Calendar, 
-  Award, 
-  Clock, 
-  MapPin, 
-  CheckCircle2, 
-  HeartPulse, 
-  ArrowRight
+import Image from 'next/image';
+import {
+  Calendar,
+  Award,
+  Clock,
+  CheckCircle2,
+  HeartPulse,
+  ArrowRight,
 } from 'lucide-react';
+import JsonLd from '../components/JsonLd';
+import { buildPageMetadata, buildBreadcrumbJsonLd } from '../lib/seo';
+
+export const metadata = buildPageMetadata({
+  title: 'Batool Clinic • Dr. Mohammad Amanulla Rahatwilkar (M.B.B.S.) Nagothane',
+  description:
+    'Trusted family healthcare in Gandhi Chowk, Nagothane by Dr. Mohammad Amanulla Rahatwilkar (M.B.B.S., MMC Reg. 2020042955). General checkups, wound suturing, diabetes, blood pressure & fever OPD.',
+  path: '/',
+  keywords: [
+    'Batool Clinic',
+    'Batool Clinic Nagothane',
+    'Dr Mohammad Amanulla Rahatwilkar',
+    'Best Doctor in Nagothane',
+    'Family Physician Nagothane',
+    'Clinic Near Gandhi Chowk Nagothane',
+    'Wound Suturing Nagothane',
+  ],
+});
 
 export default function HomePage() {
   const quickSpecialties = [
@@ -22,6 +40,7 @@ export default function HomePage() {
 
   return (
     <div className="space-y-12 sm:space-y-16 md:space-y-24 pb-16">
+      <JsonLd data={buildBreadcrumbJsonLd([{ name: 'Home', path: '/' }])} />
       
       {/* =========================================================================
           HERO SECTION — FEATURING DR. RAHATWILKAR'S PORTRAIT & CLINIC PHOTOS
@@ -138,9 +157,13 @@ export default function HomePage() {
                 {/* DOCTOR IMAGE SHOWCASE CARD */}
                 <div className="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white bg-white group">
                   <div className="aspect-[4/5] overflow-hidden bg-gradient-to-t from-clinic-dark via-gray-100 to-white relative">
-                    <img
+                    <Image
                       src="/assets/doctor.jpg"
-                      alt="Dr. Mohammad Amanulla Rahatwilkar (M.B.B.S.)"
+                      alt="Dr. Mohammad Amanulla Rahatwilkar, M.B.B.S., Family Physician and Surgeon at Batool Clinic Nagothane"
+                      width={935}
+                      height={1024}
+                      priority
+                      sizes="(max-width: 1024px) 100vw, 40vw"
                       className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
                     />
 
@@ -176,9 +199,12 @@ export default function HomePage() {
 
                 {/* CLINIC FRONT STOREFRONT MINI SHOWCASE */}
                 <div className="rounded-2xl overflow-hidden border border-gray-200/80 shadow-lg bg-white flex items-center gap-3.5 sm:gap-4 p-3.5 hover:shadow-xl transition">
-                  <img
+                  <Image
                     src="/assets/clinic-front.jpg"
-                    alt="Batool Clinic Front Entrance, Gandhi Chowk, Nagothane"
+                    alt="Batool Clinic Entrance beside Sangeeta Milk Dairy, Gandhi Chowk, Nagothane"
+                    width={192}
+                    height={160}
+                    sizes="96px"
                     className="w-20 h-20 sm:w-24 rounded-xl object-cover flex-shrink-0"
                   />
                   <div className="flex-1 min-w-0 space-y-0.5">

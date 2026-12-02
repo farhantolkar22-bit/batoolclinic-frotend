@@ -1,17 +1,32 @@
 import React from 'react';
 import Link from 'next/link';
-import { 
-  Calendar, 
-  CheckCircle2, 
-  ShieldCheck, 
-  UserCheck 
+import Image from 'next/image';
+import {
+  Calendar,
+  CheckCircle2,
+  ShieldCheck,
+  UserCheck,
 } from 'lucide-react';
+import JsonLd from '../../components/JsonLd';
+import {
+  buildPageMetadata,
+  buildPhysicianJsonLd,
+  buildBreadcrumbJsonLd,
+} from '../../lib/seo';
 
-export const metadata = {
-  title: 'About Dr. Mohammad Amanulla Rahatwilkar (M.B.B.S.) • Batool Clinic',
+export const metadata = buildPageMetadata({
+  title: 'About Dr. Mohammad Amanulla Rahatwilkar (M.B.B.S.)',
   description:
-    'Profile, clinical qualifications, 10 years medical and surgical experience of Dr. Mohammad Amanulla Rahatwilkar, Family Physician & Surgeon at Batool Clinic, Nagothane.',
-};
+    'Medical credentials, 10+ years clinical and minor surgical experience, MMC Reg. No. 2020042955, and family healthcare philosophy of Dr. Mohammad Amanulla Rahatwilkar at Batool Clinic, Nagothane.',
+  path: '/about',
+  keywords: [
+    'Dr Mohammad Amanulla Rahatwilkar',
+    'MMC Reg 2020042955',
+    'MBBS Doctor Nagothane',
+    'Family Physician Raigad',
+    'Batool Clinic Doctor Profile',
+  ],
+});
 
 export default function AboutPage() {
   const clinicalSkills = [
@@ -43,6 +58,13 @@ export default function AboutPage() {
 
   return (
     <div className="py-8 sm:py-12 md:py-20 space-y-12 sm:space-y-16">
+      <JsonLd data={buildPhysicianJsonLd()} />
+      <JsonLd
+        data={buildBreadcrumbJsonLd([
+          { name: 'Home', path: '/' },
+          { name: 'About Doctor', path: '/about' },
+        ])}
+      />
       
       {/* =========================================================================
           DOCTOR PROFILE HERO — HIGH-RES PORTRAIT & CREDENTIALS
@@ -54,9 +76,13 @@ export default function AboutPage() {
             {/* Left: Doctor Portrait Photo */}
             <div className="lg:col-span-5 bg-gradient-to-b from-clinic-tint/35 to-clinic-bg p-5 sm:p-8 flex items-center justify-center">
               <div className="relative rounded-2xl overflow-hidden shadow-2xl border-4 border-white max-w-sm w-full">
-                <img
+                <Image
                   src="/assets/doctor.jpg"
-                  alt="Dr. Mohammad Amanulla Rahatwilkar, M.B.B.S. Family Physician & Surgeon"
+                  alt="Dr. Mohammad Amanulla Rahatwilkar, M.B.B.S., Family Physician and Surgeon at Batool Clinic"
+                  width={935}
+                  height={1024}
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 384px"
                   className="w-full h-auto object-cover object-top"
                 />
                 
@@ -181,16 +207,16 @@ export default function AboutPage() {
           ========================================================================= */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="bg-clinic-bg rounded-3xl p-5 sm:p-12 border border-gray-200 space-y-6 sm:space-y-8">
-          <h3 className="text-2xl sm:text-3xl font-serif font-bold text-clinic-dark text-center">
+          <h2 className="text-2xl sm:text-3xl font-serif font-bold text-clinic-dark text-center">
             Our Practice Principles at Batool Clinic
-          </h3>
+          </h2>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 text-center">
             <div className="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm space-y-2.5">
               <div className="w-12 h-12 bg-clinic-tint/60 rounded-2xl mx-auto flex items-center justify-center text-clinic-primary">
                 <CheckCircle2 className="w-6 h-6" />
               </div>
-              <h4 className="font-bold text-base text-clinic-dark">15-Minute Dedicated Slots</h4>
+              <h3 className="font-bold text-base text-clinic-dark">15-Minute Dedicated Slots</h3>
               <p className="text-sm text-gray-600 leading-relaxed">
                 You receive undivided medical attention without rushed consultations or overcrowding.
               </p>
@@ -200,7 +226,7 @@ export default function AboutPage() {
               <div className="w-12 h-12 bg-clinic-tint/60 rounded-2xl mx-auto flex items-center justify-center text-clinic-primary">
                 <ShieldCheck className="w-6 h-6" />
               </div>
-              <h4 className="font-bold text-base text-clinic-dark">Ethical Healthcare</h4>
+              <h3 className="font-bold text-base text-clinic-dark">Ethical Healthcare</h3>
               <p className="text-sm text-gray-600 leading-relaxed">
                 Transparent guidance with rational medicine choices and only strictly necessary tests.
               </p>
@@ -210,7 +236,7 @@ export default function AboutPage() {
               <div className="w-12 h-12 bg-clinic-tint/60 rounded-2xl mx-auto flex items-center justify-center text-clinic-primary">
                 <UserCheck className="w-6 h-6" />
               </div>
-              <h4 className="font-bold text-base text-clinic-dark">Full Family Care</h4>
+              <h3 className="font-bold text-base text-clinic-dark">Full Family Care</h3>
               <p className="text-sm text-gray-600 leading-relaxed">
                 Continuity of care for children, working adults, pregnant mothers, and elderly citizens.
               </p>

@@ -1,8 +1,8 @@
-export default function sitemap() {
-  const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || '').replace(/\/+$/, '');
-  if (!siteUrl) return [];
+import { getSiteUrl } from '../lib/seo';
 
-  const lastModified = new Date();
+export default function sitemap() {
+  const siteUrl = getSiteUrl();
+  const lastModified = new Date('2026-12-02T00:00:00.000Z');
 
   return [
     {
@@ -21,19 +21,19 @@ export default function sitemap() {
       url: `${siteUrl}/about`,
       lastModified,
       changeFrequency: 'monthly',
-      priority: 0.8,
+      priority: 0.85,
     },
     {
       url: `${siteUrl}/specialties`,
       lastModified,
       changeFrequency: 'monthly',
-      priority: 0.8,
+      priority: 0.85,
     },
     {
       url: `${siteUrl}/contact`,
       lastModified,
       changeFrequency: 'monthly',
-      priority: 0.7,
+      priority: 0.8,
     },
   ];
 }
