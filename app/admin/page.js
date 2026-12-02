@@ -12,7 +12,7 @@ import {
   Mail,
   UserCheck
 } from 'lucide-react';
-import { adminApi } from '../../lib/api';
+import { adminApi, setAuthToken, clearAuthToken } from '../../lib/api';
 import AdminLoginView from '../../components/AdminLoginView';
 import AdminHeader from '../../components/AdminHeader';
 
@@ -47,19 +47,19 @@ export default function AdminPage() {
         localStorage.removeItem('batool_admin_token');
         const saved = sessionStorage.getItem('batool_admin_token');
         if (!saved) {
+          clearAuthToken();
           if (active) setCheckingSession(false);
           return;
         }
+        setAuthToken(saved);
         const res = await adminApi.getProfile();
         if (active && res?.ok) {
           setToken(saved);
         } else {
-          sessionStorage.removeItem('batool_admin_token');
+          clearAuthToken();
         }
       } catch {
-        try {
-          sessionStorage.removeItem('batool_admin_token');
-        } catch {}
+        clearAuthToken();
       } finally {
         if (active) setCheckingSession(false);
       }
@@ -72,16 +72,14 @@ export default function AdminPage() {
 
   useEffect(() => {
     if (token) {
+      setAuthToken(token);
       loadAppointments();
     }
   }, [token, selectedDate]);
 
   const handleLogout = () => {
     setToken('');
-    try {
-      localStorage.removeItem('batool_admin_token');
-      sessionStorage.removeItem('batool_admin_token');
-    } catch {}
+    clearAuthToken();
     setAppointments([]);
   };
 

@@ -14,7 +14,7 @@ import {
   X,
   Users
 } from 'lucide-react';
-import { adminApi } from '../../../lib/api';
+import { adminApi, setAuthToken, clearAuthToken } from '../../../lib/api';
 import AdminLoginView from '../../../components/AdminLoginView';
 import AdminHeader from '../../../components/AdminHeader';
 
@@ -39,19 +39,19 @@ function PatientsDirectoryContent() {
         localStorage.removeItem('batool_admin_token');
         const saved = sessionStorage.getItem('batool_admin_token');
         if (!saved) {
+          clearAuthToken();
           if (active) setCheckingSession(false);
           return;
         }
+        setAuthToken(saved);
         const res = await adminApi.getProfile();
         if (active && res?.ok) {
           setToken(saved);
         } else {
-          sessionStorage.removeItem('batool_admin_token');
+          clearAuthToken();
         }
       } catch {
-        try {
-          sessionStorage.removeItem('batool_admin_token');
-        } catch {}
+        clearAuthToken();
       } finally {
         if (active) setCheckingSession(false);
       }
@@ -64,6 +64,7 @@ function PatientsDirectoryContent() {
 
   useEffect(() => {
     if (token) {
+      setAuthToken(token);
       loadPatients('');
     }
   }, [token]);
@@ -101,10 +102,7 @@ function PatientsDirectoryContent() {
 
   const handleLogout = () => {
     setToken('');
-    try {
-      localStorage.removeItem('batool_admin_token');
-      sessionStorage.removeItem('batool_admin_token');
-    } catch {}
+    clearAuthToken();
     setPatients([]);
     setSelectedPatient(null);
   };

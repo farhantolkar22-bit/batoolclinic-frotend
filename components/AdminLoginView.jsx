@@ -3,7 +3,7 @@
 import React, { useState, useRef } from 'react';
 import Link from 'next/link';
 import { AlertCircle, ShieldCheck, Eye, EyeOff } from 'lucide-react';
-import { adminApi } from '../lib/api';
+import { adminApi, setAuthToken } from '../lib/api';
 
 export default function AdminLoginView({ onSuccess }) {
   const emailRef = useRef(null);
@@ -35,7 +35,7 @@ export default function AdminLoginView({ onSuccess }) {
         return;
       }
 
-      sessionStorage.setItem('batool_admin_token', data.token);
+      setAuthToken(data.token);
       setShowPassword(false);
       if (passwordRef.current) passwordRef.current.value = '';
       onSuccess(data.token);
