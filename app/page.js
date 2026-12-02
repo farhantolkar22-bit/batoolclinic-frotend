@@ -112,7 +112,7 @@ export default function HomePage() {
               <div className="flex flex-col sm:flex-row items-center gap-3.5 pt-2 justify-center lg:justify-start">
                 <Link
                   href="/book"
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 text-sm sm:text-base font-bold text-white bg-clinic-primary hover:bg-clinic-dark rounded-full shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-0.5 active:translate-y-0 whitespace-nowrap"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 sm:px-7 py-3.5 text-sm sm:text-base font-bold text-white bg-clinic-primary hover:bg-clinic-dark rounded-full shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-0.5 active:translate-y-0 text-center whitespace-normal leading-snug"
                 >
                   <Calendar className="w-5 h-5 text-clinic-tint shrink-0" />
                   <span>Book Appointment Online</span>
@@ -120,7 +120,7 @@ export default function HomePage() {
                 
                 <Link
                   href="/about"
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm font-bold text-clinic-dark bg-white border border-clinic-light hover:bg-clinic-tint/40 rounded-full transition whitespace-nowrap"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-3.5 text-sm font-bold text-clinic-dark bg-white border border-clinic-light hover:bg-clinic-tint/40 rounded-full transition text-center whitespace-normal leading-snug"
                 >
                   <span>Dr. Rahatwilkar&apos;s Profile</span>
                   <ArrowRight className="w-4 h-4 text-clinic-primary shrink-0" />
@@ -298,7 +298,7 @@ export default function HomePage() {
             <div className="lg:col-span-4 flex flex-col items-center lg:items-end justify-center">
               <Link
                 href="/about"
-                className="w-full sm:w-auto px-8 py-3.5 rounded-full bg-white text-clinic-dark hover:bg-clinic-tint font-bold text-sm shadow-md transition text-center whitespace-nowrap"
+                className="w-full sm:w-auto inline-flex items-center justify-center px-6 sm:px-8 py-3.5 rounded-full bg-white text-clinic-dark hover:bg-clinic-tint font-bold text-sm shadow-md transition text-center whitespace-normal leading-snug"
               >
                 Read Full Doctor Profile &rarr;
               </Link>
@@ -312,7 +312,7 @@ export default function HomePage() {
           QUICK BOOKING BANNER
           ========================================================================= */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6">
-        <div className="p-8 sm:p-12 rounded-3xl bg-clinic-tint/50 border border-clinic-light/60 space-y-4">
+        <div className="p-6 sm:p-12 rounded-3xl bg-clinic-tint/50 border border-clinic-light/60 space-y-4">
           <h2 className="text-2xl sm:text-3xl font-serif font-bold text-clinic-dark">
             Ready to Schedule Your Consultation?
           </h2>
@@ -322,7 +322,7 @@ export default function HomePage() {
           <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
             <Link
               href="/book"
-              className="w-full sm:w-auto px-8 py-3.5 bg-clinic-primary hover:bg-clinic-dark text-white font-bold rounded-full shadow-lg transition"
+              className="w-full sm:w-auto inline-flex items-center justify-center px-6 sm:px-8 py-3.5 bg-clinic-primary hover:bg-clinic-dark text-white font-bold text-sm sm:text-base rounded-full shadow-lg transition text-center whitespace-normal leading-snug"
             >
               Choose Date &amp; Time Slot
             </Link>

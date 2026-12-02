@@ -55,7 +55,7 @@ export default function PaginationControls({
           </select>
         )}
 
-        <div className="inline-flex items-center gap-1 whitespace-nowrap">
+        <div className="inline-flex flex-wrap items-center justify-center gap-1">
           <button
             type="button"
             disabled={!hasPrevPage}

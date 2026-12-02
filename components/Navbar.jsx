@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Phone, Calendar, Clock, Menu, X, MapPin } from 'lucide-react';
@@ -8,6 +8,32 @@ import { Phone, Calendar, Clock, Menu, X, MapPin } from 'lucide-react';
 export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const pathname = usePathname();
+
+  // Close mobile menu when route changes
+  useEffect(() => {
+    setMobileMenuOpen(false);
+  }, [pathname]);
+
+  // Freeze page scroll & background movement while mobile menu is open
+  useEffect(() => {
+    if (!mobileMenuOpen) return undefined;
+
+    const prevBodyOverflow = document.body.style.overflow;
+    const prevHtmlOverflow = document.documentElement.style.overflow;
+    document.body.style.overflow = 'hidden';
+    document.documentElement.style.overflow = 'hidden';
+
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setMobileMenuOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+
+    return () => {
+      document.body.style.overflow = prevBodyOverflow;
+      document.documentElement.style.overflow = prevHtmlOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [mobileMenuOpen]);
 
   // Hide site header on Admin Panel routes
   if (pathname?.startsWith('/admin')) {
@@ -44,10 +70,23 @@ export default function Navbar() {
   );
 
   return (
-    <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-gray-100 shadow-sm transition-all">
-      {/* Top announcement & emergency bar (smooth left-to-right marquee) */}
-      <div className="bg-clinic-dark text-white text-xs sm:text-[13px] py-2 overflow-hidden marquee-wrapper border-b border-white/10">
-        <div className="animate-marquee-right items-center">
+    <>
+      {/* Dimmed, fixed backdrop locking background page content when mobile menu opens */}
+      {mobileMenuOpen && (
+        <div
+          className="fixed inset-0 z-30 bg-clinic-dark/50 backdrop-blur-[2px] lg:hidden"
+          onClick={() => setMobileMenuOpen(false)}
+          aria-hidden="true"
+        />
+      )}
+
+      <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-gray-100 shadow-sm transition-all">
+        {/* Top announcement & emergency bar (smooth left-to-right marquee) */}
+        <div className="bg-clinic-dark text-white text-xs sm:text-[13px] py-2 overflow-hidden marquee-wrapper border-b border-white/10">
+          <div
+            className="animate-marquee-right items-center"
+            style={mobileMenuOpen ? { animationPlayState: 'paused' } : undefined}
+          >
           <div className="flex items-center shrink-0">
             {[0, 1, 2].map((idx) => (
               <React.Fragment key={`track-a-${idx}`}>{announcementStrip}</React.Fragment>
@@ -127,46 +166,47 @@ export default function Navbar() {
         </div>
       </div>
 
-      {/* Mobile drop-down drawer */}
-      {mobileMenuOpen && (
-        <div className="lg:hidden bg-white border-t border-gray-100 px-4 pt-3 pb-6 space-y-2 shadow-xl animate-fade-in max-h-[calc(100vh-6rem)] overflow-y-auto">
-          {navLinks.map((link) => {
-            const isActive = pathname === link.to;
-            return (
-              <Link
-                key={link.to}
-                href={link.to}
-                onClick={() => setMobileMenuOpen(false)}
-                className={`block px-4 py-3 rounded-xl text-sm font-bold transition ${
-                  isActive
-                    ? 'bg-clinic-tint text-clinic-primary font-extrabold'
-                    : 'text-gray-700 hover:bg-gray-50 hover:text-clinic-primary'
-                }`}
-              >
-                {link.label}
-              </Link>
-            );
-          })}
+        {/* Floating mobile drop-down drawer (overlays page without pushing content behind) */}
+        {mobileMenuOpen && (
+          <div className="lg:hidden absolute inset-x-0 top-full z-50 bg-white border-t border-gray-100 px-4 pt-3 pb-6 space-y-2 shadow-2xl animate-fade-in max-h-[calc(100vh-6rem)] overflow-y-auto overscroll-contain">
+            {navLinks.map((link) => {
+              const isActive = pathname === link.to;
+              return (
+                <Link
+                  key={link.to}
+                  href={link.to}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className={`block px-4 py-3 rounded-xl text-sm font-bold transition ${
+                    isActive
+                      ? 'bg-clinic-tint text-clinic-primary font-extrabold'
+                      : 'text-gray-700 hover:bg-gray-50 hover:text-clinic-primary'
+                  }`}
+                >
+                  {link.label}
+                </Link>
+              );
+            })}
 
-          <div className="pt-3 border-t border-gray-100 flex flex-col gap-2.5">
-            <Link
-              href="/book"
-              onClick={() => setMobileMenuOpen(false)}
-              className="flex items-center justify-center gap-2 py-3 rounded-xl bg-clinic-primary hover:bg-clinic-dark text-white font-bold text-sm shadow"
-            >
-              <Calendar className="w-4 h-4 text-clinic-tint" />
-              <span>Book Appointment Online</span>
-            </Link>
-            <a
-              href="tel:+918779622311"
-              className="flex items-center justify-center gap-2 py-3 rounded-xl bg-clinic-bg text-clinic-primary border border-clinic-light/40 font-bold text-sm"
-            >
-              <Phone className="w-4 h-4 text-clinic-red" />
-              <span>Call Clinic (+91 87796 22311)</span>
-            </a>
+            <div className="pt-3 border-t border-gray-100 flex flex-col gap-2.5">
+              <Link
+                href="/book"
+                onClick={() => setMobileMenuOpen(false)}
+                className="flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-clinic-primary hover:bg-clinic-dark text-white font-bold text-sm shadow text-center"
+              >
+                <Calendar className="w-4 h-4 text-clinic-tint shrink-0" />
+                <span>Book Appointment Online</span>
+              </Link>
+              <a
+                href="tel:+918779622311"
+                className="flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-clinic-bg text-clinic-primary border border-clinic-light/40 font-bold text-sm text-center"
+              >
+                <Phone className="w-4 h-4 text-clinic-red shrink-0" />
+                <span>Call Clinic (+91 87796 22311)</span>
+              </a>
+            </div>
           </div>
-        </div>
-      )}
-    </header>
+        )}
+      </header>
+    </>
   );
 }

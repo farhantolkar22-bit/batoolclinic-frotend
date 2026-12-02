@@ -39,17 +39,17 @@ export default function AdminHeader({ onLogout, printLabel = 'Print Sheet' }) {
         <div className="w-full md:w-auto grid grid-cols-2 md:flex items-center gap-2.5 self-start md:self-center shrink-0">
           <button
             onClick={() => window.print()}
-            className="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-bold transition flex items-center justify-center gap-2 border border-white/10 whitespace-nowrap"
+            className="px-3 sm:px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-bold transition flex items-center justify-center gap-2 border border-white/10 text-center sm:whitespace-nowrap"
           >
-            <Printer className="w-4 h-4 text-clinic-light" />
+            <Printer className="w-4 h-4 text-clinic-light shrink-0" />
             <span>{printLabel}</span>
           </button>
 
           <button
             onClick={onLogout}
-            className="px-4 py-2.5 rounded-xl bg-clinic-red hover:bg-rose-700 text-white text-xs sm:text-sm font-bold transition flex items-center justify-center gap-2 whitespace-nowrap shadow-sm"
+            className="px-3 sm:px-4 py-2.5 rounded-xl bg-clinic-red hover:bg-rose-700 text-white text-xs sm:text-sm font-bold transition flex items-center justify-center gap-2 text-center sm:whitespace-nowrap shadow-sm"
           >
-            <LogOut className="w-4 h-4" />
+            <LogOut className="w-4 h-4 shrink-0" />
             <span>Sign Out</span>
           </button>
         </div>
@@ -59,7 +59,7 @@ export default function AdminHeader({ onLogout, printLabel = 'Print Sheet' }) {
       <nav className="w-full md:w-auto bg-white p-1.5 rounded-2xl border border-gray-200 shadow-sm grid grid-cols-2 md:inline-flex gap-1.5">
         <Link
           href="/admin"
-          className={`inline-flex items-center justify-center gap-2 px-3 sm:px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition ${
+          className={`inline-flex items-center justify-center gap-1.5 sm:gap-2 px-2.5 sm:px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-center sm:whitespace-nowrap transition ${
             isBookings
               ? 'bg-clinic-primary text-white shadow-sm'
               : 'text-gray-600 hover:bg-clinic-bg hover:text-clinic-dark'
@@ -71,7 +71,7 @@ export default function AdminHeader({ onLogout, printLabel = 'Print Sheet' }) {
 
         <Link
           href="/admin/patients"
-          className={`inline-flex items-center justify-center gap-2 px-3 sm:px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition ${
+          className={`inline-flex items-center justify-center gap-1.5 sm:gap-2 px-2.5 sm:px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-center sm:whitespace-nowrap transition ${
             isPatients
               ? 'bg-clinic-primary text-white shadow-sm'
               : 'text-gray-600 hover:bg-clinic-bg hover:text-clinic-dark'

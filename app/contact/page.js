@@ -97,11 +97,11 @@ export default function ContactPage() {
                   href="https://www.google.com/maps/search/?api=1&query=Batool+Clinic+Gandhi+Chowk+Nagothane+Raigad+402106"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full inline-flex items-center justify-center gap-2.5 py-3 px-5 rounded-2xl bg-clinic-primary hover:bg-clinic-dark text-white text-xs sm:text-sm font-bold shadow-md hover:shadow-lg transition"
+                  className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 sm:px-5 rounded-2xl bg-clinic-primary hover:bg-clinic-dark text-white text-xs sm:text-sm font-bold shadow-md hover:shadow-lg transition text-center leading-snug"
                 >
-                  <Navigation className="w-4 h-4 text-clinic-tint" />
+                  <Navigation className="w-4 h-4 text-clinic-tint shrink-0" />
                   <span>Navigate in Google Maps</span>
-                  <ExternalLink className="w-3.5 h-3.5 opacity-80" />
+                  <ExternalLink className="w-3.5 h-3.5 opacity-80 shrink-0" />
                 </a>
               </div>
             </div>
@@ -321,9 +321,9 @@ export default function ContactPage() {
               </div>
               <Link
                 href="/book"
-                className="px-6 py-2.5 rounded-full bg-clinic-primary hover:bg-clinic-dark text-white font-bold text-xs shadow-md transition whitespace-nowrap flex items-center gap-2"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-clinic-primary hover:bg-clinic-dark text-white font-bold text-xs sm:text-sm shadow-md transition sm:whitespace-nowrap text-center"
               >
-                <Calendar className="w-3.5 h-3.5 text-clinic-tint" />
+                <Calendar className="w-4 h-4 text-clinic-tint shrink-0" />
                 <span>Book Appointment</span>
               </Link>
             </div>

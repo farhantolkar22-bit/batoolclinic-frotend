@@ -338,9 +338,9 @@ function BookingContent() {
                 }
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full inline-flex items-center justify-center gap-2.5 py-4 px-6 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm sm:text-base shadow-lg hover:shadow-xl transition transform active:scale-[0.99]"
+                className="w-full inline-flex items-center justify-center gap-2 py-3.5 sm:py-4 px-4 sm:px-6 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-base shadow-lg hover:shadow-xl transition transform active:scale-[0.99] text-center leading-snug"
               >
-                <Share2 className="w-5 h-5" />
+                <Share2 className="w-5 h-5 shrink-0" />
                 <span>Send to Doctor on WhatsApp (+91 87796 22311)</span>
               </a>
 
@@ -669,16 +669,16 @@ function BookingContent() {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="w-full py-4 px-8 rounded-full bg-clinic-primary hover:bg-clinic-dark text-white font-bold text-base shadow-lg hover:shadow-xl transition-all transform active:scale-[0.99] disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                  className="w-full py-3.5 sm:py-4 px-5 sm:px-8 rounded-full bg-clinic-primary hover:bg-clinic-dark text-white font-bold text-sm sm:text-base shadow-lg hover:shadow-xl transition-all transform active:scale-[0.99] disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 text-center"
                 >
                   {submitting ? (
                     <>
-                      <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                      <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin shrink-0" />
                       <span>Transmitting Appointment Details...</span>
                     </>
                   ) : (
                     <>
-                      <Send className="w-5 h-5 text-clinic-tint" />
+                      <Send className="w-5 h-5 text-clinic-tint shrink-0" />
                       <span>Confirm Appointment Request</span>
                     </>
                   )}

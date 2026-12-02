@@ -104,44 +104,44 @@ export default function SpecialtiesPage() {
   ];
 
   return (
-    <div className="py-12 md:py-20 space-y-16">
+    <div className="py-8 sm:py-12 md:py-20 space-y-12 sm:space-y-16">
       
       {/* Page Header */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4">
         <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-clinic-tint text-clinic-primary text-xs font-bold uppercase tracking-wider">
-          <Sparkles className="w-3.5 h-3.5 text-clinic-red" />
+          <Sparkles className="w-3.5 h-3.5 text-clinic-red shrink-0" />
           <span>Batool Clinic Official Specialities</span>
         </div>
-        <h1 className="text-3xl sm:text-5xl font-serif font-bold text-clinic-dark">
+        <h1 className="text-3xl sm:text-5xl font-serif font-bold text-clinic-dark leading-tight">
           Our Clinical Specialities &amp; Services
         </h1>
-        <p className="text-gray-600 text-sm md:text-base max-w-2xl mx-auto">
+        <p className="text-gray-600 text-sm md:text-base max-w-2xl mx-auto leading-relaxed">
           Every speciality displayed on our clinic signboard is provided with professional care and personal dedication by Dr. Mohammad Amanulla Rahatwilkar (M.B.B.S.).
         </p>
       </section>
 
       {/* Specialties Cards List */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
           {specialties.map((item) => {
             const Icon = item.icon;
             return (
               <div
                 key={item.id}
-                className="bg-white rounded-3xl p-6 sm:p-8 border border-gray-200/90 hover:border-clinic-primary/60 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between space-y-6"
+                className="bg-white rounded-2xl sm:rounded-3xl p-5 sm:p-8 border border-gray-200/90 hover:border-clinic-primary/60 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between space-y-5 sm:space-y-6"
               >
                 <div className="space-y-4">
                   
                   {/* Top Header */}
-                  <div className="flex items-start gap-4">
-                    <div className="w-14 h-14 rounded-2xl bg-clinic-tint text-clinic-primary flex items-center justify-center flex-shrink-0 shadow-sm">
-                      <Icon className="w-7 h-7" />
+                  <div className="flex items-start gap-3.5 sm:gap-4">
+                    <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-clinic-tint text-clinic-primary flex items-center justify-center flex-shrink-0 shadow-sm">
+                      <Icon className="w-6 h-6 sm:w-7 sm:h-7" />
                     </div>
-                    <div className="space-y-1">
+                    <div className="space-y-1 min-w-0">
                       <span className="text-xs font-bold uppercase tracking-wider text-clinic-red block">
                         Clinical Care &bull; {item.posterTitle}
                       </span>
-                      <h2 className="text-xl sm:text-2xl font-bold text-clinic-dark font-serif leading-snug">
+                      <h2 className="text-lg sm:text-2xl font-bold text-clinic-dark font-serif leading-snug">
                         {item.title}
                       </h2>
                       <p className="text-xs sm:text-sm font-semibold text-clinic-primary italic">
@@ -182,7 +182,7 @@ export default function SpecialtiesPage() {
                 <div className="pt-3 border-t border-gray-100">
                   <Link
                     href={`/book?reason=${encodeURIComponent(item.title)}`}
-                    className="w-full inline-flex items-center justify-center gap-2 py-3 px-6 rounded-full bg-clinic-primary hover:bg-clinic-dark text-white font-bold text-xs sm:text-sm shadow-md transition whitespace-nowrap"
+                    className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 sm:px-6 rounded-2xl sm:rounded-full bg-clinic-primary hover:bg-clinic-dark text-white font-bold text-xs sm:text-sm shadow-md transition text-center whitespace-normal leading-snug"
                   >
                     <Calendar className="w-4 h-4 text-clinic-tint shrink-0" />
                     <span>Book Appointment for {item.posterTitle}</span>
@@ -197,23 +197,23 @@ export default function SpecialtiesPage() {
 
       {/* Need Help Banner */}
       <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <div className="bg-clinic-tint/40 p-8 rounded-3xl border border-clinic-light/60 space-y-3">
+        <div className="bg-clinic-tint/40 p-6 sm:p-8 rounded-3xl border border-clinic-light/60 space-y-3">
           <h3 className="text-xl font-bold font-serif text-clinic-dark">
             Unsure Which Speciality Fits Your Problem?
           </h3>
           <p className="text-xs sm:text-sm text-gray-600">
             You can always book a general consultation, or call the clinic reception directly for assistance.
           </p>
-          <div className="pt-2 flex flex-wrap justify-center gap-3">
+          <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
             <Link
               href="/book"
-              className="px-6 py-2.5 rounded-full bg-clinic-primary text-white font-bold text-xs shadow"
+              className="w-full sm:w-auto inline-flex items-center justify-center px-6 py-3 rounded-full bg-clinic-primary hover:bg-clinic-dark text-white font-bold text-xs sm:text-sm shadow transition text-center"
             >
               Book General Consultation
             </Link>
             <a
               href="tel:+918779622311"
-              className="px-6 py-2.5 rounded-full bg-white border border-clinic-light text-clinic-dark font-bold text-xs"
+              className="w-full sm:w-auto inline-flex items-center justify-center px-6 py-3 rounded-full bg-white border border-clinic-light hover:bg-clinic-bg text-clinic-dark font-bold text-xs sm:text-sm transition text-center"
             >
               Call Clinic: +91 87796 22311
             </a>

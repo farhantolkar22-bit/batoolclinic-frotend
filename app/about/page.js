@@ -42,7 +42,7 @@ export default function AboutPage() {
   ];
 
   return (
-    <div className="py-12 md:py-20 space-y-16">
+    <div className="py-8 sm:py-12 md:py-20 space-y-12 sm:space-y-16">
       
       {/* =========================================================================
           DOCTOR PROFILE HERO — HIGH-RES PORTRAIT & CREDENTIALS
@@ -52,7 +52,7 @@ export default function AboutPage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
             
             {/* Left: Doctor Portrait Photo */}
-            <div className="lg:col-span-5 bg-gradient-to-b from-clinic-tint/35 to-clinic-bg p-6 sm:p-8 flex items-center justify-center">
+            <div className="lg:col-span-5 bg-gradient-to-b from-clinic-tint/35 to-clinic-bg p-5 sm:p-8 flex items-center justify-center">
               <div className="relative rounded-2xl overflow-hidden shadow-2xl border-4 border-white max-w-sm w-full">
                 <img
                   src="/assets/doctor.jpg"
@@ -73,7 +73,7 @@ export default function AboutPage() {
             </div>
 
             {/* Right: Detailed Qualifications & Journey */}
-            <div className="lg:col-span-7 p-6 sm:p-10 space-y-6 flex flex-col justify-center">
+            <div className="lg:col-span-7 p-5 sm:p-10 space-y-6 flex flex-col justify-center">
               
               <div className="space-y-2.5">
                 <div className="flex flex-wrap items-center gap-2">
@@ -125,7 +125,7 @@ export default function AboutPage() {
               <div className="pt-2">
                 <Link
                   href="/book"
-                  className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-clinic-primary hover:bg-clinic-dark text-white font-bold text-sm shadow-md hover:shadow-lg transition whitespace-nowrap"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 sm:px-7 py-3.5 rounded-2xl sm:rounded-full bg-clinic-primary hover:bg-clinic-dark text-white font-bold text-xs sm:text-sm shadow-md hover:shadow-lg transition text-center whitespace-normal leading-snug"
                 >
                   <Calendar className="w-4 h-4 text-clinic-tint shrink-0" />
                   <span>Book Consultation With Dr. Rahatwilkar</span>
