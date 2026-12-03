@@ -37,7 +37,7 @@ export const metadata = buildPageMetadata({
 
 export default function ContactPage() {
   return (
-    <div className="py-12 md:py-20 space-y-16">
+    <>
       <JsonLd data={buildContactJsonLd()} />
       <JsonLd
         data={buildBreadcrumbJsonLd([
@@ -45,10 +45,11 @@ export default function ContactPage() {
           { name: 'Contact & Timings', path: '/contact' },
         ])}
       />
-      
-      {/* =========================================================================
-          PAGE HEADER
-          ========================================================================= */}
+
+      <div className="pt-5 pb-12 sm:pt-7 sm:pb-14 md:pt-8 md:pb-16 space-y-10 sm:space-y-14">
+        {/* =========================================================================
+            PAGE HEADER
+            ========================================================================= */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-3xl mx-auto space-y-4">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-clinic-tint border border-clinic-light/60 text-clinic-dark text-xs font-bold">
@@ -375,6 +376,7 @@ export default function ContactPage() {
         </div>
       </section>
 
-    </div>
+      </div>
+    </>
   );
 }

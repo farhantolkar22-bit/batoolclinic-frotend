@@ -39,13 +39,14 @@ export default function HomePage() {
   ];
 
   return (
-    <div className="space-y-12 sm:space-y-16 md:space-y-24 pb-16">
+    <>
       <JsonLd data={buildBreadcrumbJsonLd([{ name: 'Home', path: '/' }])} />
-      
-      {/* =========================================================================
-          HERO SECTION — FEATURING DR. RAHATWILKAR'S PORTRAIT & CLINIC PHOTOS
-          ========================================================================= */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-clinic-tint/35 via-white to-clinic-bg pt-6 pb-12 sm:pt-10 sm:pb-16 lg:pt-14 lg:pb-24 border-b border-gray-100">
+
+      <div className="space-y-10 sm:space-y-14 md:space-y-20 pb-14">
+        {/* =========================================================================
+            HERO SECTION — FEATURING DR. RAHATWILKAR'S PORTRAIT & CLINIC PHOTOS
+            ========================================================================= */}
+        <section className="relative overflow-hidden bg-gradient-to-b from-clinic-tint/35 via-white to-clinic-bg pt-4 pb-10 sm:pt-6 sm:pb-14 lg:pt-8 lg:pb-16 border-b border-gray-100">
         
         {/* Decorative background blurs */}
         <div className="absolute top-0 right-0 -mr-24 -mt-24 w-96 h-96 rounded-full bg-clinic-light/25 blur-3xl pointer-events-none" />
@@ -156,16 +157,18 @@ export default function HomePage() {
                 
                 {/* DOCTOR IMAGE SHOWCASE CARD */}
                 <div className="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white bg-white group">
-                  <div className="aspect-[4/5] overflow-hidden bg-gradient-to-t from-clinic-dark via-gray-100 to-white relative">
-                    <Image
-                      src="/assets/doctor.jpg"
-                      alt="Dr. Mohammad Amanulla Rahatwilkar, M.B.B.S., Family Physician and Surgeon at Batool Clinic Nagothane"
-                      width={935}
-                      height={1024}
-                      priority
-                      sizes="(max-width: 1024px) 100vw, 40vw"
-                      className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
-                    />
+                  <div className="aspect-[10/11] overflow-hidden bg-gradient-to-t from-clinic-dark via-gray-100 to-white relative">
+                    <div className="w-full h-full group-hover:scale-105 transition-transform duration-500">
+                      <Image
+                        src="/assets/doctor.jpg"
+                        alt="Dr. Mohammad Amanulla Rahatwilkar, M.B.B.S., Family Physician and Surgeon at Batool Clinic Nagothane"
+                        width={935}
+                        height={1024}
+                        priority
+                        sizes="(max-width: 1024px) 100vw, 40vw"
+                        className="w-full h-full object-cover object-top scale-[1.02] origin-bottom"
+                      />
+                    </div>
 
                     {/* Gradient Overlay for Bottom Caption */}
                     <div className="absolute inset-0 bg-gradient-to-t from-clinic-dark/90 via-clinic-dark/15 to-transparent" />
@@ -355,6 +358,7 @@ export default function HomePage() {
         </div>
       </section>
 
-    </div>
+      </div>
+    </>
   );
 }

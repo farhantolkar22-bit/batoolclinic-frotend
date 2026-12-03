@@ -119,7 +119,7 @@ export default function SpecialtiesPage() {
   ];
 
   return (
-    <div className="py-8 sm:py-12 md:py-20 space-y-12 sm:space-y-16">
+    <>
       <JsonLd data={buildSpecialtiesJsonLd()} />
       <JsonLd
         data={buildBreadcrumbJsonLd([
@@ -127,8 +127,9 @@ export default function SpecialtiesPage() {
           { name: 'Specialities', path: '/specialties' },
         ])}
       />
-      
-      {/* Page Header */}
+
+      <div className="pt-5 pb-12 sm:pt-7 sm:pb-14 md:pt-8 md:pb-16 space-y-10 sm:space-y-12">
+        {/* Page Header */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4">
         <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-clinic-tint text-clinic-primary text-xs font-bold uppercase tracking-wider">
           <Sparkles className="w-3.5 h-3.5 text-clinic-red shrink-0" />
@@ -251,6 +252,7 @@ export default function SpecialtiesPage() {
         </p>
       </section>
 
-    </div>
+      </div>
+    </>
   );
 }

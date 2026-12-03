@@ -57,7 +57,7 @@ export default function AboutPage() {
   ];
 
   return (
-    <div className="py-8 sm:py-12 md:py-20 space-y-12 sm:space-y-16">
+    <>
       <JsonLd data={buildPhysicianJsonLd()} />
       <JsonLd
         data={buildBreadcrumbJsonLd([
@@ -65,26 +65,27 @@ export default function AboutPage() {
           { name: 'About Doctor', path: '/about' },
         ])}
       />
-      
-      {/* =========================================================================
-          DOCTOR PROFILE HERO — HIGH-RES PORTRAIT & CREDENTIALS
-          ========================================================================= */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="bg-white rounded-3xl border border-gray-200/80 shadow-xl overflow-hidden">
-          <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
-            
-            {/* Left: Doctor Portrait Photo */}
-            <div className="lg:col-span-5 bg-gradient-to-b from-clinic-tint/35 to-clinic-bg p-5 sm:p-8 flex items-center justify-center">
-              <div className="relative rounded-2xl overflow-hidden shadow-2xl border-4 border-white max-w-sm w-full">
-                <Image
-                  src="/assets/doctor.jpg"
-                  alt="Dr. Mohammad Amanulla Rahatwilkar, M.B.B.S., Family Physician and Surgeon at Batool Clinic"
-                  width={935}
-                  height={1024}
-                  priority
-                  sizes="(max-width: 1024px) 100vw, 384px"
-                  className="w-full h-auto object-cover object-top"
-                />
+
+      <div className="pt-5 pb-12 sm:pt-7 sm:pb-14 md:pt-8 md:pb-16 space-y-10 sm:space-y-14">
+        {/* =========================================================================
+            DOCTOR PROFILE HERO — HIGH-RES PORTRAIT & CREDENTIALS
+            ========================================================================= */}
+        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="bg-white rounded-3xl border border-gray-200/80 shadow-xl overflow-hidden">
+            <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
+              
+              {/* Left: Doctor Portrait Photo */}
+              <div className="lg:col-span-5 bg-gradient-to-b from-clinic-tint/35 to-clinic-bg p-4 sm:p-6 flex items-center justify-center">
+                <div className="relative rounded-2xl overflow-hidden shadow-2xl border-4 border-white max-w-sm w-full">
+                  <Image
+                    src="/assets/doctor.jpg"
+                    alt="Dr. Mohammad Amanulla Rahatwilkar, M.B.B.S., Family Physician and Surgeon at Batool Clinic"
+                    width={935}
+                    height={1024}
+                    priority
+                    sizes="(max-width: 1024px) 100vw, 384px"
+                    className="w-full h-auto object-cover object-top scale-[1.02] origin-bottom"
+                  />
                 
                 {/* Floating Reg Badge */}
                 <div className="absolute bottom-3 left-3 right-3 bg-white/95 backdrop-blur-md p-3.5 rounded-xl border border-gray-200 shadow-md text-xs sm:text-sm">
@@ -245,6 +246,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-    </div>
+      </div>
+    </>
   );
 }

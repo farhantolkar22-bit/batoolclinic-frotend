@@ -24,7 +24,7 @@ export const metadata = buildPageMetadata({
 
 export default function BookAppointmentPage() {
   return (
-    <div className="py-8 sm:py-12 md:py-16 bg-clinic-bg min-h-[85vh]">
+    <>
       <JsonLd data={buildBookingJsonLd()} />
       <JsonLd
         data={buildBreadcrumbJsonLd([
@@ -33,7 +33,8 @@ export default function BookAppointmentPage() {
         ])}
       />
 
-      <div className="max-w-4xl mx-auto px-3 sm:px-6 lg:px-8 space-y-8 sm:space-y-10">
+      <div className="pt-5 pb-10 sm:pt-7 sm:pb-12 md:pt-8 md:pb-14 bg-clinic-bg min-h-[85vh]">
+        <div className="max-w-4xl mx-auto px-3 sm:px-6 lg:px-8 space-y-6 sm:space-y-8">
         {/* Title Header (SSR for SEO) */}
         <div className="text-center max-w-2xl mx-auto space-y-3">
           <div className="inline-flex items-center justify-center gap-1.5 px-3.5 py-1.5 rounded-2xl sm:rounded-full bg-clinic-tint text-clinic-primary text-xs font-bold uppercase tracking-wider max-w-full text-center leading-snug">
@@ -57,7 +58,8 @@ export default function BookAppointmentPage() {
         >
           <BookingClient />
         </Suspense>
+        </div>
       </div>
-    </div>
+    </>
   );
 }

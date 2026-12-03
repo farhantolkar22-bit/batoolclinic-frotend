@@ -360,7 +360,8 @@ export default function BookingClient() {
           name="website_hp"
           value={formData.website_hp}
           onChange={handleInputChange}
-          style={{ display: 'none' }}
+          hidden
+          className="hidden"
           tabIndex={-1}
           autoComplete="off"
         />

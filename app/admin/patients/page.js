@@ -163,7 +163,7 @@ function PatientsDirectoryContent() {
   const returningCount = patients.filter((p) => p.totalBookings > 1).length;
 
   return (
-    <div className="py-5 sm:py-8 md:py-12 px-3 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-6 sm:space-y-8">
+    <div className="py-4 sm:py-6 md:py-8 px-3 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-5 sm:space-y-6">
       {!token ? (
         <AdminLoginView onSuccess={(newToken) => setToken(newToken)} />
       ) : (
