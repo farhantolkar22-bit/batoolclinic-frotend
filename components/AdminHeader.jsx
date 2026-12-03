@@ -2,6 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { Calendar, Users, Printer, LogOut } from 'lucide-react';
 
@@ -15,9 +16,20 @@ export default function AdminHeader({ onLogout, printLabel = 'Print Sheet' }) {
       {/* Main Admin Banner */}
       <div className="bg-clinic-dark text-white rounded-3xl p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6 shadow-xl border border-white/10">
         <div className="flex items-start sm:items-center gap-4">
-          <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-clinic-primary flex items-center justify-center text-clinic-tint font-bold text-lg sm:text-xl flex-shrink-0 shadow-inner">
-            BC
-          </div>
+          <Link
+            href="/"
+            title="View Batool Clinic Website"
+            className="bg-white p-1.5 sm:p-2 rounded-2xl flex items-center justify-center flex-shrink-0 shadow-md hover:scale-105 transition-transform"
+          >
+            <Image
+              src="/assets/logo.png"
+              alt="Batool Clinic Logo"
+              width={72}
+              height={48}
+              priority
+              className="h-10 sm:h-12 w-auto object-contain"
+            />
+          </Link>
           <div className="space-y-1">
             <div className="flex flex-wrap items-center gap-2">
               <h1 className="font-serif font-bold text-xl sm:text-2xl text-white">
