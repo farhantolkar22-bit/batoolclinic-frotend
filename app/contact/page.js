@@ -24,7 +24,7 @@ import {
 export const metadata = buildPageMetadata({
   title: 'Clinic Location, Map & OPD Timings — Gandhi Chowk, Nagothane',
   description:
-    'Visit Batool Clinic near Apla Bazaar, Beside Sangeeta Milk Dairy, Nitya Chandra Darshan Society, Gandhi Chowk, Nagothane 402106. Morning OPD 9:30 AM–2:00 PM, Evening OPD 4:00 PM–8:30 PM. Call +91 87796 22311.',
+    'Visit Batool Clinic near Apla Bazaar, Beside Sangeeta Milk Dairy, Nitya Chandra Darshan Society, Gandhi Chowk, Nagothane 402106. Morning OPD 9:30 AM–2:00 PM (Mon–Sat), Evening OPD 4:30 PM–9:00 PM (Mon–Sun Open). Call +91 87796 22311.',
   path: '/contact',
   keywords: [
     'Batool Clinic Address',
@@ -168,10 +168,10 @@ export default function ContactPage() {
                       Doctor Email
                     </div>
                     <a
-                      href="mailto:dr.mohammed999777@gmail.com"
+                      href="mailto:batool.clinic26@gmail.com"
                       className="text-sm font-bold text-clinic-dark hover:text-clinic-primary transition break-all"
                     >
-                      dr.mohammed999777@gmail.com
+                      batool.clinic26@gmail.com
                     </a>
                     <div className="text-xs text-gray-500 mt-0.5">
                       Reports, medical summaries &amp; official correspondence
@@ -194,7 +194,7 @@ export default function ContactPage() {
                 {/* Morning Session */}
                 <div className="p-3.5 rounded-2xl bg-clinic-bg border border-gray-100 flex flex-wrap items-center justify-between gap-2.5">
                   <div>
-                    <div className="font-bold text-clinic-dark">Morning OPD Session</div>
+                    <div className="font-bold text-clinic-dark">Morning OPD Session (Mon – Sat)</div>
                     <div className="text-xs text-gray-500">18 Slots &bull; 15 min consultations</div>
                   </div>
                   <div className="w-full sm:w-auto flex sm:block items-center justify-between gap-2 text-left sm:text-right">
@@ -205,14 +205,14 @@ export default function ContactPage() {
                   </div>
                 </div>
 
-                {/* Lunch Break - Closed */}
+                {/* Afternoon Break - Closed */}
                 <div className="p-3.5 rounded-2xl bg-amber-50/80 border border-amber-200/70 flex flex-wrap items-center justify-between gap-2.5 text-amber-900">
                   <div>
                     <div className="font-bold">Afternoon Lunch Break</div>
                     <div className="text-xs text-amber-800">Strictly no OPD consultations</div>
                   </div>
                   <div className="w-full sm:w-auto flex sm:block items-center justify-between gap-2 text-left sm:text-right">
-                    <div className="font-bold font-mono whitespace-nowrap">2:00 PM – 4:00 PM</div>
+                    <div className="font-bold font-mono whitespace-nowrap">2:00 PM – 4:30 PM</div>
                     <span className="inline-block text-[11px] bg-amber-200 text-amber-900 font-bold px-2.5 py-0.5 rounded-full sm:mt-0.5">
                       Closed
                     </span>
@@ -222,27 +222,27 @@ export default function ContactPage() {
                 {/* Evening Session */}
                 <div className="p-3.5 rounded-2xl bg-clinic-bg border border-gray-100 flex flex-wrap items-center justify-between gap-2.5">
                   <div>
-                    <div className="font-bold text-clinic-dark">Evening OPD Session</div>
+                    <div className="font-bold text-clinic-dark">Evening OPD Session (Mon – Sun)</div>
                     <div className="text-xs text-gray-500">18 Slots &bull; 15 min consultations</div>
                   </div>
                   <div className="w-full sm:w-auto flex sm:block items-center justify-between gap-2 text-left sm:text-right">
-                    <div className="font-bold text-clinic-primary font-mono whitespace-nowrap">4:00 PM – 8:30 PM</div>
+                    <div className="font-bold text-clinic-primary font-mono whitespace-nowrap">4:30 PM – 9:00 PM</div>
                     <span className="inline-block text-[11px] bg-emerald-100 text-emerald-800 font-bold px-2.5 py-0.5 rounded-full sm:mt-0.5">
                       Open
                     </span>
                   </div>
                 </div>
 
-                {/* Sunday */}
-                <div className="p-3.5 rounded-2xl bg-rose-50/80 border border-rose-200/70 flex flex-wrap items-center justify-between gap-2.5 text-rose-900">
+                {/* Sunday Schedule */}
+                <div className="p-3.5 rounded-2xl bg-clinic-tint/50 border border-clinic-light/60 flex flex-wrap items-center justify-between gap-2.5 text-clinic-dark">
                   <div>
-                    <div className="font-bold">Sunday</div>
-                    <div className="text-xs text-rose-800">Weekly clinic off</div>
+                    <div className="font-bold">Sunday Evening OPD</div>
+                    <div className="text-xs text-gray-600">Morning closed &bull; Evening consultations open</div>
                   </div>
                   <div className="w-full sm:w-auto flex sm:block items-center justify-between gap-2 text-left sm:text-right">
-                    <div className="font-bold font-mono whitespace-nowrap">Closed</div>
-                    <span className="inline-block text-[11px] bg-rose-200 text-rose-900 font-bold px-2.5 py-0.5 rounded-full sm:mt-0.5">
-                      Holiday
+                    <div className="font-bold text-clinic-primary font-mono whitespace-nowrap">4:30 PM – 9:00 PM</div>
+                    <span className="inline-block text-[11px] bg-emerald-100 text-emerald-800 font-bold px-2.5 py-0.5 rounded-full sm:mt-0.5">
+                      Open
                     </span>
                   </div>
                 </div>

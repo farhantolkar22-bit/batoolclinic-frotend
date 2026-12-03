@@ -83,12 +83,12 @@ export default function Navbar() {
       <span className="flex items-center gap-1.5 text-clinic-tint">
         <Clock className="w-3.5 h-3.5 text-clinic-light shrink-0" />
         <span>
-          Today OPD: <strong>9:30 AM – 2:00 PM</strong> &amp; <strong>4:00 PM – 8:30 PM</strong>
+          OPD: <strong>9:30 AM – 2:00 PM</strong> (Mon–Sat) &amp; <strong>4:30 PM – 9:00 PM</strong> (Mon–Sun Open)
         </span>
       </span>
       <span className="text-gray-400">|</span>
       <span className="text-gray-300">
-        Lunch Break: 2:00 PM – 4:00 PM
+        Afternoon Break: 2:00 PM – 4:30 PM
       </span>
       <span className="text-gray-400">|</span>
       <span className="text-gray-200 flex items-center gap-1">
@@ -209,7 +209,7 @@ export default function Navbar() {
             <div className="bg-clinic-dark text-white text-xs py-2 px-3 flex items-center justify-center gap-2 text-center">
               <Clock className="w-3.5 h-3.5 text-clinic-light shrink-0" />
               <span className="truncate">
-                OPD: <strong>9:30 AM – 2:00 PM</strong> &bull; <strong>4:00 PM – 8:30 PM</strong>
+                OPD: <strong>9:30 AM – 2:00 PM</strong> &bull; <strong>4:30 PM – 9:00 PM</strong>
               </span>
             </div>
 

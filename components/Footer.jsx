@@ -87,8 +87,8 @@ export default function Footer() {
 
             <p className="flex items-center gap-2.5">
               <Mail className="w-4 h-4 text-clinic-light flex-shrink-0" />
-              <a href="mailto:dr.mohammed999777@gmail.com" className="hover:text-white transition break-all text-xs sm:text-sm">
-                dr.mohammed999777@gmail.com
+              <a href="mailto:batool.clinic26@gmail.com" className="hover:text-white transition break-all text-xs sm:text-sm">
+                batool.clinic26@gmail.com
               </a>
             </p>
           </div>
@@ -99,10 +99,10 @@ export default function Footer() {
               OPD Timings
             </h2>
             <div className="space-y-2 text-xs sm:text-sm">
-              <p><strong className="text-white">Morning:</strong> 9:30 AM – 2:00 PM</p>
-              <p className="text-amber-300"><strong>Lunch Break:</strong> 2:00 PM – 4:00 PM</p>
-              <p><strong className="text-white">Evening:</strong> 4:00 PM – 8:30 PM</p>
-              <p className="text-rose-300"><strong>Sunday:</strong> Closed</p>
+              <p><strong className="text-white">Morning (Mon–Sat):</strong> 9:30 AM – 2:00 PM</p>
+              <p className="text-amber-300"><strong>Afternoon Break:</strong> 2:00 PM – 4:30 PM</p>
+              <p><strong className="text-white">Evening (Mon–Sun):</strong> 4:30 PM – 9:00 PM</p>
+              <p className="text-emerald-300"><strong>Sunday:</strong> Open 4:30 PM – 9:00 PM (Evening Only)</p>
             </div>
 
             <div className="pt-1">

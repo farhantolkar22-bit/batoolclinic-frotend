@@ -28,6 +28,8 @@ export default function BookingClient() {
 
   const [selectedDate, setSelectedDate] = useState('');
   const [selectedSession, setSelectedSession] = useState('morning'); // 'morning' | 'evening'
+  const [selectedStartTime, setSelectedStartTime] = useState('');
+  const [slotsData, setSlotsData] = useState({ slots: [], loading: false, error: null });
 
   // Form fields
   const [formData, setFormData] = useState({
@@ -44,31 +46,73 @@ export default function BookingClient() {
   const [submitError, setSubmitError] = useState(null);
   const [confirmedAppt, setConfirmedAppt] = useState(null);
 
-  // Default to today in IST or next open clinic day (if past 8:30 PM IST or Sunday, auto-advance)
+  // Default to today in IST or tomorrow (if past 9:00 PM IST); Sunday opens Evening OPD only
   useEffect(() => {
     const { dateISO, minutes } = getISTNow();
     let candidate = dateISO;
     let movedToNextDay = false;
 
-    // If past 8:30 PM IST (20:30), move to tomorrow
-    if (minutes >= 20 * 60 + 30) {
-      candidate = addDaysISO(candidate, 1);
-      movedToNextDay = true;
-    }
-
-    // If Sunday, move to Monday
-    if (weekdayOfISO(candidate) === 0) {
+    // If at or past 9:00 PM IST (21:00), advance to tomorrow
+    if (minutes >= 21 * 60) {
       candidate = addDaysISO(candidate, 1);
       movedToNextDay = true;
     }
 
     setSelectedDate(candidate);
 
-    // If booking same-day after Morning OPD ends (2:00 PM IST), default to Evening OPD
-    if (!movedToNextDay && minutes >= 14 * 60) {
+    // Sundays offer Evening OPD (4:30 PM - 9:00 PM) only; weekdays shift to Evening after 2:00 PM IST
+    if (weekdayOfISO(candidate) === 0 || (!movedToNextDay && minutes >= 14 * 60)) {
       setSelectedSession('evening');
+    } else {
+      setSelectedSession('morning');
     }
   }, []);
+
+  const isSundaySelected = Boolean(selectedDate) && weekdayOfISO(selectedDate) === 0;
+  const istNow = getISTNow();
+  const isTodaySelected = Boolean(selectedDate) && selectedDate === istNow.dateISO;
+  const isMorningEndedToday = isTodaySelected && istNow.minutes >= 14 * 60;
+  const isEveningEndedToday = isTodaySelected && istNow.minutes >= 21 * 60;
+  const isMorningUnavailable = isSundaySelected || isMorningEndedToday;
+
+  // Enforce Evening OPD on Sundays or after Morning OPD closes for the day
+  useEffect(() => {
+    if (!selectedDate) return;
+    if (isMorningUnavailable && selectedSession === 'morning' && !isEveningEndedToday) {
+      setSelectedSession('evening');
+    }
+  }, [selectedDate, isMorningUnavailable, selectedSession, isEveningEndedToday]);
+
+  // Fetch available 15-minute operating slots whenever selectedDate changes
+  useEffect(() => {
+    if (!selectedDate) return;
+    let active = true;
+    setSelectedStartTime('');
+    setSlotsData((prev) => ({ ...prev, loading: true, error: null }));
+
+    clinicApi
+      .getSlots(selectedDate)
+      .then((res) => {
+        if (!active) return;
+        if (res?.ok) {
+          setSlotsData({ slots: res.slots || [], loading: false, error: null });
+        } else {
+          setSlotsData({ slots: [], loading: false, error: res?.error || null });
+        }
+      })
+      .catch((err) => {
+        if (!active) return;
+        setSlotsData({ slots: [], loading: false, error: err?.error || null });
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [selectedDate]);
+
+  useEffect(() => {
+    setSelectedStartTime('');
+  }, [selectedSession]);
 
   useEffect(() => {
     if (prefillReason) {
@@ -112,10 +156,22 @@ export default function BookingClient() {
       return;
     }
 
-    // Check Sunday using timezone-safe IST calendar check
-    if (weekdayOfISO(selectedDate) === 0) {
-      setSubmitError('Batool Clinic is closed on Sundays. Please select Monday to Saturday.');
+    // Validate clinic operating hours (Sunday Evening OPD only; Evening 4:30 PM - 9:00 PM; Morning 9:30 AM - 2:00 PM Mon-Sat)
+    if (weekdayOfISO(selectedDate) === 0 && selectedSession === 'morning') {
+      setSubmitError('Morning OPD is closed on Sundays. Please select Evening OPD (4:30 PM – 9:00 PM).');
       return;
+    }
+
+    const nowCheck = getISTNow();
+    if (selectedDate === nowCheck.dateISO) {
+      if (selectedSession === 'morning' && nowCheck.minutes >= 14 * 60) {
+        setSubmitError('Morning OPD (9:30 AM – 2:00 PM) has ended for today. Please choose Evening OPD or a future date.');
+        return;
+      }
+      if (selectedSession === 'evening' && nowCheck.minutes >= 21 * 60) {
+        setSubmitError('Evening OPD has closed for today (closes at 9:00 PM). Please book for tomorrow or a future date.');
+        return;
+      }
     }
 
     setSubmitting(true);
@@ -130,6 +186,7 @@ export default function BookingClient() {
         reason: formData.reason.trim(),
         date: selectedDate,
         session: selectedSession,
+        ...(selectedStartTime ? { startTime: selectedStartTime } : {}),
         website_hp: formData.website_hp,
       });
 
@@ -180,12 +237,12 @@ export default function BookingClient() {
     if (!confirmedAppt) return;
     const sessionLabel =
       confirmedAppt.session === 'evening'
-        ? 'Evening OPD (4:00 PM – 8:30 PM)'
+        ? 'Evening OPD (4:30 PM – 9:00 PM)'
         : 'Morning OPD (9:30 AM – 2:00 PM)';
 
     const dStr = confirmedAppt.date.replace(/-/g, '');
-    const startTimeStr = confirmedAppt.session === 'evening' ? '160000' : '093000';
-    const endTimeStr = confirmedAppt.session === 'evening' ? '203000' : '140000';
+    const startTimeStr = confirmedAppt.session === 'evening' ? '163000' : '093000';
+    const endTimeStr = confirmedAppt.session === 'evening' ? '210000' : '140000';
 
     const icsData = [
       'BEGIN:VCALENDAR',
@@ -265,7 +322,7 @@ export default function BookingClient() {
           </div>
           <div className="text-xs text-gray-600 font-medium">
             {confirmedAppt.session === 'evening'
-              ? 'Evening OPD (4:00 PM – 8:30 PM)'
+              ? 'Evening OPD (4:30 PM – 9:00 PM)'
               : 'Morning OPD (9:30 AM – 2:00 PM)'}
           </div>
         </div>
@@ -316,7 +373,7 @@ export default function BookingClient() {
           href={
             confirmedAppt.whatsAppLinks?.doctorWhatsAppUrl ||
             `https://wa.me/918779622311?text=${encodeURIComponent(
-              `*Batool Clinic - Appointment Request*\nPatient: ${confirmedAppt.name}\nPhone: +91 ${confirmedAppt.phone}\nDate: ${confirmedAppt.date}\nSession: ${confirmedAppt.session === 'evening' ? 'Evening OPD (4:00 PM – 8:30 PM)' : 'Morning OPD (9:30 AM – 2:00 PM)'}\nReason: ${confirmedAppt.reason || 'General Consultation'}`
+              `*Batool Clinic - Appointment Request*\nPatient: ${confirmedAppt.name}\nPhone: +91 ${confirmedAppt.phone}\nDate: ${confirmedAppt.date}\nSession: ${confirmedAppt.session === 'evening' ? 'Evening OPD (4:30 PM – 9:00 PM)' : 'Morning OPD (9:30 AM – 2:00 PM)'}\nReason: ${confirmedAppt.reason || 'General Consultation'}`
             )}`
           }
           target="_blank"
@@ -393,7 +450,8 @@ export default function BookingClient() {
             </div>
 
             <span className="text-xs sm:text-sm text-gray-600">
-              OPD open Mon – Sat &bull; <strong className="text-clinic-red">Sunday Closed</strong>
+              Mon – Sat: Morning &amp; Evening &bull;{' '}
+              <strong className="text-clinic-primary">Sunday: Evening OPD Open (4:30 PM – 9:00 PM)</strong>
             </span>
           </div>
         </div>
@@ -410,71 +468,144 @@ export default function BookingClient() {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
-            {/* Morning Session Option */}
+            {/* Morning Session Option (Mon-Sat only) */}
             <label
-              className={`cursor-pointer rounded-2xl p-4 sm:p-5 border-2 transition-all flex items-start gap-3.5 ${
-                selectedSession === 'morning'
-                  ? 'border-clinic-primary bg-clinic-tint/40 shadow-md ring-2 ring-clinic-primary/20'
-                  : 'border-gray-200 hover:border-clinic-light/80 bg-clinic-bg/40'
+              className={`rounded-2xl p-4 sm:p-5 border-2 transition-all flex items-start gap-3.5 ${
+                isMorningUnavailable
+                  ? 'border-gray-200 bg-gray-50/90 opacity-65 cursor-not-allowed'
+                  : selectedSession === 'morning'
+                  ? 'cursor-pointer border-clinic-primary bg-clinic-tint/40 shadow-md ring-2 ring-clinic-primary/20'
+                  : 'cursor-pointer border-gray-200 hover:border-clinic-light/80 bg-clinic-bg/40'
               }`}
             >
               <input
                 type="radio"
                 name="session"
                 value="morning"
-                checked={selectedSession === 'morning'}
+                disabled={isMorningUnavailable}
+                checked={selectedSession === 'morning' && !isMorningUnavailable}
                 onChange={() => setSelectedSession('morning')}
-                className="mt-1 w-4 h-4 accent-clinic-primary shrink-0"
+                className="mt-1 w-4 h-4 accent-clinic-primary shrink-0 disabled:cursor-not-allowed"
               />
               <div className="space-y-1">
-                <div className="flex items-center gap-2">
+                <div className="flex flex-wrap items-center gap-2">
                   <Sun className="w-4 h-4 text-amber-500 shrink-0" />
                   <span className="font-bold text-clinic-dark text-sm sm:text-base">Morning OPD</span>
+                  {isSundaySelected && (
+                    <span className="text-[10px] font-bold uppercase tracking-wide px-2 py-0.5 rounded-full bg-rose-100 text-rose-700">
+                      Closed Sunday
+                    </span>
+                  )}
                 </div>
                 <div className="text-xs sm:text-sm font-bold text-clinic-primary font-mono">
-                  9:30 AM – 2:00 PM
+                  9:30 AM – 2:00 PM (Mon – Sat)
                 </div>
                 <p className="text-xs text-gray-600 leading-relaxed pt-0.5">
-                  Consultations for general fever, diagnostic checkups &amp; routine medicine.
+                  {isSundaySelected
+                    ? 'Morning OPD is closed on Sundays. Please choose Evening OPD below.'
+                    : isMorningEndedToday
+                    ? 'Morning OPD has ended for today (2:00 PM). Choose Evening OPD or another date.'
+                    : 'Consultations for general fever, diagnostic checkups & routine medicine.'}
                 </p>
               </div>
             </label>
 
-            {/* Evening Session Option */}
+            {/* Evening Session Option (Mon-Sun Open) */}
             <label
-              className={`cursor-pointer rounded-2xl p-4 sm:p-5 border-2 transition-all flex items-start gap-3.5 ${
-                selectedSession === 'evening'
-                  ? 'border-clinic-primary bg-clinic-tint/40 shadow-md ring-2 ring-clinic-primary/20'
-                  : 'border-gray-200 hover:border-clinic-light/80 bg-clinic-bg/40'
+              className={`rounded-2xl p-4 sm:p-5 border-2 transition-all flex items-start gap-3.5 ${
+                isEveningEndedToday
+                  ? 'border-gray-200 bg-gray-50/90 opacity-65 cursor-not-allowed'
+                  : selectedSession === 'evening'
+                  ? 'cursor-pointer border-clinic-primary bg-clinic-tint/40 shadow-md ring-2 ring-clinic-primary/20'
+                  : 'cursor-pointer border-gray-200 hover:border-clinic-light/80 bg-clinic-bg/40'
               }`}
             >
               <input
                 type="radio"
                 name="session"
                 value="evening"
+                disabled={isEveningEndedToday}
                 checked={selectedSession === 'evening'}
                 onChange={() => setSelectedSession('evening')}
-                className="mt-1 w-4 h-4 accent-clinic-primary shrink-0"
+                className="mt-1 w-4 h-4 accent-clinic-primary shrink-0 disabled:cursor-not-allowed"
               />
               <div className="space-y-1">
-                <div className="flex items-center gap-2">
+                <div className="flex flex-wrap items-center gap-2">
                   <Moon className="w-4 h-4 text-clinic-primary shrink-0" />
                   <span className="font-bold text-clinic-dark text-sm sm:text-base">Evening OPD</span>
+                  <span className="text-[10px] font-bold uppercase tracking-wide px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">
+                    Mon – Sun Open
+                  </span>
                 </div>
                 <div className="text-xs sm:text-sm font-bold text-clinic-primary font-mono">
-                  4:00 PM – 8:30 PM
+                  4:30 PM – 9:00 PM
                 </div>
                 <p className="text-xs text-gray-600 leading-relaxed pt-0.5">
-                  After-work consultations, wound dressings, diabetes review &amp; chronic care.
+                  {isEveningEndedToday
+                    ? 'Evening OPD closed at 9:00 PM for today. Please choose tomorrow or a future date.'
+                    : 'After-work & Sunday consultations, wound dressings, diabetes review & chronic care.'}
                 </p>
               </div>
             </label>
           </div>
 
-          {/* Lunch break advisory */}
+          {/* Available 15-min Slots within Chosen Session */}
+          {slotsData.slots.length > 0 && (
+            <div className="p-3.5 sm:p-4 rounded-2xl bg-clinic-bg/70 border border-gray-200/80 space-y-2.5">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="text-xs font-bold text-clinic-dark">
+                  Preferred Time Slot ({selectedSession === 'evening' ? '4:30 PM – 9:00 PM' : '9:30 AM – 2:00 PM'})
+                </span>
+                <span className="text-[11px] text-gray-500">
+                  Optional &bull; Last slot starts{' '}
+                  {selectedSession === 'evening' ? '8:45 PM (closes 9:00 PM)' : '1:45 PM (closes 2:00 PM)'}
+                </span>
+              </div>
+              <div className="flex flex-wrap gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => setSelectedStartTime('')}
+                  className={`px-2.5 py-1.5 rounded-xl text-[11px] font-bold border transition ${
+                    !selectedStartTime
+                      ? 'bg-clinic-primary text-white border-clinic-primary shadow-sm'
+                      : 'bg-white text-gray-700 border-gray-200 hover:border-clinic-light'
+                  }`}
+                >
+                  Next Queue Token
+                </button>
+                {slotsData.slots
+                  .filter((slot) => slot.session === selectedSession)
+                  .map((slot) => {
+                    const isSelected = selectedStartTime === slot.start;
+                    return (
+                      <button
+                        type="button"
+                        key={slot.start}
+                        disabled={!slot.available}
+                        onClick={() => setSelectedStartTime(slot.start)}
+                        className={`px-2.5 py-1.5 rounded-xl text-[11px] font-semibold font-mono border transition ${
+                          !slot.available
+                            ? 'bg-gray-100 text-gray-400 border-gray-200 cursor-not-allowed line-through'
+                            : isSelected
+                            ? 'bg-clinic-primary text-white border-clinic-primary shadow-sm'
+                            : 'bg-white text-clinic-dark border-gray-200 hover:border-clinic-primary'
+                        }`}
+                        title={!slot.available ? slot.reason || 'Unavailable' : `${slot.label}`}
+                      >
+                        {slot.label}
+                      </button>
+                    );
+                  })}
+              </div>
+            </div>
+          )}
+
+          {/* Afternoon break & Sunday note */}
           <div className="p-3 bg-amber-50/80 rounded-xl border border-amber-200/60 text-xs text-amber-900 flex items-center gap-2">
             <Clock className="w-4 h-4 text-amber-700 flex-shrink-0" />
-            <span>Note: Clinic is closed for lunch break between 2:00 PM and 4:00 PM.</span>
+            <span>
+              Afternoon break: 2:00 PM – 4:30 PM. On Sundays, clinic is open for Evening OPD (4:30 PM – 9:00 PM).
+            </span>
           </div>
         </div>
 
