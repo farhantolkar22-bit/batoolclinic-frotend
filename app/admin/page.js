@@ -22,7 +22,8 @@ export default function AdminPage() {
   const [token, setToken] = useState('');
   const [checkingSession, setCheckingSession] = useState(true);
 
-  // Dashboard states
+  // Dashboard states ('all' shows every booking across dates immediately; 'upcoming' shows today+; 'single' filters one date)
+  const [dateScope, setDateScope] = useState('all');
   const [selectedDate, setSelectedDate] = useState(() => getISTDateISO(0));
   const [appointments, setAppointments] = useState([]);
   const [counts, setCounts] = useState({ total: 0, booked: 0, completed: 0, cancelled: 0, noShow: 0 });
@@ -36,7 +37,13 @@ export default function AdminPage() {
 
   // Walk-in modal
   const [showWalkInModal, setShowWalkInModal] = useState(false);
-  const [walkInData, setWalkInData] = useState({ name: '', phone: '', session: 'morning', reason: '' });
+  const [walkInData, setWalkInData] = useState(() => ({
+    name: '',
+    phone: '',
+    session: 'morning',
+    reason: '',
+    date: getISTDateISO(0),
+  }));
   const [walkInSubmitting, setWalkInSubmitting] = useState(false);
   const [walkInError, setWalkInError] = useState(null);
 
@@ -88,7 +95,7 @@ export default function AdminPage() {
       setAuthToken(token);
       loadAppointments();
     }
-  }, [token, selectedDate, statusFilter, page, limit]);
+  }, [token, dateScope, selectedDate, statusFilter, page, limit]);
 
   const handleLogout = () => {
     setToken('');
@@ -100,8 +107,10 @@ export default function AdminPage() {
     setDataLoading(true);
     setDataError(null);
 
+    const dateParam = dateScope === 'single' ? selectedDate : dateScope;
+
     try {
-      const data = await adminApi.getAppointments(selectedDate, {
+      const data = await adminApi.getAppointments(dateParam, {
         page,
         limit,
         status: statusFilter
@@ -166,7 +175,7 @@ export default function AdminPage() {
     try {
       const data = await adminApi.createWalkIn({
         ...walkInData,
-        date: selectedDate,
+        date: walkInData.date || selectedDate || getISTDateISO(0),
       });
       setWalkInSubmitting(false);
 
@@ -177,7 +186,13 @@ export default function AdminPage() {
 
       setShowWalkInModal(false);
       setWalkInError(null);
-      setWalkInData({ name: '', phone: '', session: 'morning', reason: '' });
+      setWalkInData({
+        name: '',
+        phone: '',
+        session: 'morning',
+        reason: '',
+        date: getISTDateISO(0),
+      });
       loadAppointments();
     } catch (err) {
       setWalkInSubmitting(false);
@@ -187,8 +202,23 @@ export default function AdminPage() {
 
   const handleDateChange = (newDate) => {
     setSelectedDate(newDate);
+    setDateScope('single');
     setPage(1);
   };
+
+  const handleScopeChange = (nextScope) => {
+    setDateScope(nextScope);
+    setPage(1);
+  };
+
+  const todayISO = getISTDateISO(0);
+  const tomorrowISO = getISTDateISO(1);
+  const scheduleHeading =
+    dateScope === 'all'
+      ? 'All OPD Bookings (Latest First)'
+      : dateScope === 'upcoming'
+      ? 'Today & Upcoming OPD Bookings'
+      : `OPD Schedule for ${selectedDate}`;
 
   if (checkingSession) {
     return (
@@ -208,37 +238,70 @@ export default function AdminPage() {
 
           {/* Controls & Quick Actions Bar */}
           <div className="bg-white p-4 sm:p-5 rounded-2xl border border-gray-200/90 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-3.5">
-            <div className="flex flex-wrap items-center gap-2.5 w-full lg:w-auto">
-              <span className="text-xs font-bold text-gray-700 flex items-center gap-1.5">
-                <Calendar className="w-4 h-4 text-clinic-primary" />
-                <span>OPD Date:</span>
-              </span>
-
-              <input
-                type="date"
-                value={selectedDate}
-                onChange={(e) => handleDateChange(e.target.value)}
-                className="w-full sm:w-auto px-3 py-2.5 bg-clinic-bg border border-gray-300 rounded-xl text-base sm:text-xs font-bold text-clinic-dark focus:ring-2 focus:ring-clinic-primary outline-none"
-              />
-
-              <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2 w-full lg:w-auto">
+              <div className="flex flex-wrap items-center gap-1.5 bg-clinic-bg p-1 rounded-xl border border-gray-200">
                 <button
-                  onClick={() => handleDateChange(getISTDateISO(0))}
-                  className="px-3.5 py-2 text-xs font-semibold rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-700 transition"
+                  type="button"
+                  onClick={() => handleScopeChange('all')}
+                  className={`px-3 py-1.5 text-xs font-bold rounded-lg transition ${
+                    dateScope === 'all'
+                      ? 'bg-clinic-primary text-white shadow-sm'
+                      : 'text-gray-700 hover:bg-white'
+                  }`}
+                >
+                  All Bookings
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleScopeChange('upcoming')}
+                  className={`px-3 py-1.5 text-xs font-bold rounded-lg transition ${
+                    dateScope === 'upcoming'
+                      ? 'bg-clinic-primary text-white shadow-sm'
+                      : 'text-gray-700 hover:bg-white'
+                  }`}
+                >
+                  Upcoming
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleDateChange(todayISO)}
+                  className={`px-3 py-1.5 text-xs font-bold rounded-lg transition ${
+                    dateScope === 'single' && selectedDate === todayISO
+                      ? 'bg-clinic-primary text-white shadow-sm'
+                      : 'text-gray-700 hover:bg-white'
+                  }`}
                 >
                   Today
                 </button>
-
                 <button
-                  onClick={() => handleDateChange(getISTDateISO(1))}
-                  className="px-3.5 py-2 text-xs font-semibold rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-700 transition"
+                  type="button"
+                  onClick={() => handleDateChange(tomorrowISO)}
+                  className={`px-3 py-1.5 text-xs font-bold rounded-lg transition ${
+                    dateScope === 'single' && selectedDate === tomorrowISO
+                      ? 'bg-clinic-primary text-white shadow-sm'
+                      : 'text-gray-700 hover:bg-white'
+                  }`}
                 >
                   Tomorrow
                 </button>
+              </div>
+
+              <div className="flex items-center gap-2 w-full sm:w-auto">
+                <Calendar className="w-4 h-4 text-clinic-primary shrink-0" />
+                <input
+                  type="date"
+                  aria-label="Filter OPD date"
+                  value={selectedDate}
+                  onChange={(e) => handleDateChange(e.target.value)}
+                  className={`flex-1 sm:w-auto px-3 py-2 bg-clinic-bg border rounded-xl text-base sm:text-xs font-bold text-clinic-dark focus:ring-2 focus:ring-clinic-primary outline-none ${
+                    dateScope === 'single' ? 'border-clinic-primary ring-1 ring-clinic-primary/30' : 'border-gray-300'
+                  }`}
+                />
 
                 <button
+                  type="button"
                   onClick={loadAppointments}
-                  className="p-2.5 rounded-xl bg-clinic-tint hover:bg-clinic-light/50 text-clinic-dark transition"
+                  className="p-2.5 rounded-xl bg-clinic-tint hover:bg-clinic-light/50 text-clinic-dark transition shrink-0"
                   title="Refresh Appointments"
                 >
                   <RefreshCw className="w-4 h-4" />
@@ -250,6 +313,10 @@ export default function AdminPage() {
               <button
                 onClick={() => {
                   setWalkInError(null);
+                  setWalkInData((prev) => ({
+                    ...prev,
+                    date: dateScope === 'single' ? selectedDate : todayISO,
+                  }));
                   setShowWalkInModal(true);
                 }}
                 className="w-full lg:w-auto px-4 py-2.5 bg-clinic-primary hover:bg-clinic-dark text-white text-xs sm:text-sm font-bold rounded-xl shadow transition flex items-center justify-center gap-2 whitespace-nowrap"
@@ -367,7 +434,7 @@ export default function AdminPage() {
             <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-gray-100">
               <div>
                 <h2 className="font-serif font-bold text-lg text-clinic-dark">
-                  OPD Schedule for {selectedDate}
+                  {scheduleHeading}
                 </h2>
                 <p className="text-xs text-gray-500">
                   Showing {appointments.length} of {pagination.totalRecords} appointment{pagination.totalRecords === 1 ? '' : 's'}
@@ -398,12 +465,24 @@ export default function AdminPage() {
             <div className="md:hidden space-y-3">
               {dataLoading ? (
                 <div className="py-10 text-center text-xs text-gray-500">
-                  Loading OPD schedule for {selectedDate}...
+                  Loading OPD bookings...
                 </div>
               ) : appointments.length === 0 ? (
-                <div className="py-10 text-center text-xs text-gray-500 space-y-1.5">
-                  <p className="font-semibold text-gray-600">No appointments found matching filter for {selectedDate}.</p>
-                  <p className="text-[11px] text-gray-400">Tap &quot;Add Walk-In Patient&quot; above to book immediately.</p>
+                <div className="py-10 text-center text-xs text-gray-500 space-y-2.5">
+                  <p className="font-semibold text-gray-600">
+                    {dateScope === 'single'
+                      ? `No appointments found matching filter for ${selectedDate}.`
+                      : 'No appointments found matching filter.'}
+                  </p>
+                  {dateScope !== 'all' && (
+                    <button
+                      type="button"
+                      onClick={() => handleScopeChange('all')}
+                      className="px-4 py-2 rounded-xl bg-clinic-tint text-clinic-primary font-bold text-xs"
+                    >
+                      View All Bookings Across All Dates
+                    </button>
+                  )}
                 </div>
               ) : (
                 appointments.map((appt, idx) => (
@@ -417,8 +496,10 @@ export default function AdminPage() {
                           #{appt.tokenNumber || idx + 1}
                         </span>
                         <div>
-                          <div className="font-bold text-clinic-dark text-xs uppercase tracking-wider">
-                            {appt.session === 'evening' ? 'Evening OPD' : 'Morning OPD'}
+                          <div className="font-bold text-clinic-dark text-xs uppercase tracking-wider flex flex-wrap items-center gap-1.5">
+                            <span className="font-mono text-clinic-primary">{appt.date}</span>
+                            <span>&bull;</span>
+                            <span>{appt.session === 'evening' ? 'Evening OPD' : 'Morning OPD'}</span>
                           </div>
                           <div className="text-[11px] text-gray-500 font-mono">
                             {appt.session === 'evening' ? '4:00 PM – 8:30 PM' : '9:30 AM – 2:00 PM'} &bull; {appt.reference}
@@ -557,14 +638,28 @@ export default function AdminPage() {
                   {dataLoading ? (
                     <tr>
                       <td colSpan="6" className="py-10 text-center text-gray-500">
-                        Loading OPD schedule for {selectedDate}...
+                        Loading OPD bookings...
                       </td>
                     </tr>
                   ) : appointments.length === 0 ? (
                     <tr>
-                      <td colSpan="6" className="py-12 text-center text-gray-500 space-y-2">
-                        <p className="font-semibold text-gray-600">No appointments found matching filter for {selectedDate}.</p>
-                        <p className="text-[11px] text-gray-400">Click &quot;Add Walk-In Patient&quot; above to book an offline patient immediately.</p>
+                      <td colSpan="6" className="py-12 text-center text-gray-500 space-y-2.5">
+                        <p className="font-semibold text-gray-600">
+                          {dateScope === 'single'
+                            ? `No appointments found matching filter for ${selectedDate}.`
+                            : 'No appointments found matching filter.'}
+                        </p>
+                        {dateScope !== 'all' ? (
+                          <button
+                            type="button"
+                            onClick={() => handleScopeChange('all')}
+                            className="px-4 py-2 rounded-xl bg-clinic-tint hover:bg-clinic-light/40 text-clinic-primary font-bold text-xs transition"
+                          >
+                            View All Bookings Across All Dates
+                          </button>
+                        ) : (
+                          <p className="text-[11px] text-gray-400">Click &quot;Add Walk-In Patient&quot; above to book an offline patient immediately.</p>
+                        )}
                       </td>
                     </tr>
                   ) : (
@@ -577,7 +672,10 @@ export default function AdminPage() {
                         </td>
 
                         <td className="py-3.5 px-4">
-                          <div className="font-bold text-clinic-dark text-xs uppercase tracking-wider">
+                          <div className="font-mono font-bold text-clinic-primary text-xs">
+                            {appt.date}
+                          </div>
+                          <div className="font-bold text-clinic-dark text-[11px] uppercase tracking-wider mt-0.5">
                             {appt.session === 'evening' ? 'Evening OPD' : 'Morning OPD'}
                           </div>
                           <div className="text-[11px] text-gray-500 font-mono">
@@ -753,6 +851,18 @@ export default function AdminPage() {
                   onChange={(e) => setWalkInData({ ...walkInData, phone: e.target.value })}
                   className="w-full px-3.5 py-2.5 border border-gray-300 rounded-xl text-base sm:text-xs outline-none focus:ring-2 focus:ring-clinic-primary"
                   placeholder="10-digit number"
+                />
+              </div>
+
+              <div>
+                <label className="font-bold text-gray-700 block mb-1">OPD Date *</label>
+                <input
+                  type="date"
+                  required
+                  value={walkInData.date || todayISO}
+                  min={todayISO}
+                  onChange={(e) => setWalkInData({ ...walkInData, date: e.target.value })}
+                  className="w-full px-3.5 py-2.5 border border-gray-300 rounded-xl text-base sm:text-xs outline-none focus:ring-2 focus:ring-clinic-primary"
                 />
               </div>
 
