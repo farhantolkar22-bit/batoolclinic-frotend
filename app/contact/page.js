@@ -315,12 +315,12 @@ export default function ContactPage() {
 
               <div className="rounded-2xl overflow-hidden border border-gray-200 shadow-sm relative group">
                 <Image
-                  src="/assets/clinic-front.jpg"
+                  src="/assets/clinic-storefront.jpg"
                   alt="Batool Clinic front board and entrance beside Sangeeta Milk Dairy at Gandhi Chowk, Nagothane"
                   width={794}
                   height={1024}
                   sizes="(max-width: 1024px) 100vw, 700px"
-                  className="w-full h-80 sm:h-[430px] object-cover object-top group-hover:scale-105 transition duration-500"
+                  className="w-full h-96 sm:h-[520px] object-cover object-top group-hover:scale-105 transition duration-500"
                 />
                 <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/85 via-black/45 to-transparent p-4 text-white text-xs sm:text-sm">
                   <div className="font-bold text-sm sm:text-base">Batool Clinic Signboard (दवाखाना)</div>

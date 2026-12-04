@@ -203,12 +203,12 @@ export default function HomePage() {
                 {/* CLINIC FRONT STOREFRONT MINI SHOWCASE */}
                 <div className="rounded-2xl overflow-hidden border border-gray-200/80 shadow-lg bg-white flex items-center gap-3.5 sm:gap-4 p-3.5 hover:shadow-xl transition">
                   <Image
-                    src="/assets/clinic-front.jpg"
+                    src="/assets/clinic-storefront.jpg"
                     alt="Batool Clinic Entrance beside Sangeeta Milk Dairy, Gandhi Chowk, Nagothane"
                     width={794}
                     height={1024}
                     sizes="96px"
-                    className="w-20 h-20 sm:w-24 sm:h-24 rounded-xl object-cover object-top flex-shrink-0"
+                    className="w-20 h-24 sm:w-24 sm:h-28 rounded-xl object-cover object-top flex-shrink-0"
                   />
                   <div className="flex-1 min-w-0 space-y-0.5">
                     <div className="text-[11px] font-bold text-clinic-red uppercase tracking-wide">
