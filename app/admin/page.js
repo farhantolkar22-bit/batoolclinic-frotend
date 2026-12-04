@@ -10,7 +10,8 @@ import {
   MessageCircle,
   RefreshCw,
   Mail,
-  UserCheck
+  UserCheck,
+  Trash2
 } from 'lucide-react';
 import { adminApi, setAuthToken, clearAuthToken } from '../../lib/api';
 import { getISTDateISO, weekdayOfISO } from '../../lib/date';
@@ -49,6 +50,10 @@ export default function AdminPage() {
   });
   const [walkInSubmitting, setWalkInSubmitting] = useState(false);
   const [walkInError, setWalkInError] = useState(null);
+
+  // Delete confirmation modal state
+  const [deleteTarget, setDeleteTarget] = useState(null);
+  const [deleting, setDeleting] = useState(false);
 
   // Status Filter & Pagination
   const [statusFilter, setStatusFilter] = useState('all');
@@ -151,6 +156,29 @@ export default function AdminPage() {
       }
     } catch (err) {
       setDataError(err?.error || 'Error updating status.');
+    }
+  };
+
+  const handleConfirmDelete = async () => {
+    if (!deleteTarget) return;
+    setDeleting(true);
+    setDataError(null);
+    try {
+      const data = await adminApi.deleteAppointment(deleteTarget.id);
+      setDeleting(false);
+      if (data.ok) {
+        const deletedId = deleteTarget.id;
+        setDeleteTarget(null);
+        setSearchResults((prev) =>
+          Array.isArray(prev) ? prev.filter((item) => item.id !== deletedId) : prev
+        );
+        loadAppointments();
+      } else {
+        setDataError(data.error || 'Could not delete appointment.');
+      }
+    } catch (err) {
+      setDeleting(false);
+      setDataError(err?.error || 'Error deleting appointment.');
     }
   };
 
@@ -620,6 +648,14 @@ export default function AdminPage() {
                             <span>Email</span>
                           </a>
                         )}
+                        <button
+                          type="button"
+                          onClick={() => setDeleteTarget(appt)}
+                          className="inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-xs transition"
+                        >
+                          <Trash2 className="w-3.5 h-3.5" />
+                          <span>Delete</span>
+                        </button>
                       </div>
                     </div>
                   </div>
@@ -801,6 +837,16 @@ export default function AdminPage() {
                                 Restore
                               </button>
                             )}
+
+                            <button
+                              type="button"
+                              onClick={() => setDeleteTarget(appt)}
+                              className="p-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 transition"
+                              title="Delete Appointment"
+                              aria-label={`Delete appointment ${appt.reference}`}
+                            >
+                              <Trash2 className="w-4 h-4" />
+                            </button>
                           </div>
                         </td>
                       </tr>
@@ -936,6 +982,59 @@ export default function AdminPage() {
                 </button>
               </div>
             </form>
+          </div>
+        </div>
+      )}
+
+      {/* Delete Appointment Confirmation Modal */}
+      {deleteTarget && (
+        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="bg-white rounded-3xl max-w-sm w-full p-6 space-y-4 shadow-2xl border border-gray-200 animate-fade-in">
+            <div className="flex items-center justify-between pb-3 border-b border-gray-100">
+              <div className="flex items-center gap-2 text-rose-700">
+                <Trash2 className="w-5 h-5" />
+                <h3 className="font-bold text-base font-serif">Delete Appointment?</h3>
+              </div>
+              <button
+                type="button"
+                disabled={deleting}
+                onClick={() => setDeleteTarget(null)}
+                className="text-gray-400 hover:text-gray-600 p-1"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            <div className="text-xs text-gray-600 space-y-2">
+              <p>
+                This will permanently remove the appointment record from Batool Clinic Portal:
+              </p>
+              <div className="p-3 rounded-xl bg-clinic-bg border border-gray-200 space-y-1">
+                <div className="font-bold text-clinic-dark text-sm">{deleteTarget.name}</div>
+                <div className="font-mono text-gray-600">
+                  {deleteTarget.date} &bull; Token #{deleteTarget.tokenNumber} &bull; {deleteTarget.reference}
+                </div>
+              </div>
+            </div>
+
+            <div className="pt-2 flex gap-2 text-xs">
+              <button
+                type="button"
+                disabled={deleting}
+                onClick={() => setDeleteTarget(null)}
+                className="w-1/2 py-2.5 bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold rounded-xl transition"
+              >
+                Keep Booking
+              </button>
+              <button
+                type="button"
+                disabled={deleting}
+                onClick={handleConfirmDelete}
+                className="w-1/2 py-2.5 bg-rose-600 hover:bg-rose-700 text-white font-bold rounded-xl shadow transition disabled:opacity-50"
+              >
+                {deleting ? 'Deleting...' : 'Delete Permanently'}
+              </button>
+            </div>
           </div>
         </div>
       )}

@@ -18,25 +18,13 @@ import {
   Moon,
   Send,
   Mail,
-  LogOut,
-  ListChecks,
-  XCircle,
 } from 'lucide-react';
-import { clinicApi, patientApi, getPatientToken, clearPatientToken } from '../lib/api';
+import { clinicApi } from '../lib/api';
 import { getISTNow, addDaysISO, getISTDateISO, weekdayOfISO } from '../lib/date';
-import PatientAuthCard from './PatientAuthCard';
 
 export default function BookingClient() {
   const searchParams = useSearchParams();
   const prefillReason = searchParams ? searchParams.get('reason') || '' : '';
-
-  const [patient, setPatient] = useState(null);
-  const [authChecking, setAuthChecking] = useState(true);
-  const [activeTab, setActiveTab] = useState('book'); // 'book' | 'my-bookings'
-  const [myBookings, setMyBookings] = useState([]);
-  const [bookingsLoading, setBookingsLoading] = useState(false);
-  const [bookingsError, setBookingsError] = useState(null);
-  const [cancellingRef, setCancellingRef] = useState('');
 
   const [selectedDate, setSelectedDate] = useState('');
   const [selectedSession, setSelectedSession] = useState('morning'); // 'morning' | 'evening'
@@ -57,109 +45,6 @@ export default function BookingClient() {
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState(null);
   const [confirmedAppt, setConfirmedAppt] = useState(null);
-
-  const loadMyAppointments = async () => {
-    setBookingsLoading(true);
-    setBookingsError(null);
-    try {
-      const res = await patientApi.getMyAppointments();
-      setBookingsLoading(false);
-      if (res?.ok) {
-        setMyBookings(res.appointments || []);
-      }
-    } catch (err) {
-      setBookingsLoading(false);
-      if (err?.status === 401) {
-        clearPatientToken();
-        setPatient(null);
-        return;
-      }
-      setBookingsError(err?.error || 'Could not load your appointments.');
-    }
-  };
-
-  // Restore signed-in patient session if saved locally
-  useEffect(() => {
-    let active = true;
-    async function verifyPatientSession() {
-      const saved = getPatientToken();
-      if (!saved) {
-        if (active) setAuthChecking(false);
-        return;
-      }
-      try {
-        const res = await patientApi.getProfile();
-        if (active && res?.ok && res.patient) {
-          setPatient(res.patient);
-          setFormData((prev) => ({
-            ...prev,
-            name: prev.name || res.patient.name || '',
-            phone: prev.phone || res.patient.phone || '',
-            email: prev.email || res.patient.email || '',
-          }));
-          loadMyAppointments();
-        } else {
-          clearPatientToken();
-        }
-      } catch {
-        clearPatientToken();
-      } finally {
-        if (active) setAuthChecking(false);
-      }
-    }
-    verifyPatientSession();
-    return () => {
-      active = false;
-    };
-  }, []);
-
-  const handlePatientAuthSuccess = (nextPatient) => {
-    setPatient(nextPatient);
-    setFormData((prev) => ({
-      ...prev,
-      name: nextPatient?.name || prev.name,
-      phone: nextPatient?.phone || prev.phone,
-      email: nextPatient?.email || prev.email,
-    }));
-    setActiveTab('book');
-    loadMyAppointments();
-  };
-
-  const handlePatientLogout = () => {
-    clearPatientToken();
-    setPatient(null);
-    setConfirmedAppt(null);
-    setMyBookings([]);
-    setActiveTab('book');
-    setSubmitError(null);
-    setFormData((prev) => ({
-      ...prev,
-      name: '',
-      phone: '',
-      email: '',
-      age: '',
-      gender: '',
-    }));
-  };
-
-  const handleCancelBooking = async (appt) => {
-    setCancellingRef(appt.reference);
-    setBookingsError(null);
-    try {
-      const res = await clinicApi.cancelAppointment(appt.reference, appt.phone);
-      setCancellingRef('');
-      if (res?.ok) {
-        setMyBookings((prev) =>
-          prev.map((item) =>
-            item.reference === appt.reference ? { ...item, status: 'cancelled' } : item
-          )
-        );
-      }
-    } catch (err) {
-      setCancellingRef('');
-      setBookingsError(err?.error || 'Could not cancel this booking.');
-    }
-  };
 
   // Default to today in IST or tomorrow (if past 9:00 PM IST); Sunday opens Evening OPD only
   useEffect(() => {
@@ -317,7 +202,6 @@ export default function BookingClient() {
         whatsAppLinks: result.whatsAppLinks,
         emailStatus: result.emailStatus,
       });
-      loadMyAppointments();
 
       // Lazy-load celebration confetti only after booking confirmation
       try {
@@ -331,11 +215,6 @@ export default function BookingClient() {
       } catch {}
     } catch (err) {
       setSubmitting(false);
-      if (err?.status === 401) {
-        clearPatientToken();
-        setPatient(null);
-        return;
-      }
       setSubmitError(
         err?.error || 'Network failure connecting to clinic server. Please check your internet connection.'
       );
@@ -345,9 +224,9 @@ export default function BookingClient() {
   const resetBookingForm = () => {
     setConfirmedAppt(null);
     setFormData({
-      name: patient?.name || '',
-      phone: patient?.phone || '',
-      email: patient?.email || '',
+      name: '',
+      phone: '',
+      email: '',
       age: '',
       gender: '',
       reason: '',
@@ -403,192 +282,8 @@ export default function BookingClient() {
     'First Aid & Accidental Dressing',
   ];
 
-  if (authChecking) {
+  if (confirmedAppt) {
     return (
-      <div className="min-h-[35vh] flex items-center justify-center">
-        <div className="w-10 h-10 border-4 border-clinic-tint border-t-clinic-primary rounded-full animate-spin" />
-      </div>
-    );
-  }
-
-  if (!patient) {
-    return <PatientAuthCard onSuccess={handlePatientAuthSuccess} />;
-  }
-
-  return (
-    <div className="space-y-5 sm:space-y-6">
-      {/* Signed-in Patient Header & Navigation Tabs */}
-      <div className="bg-white rounded-2xl p-3.5 sm:p-4 border border-clinic-light/60 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div className="flex items-center gap-3 min-w-0">
-          <div className="w-10 h-10 rounded-xl bg-clinic-tint text-clinic-primary flex items-center justify-center font-bold text-sm shrink-0">
-            <User className="w-5 h-5" />
-          </div>
-          <div className="min-w-0">
-            <div className="text-xs sm:text-sm font-bold text-clinic-dark truncate flex items-center gap-1.5">
-              <span>{patient.name}</span>
-              {patient.emailVerified && (
-                <span className="text-[10px] bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full font-bold shrink-0">
-                  Verified
-                </span>
-              )}
-            </div>
-            <div className="text-[11px] text-gray-500 truncate">
-              {patient.email} &bull; +91 {patient.phone}
-            </div>
-          </div>
-        </div>
-
-        <div className="flex flex-wrap items-center gap-2 shrink-0">
-          <button
-            type="button"
-            onClick={() => setActiveTab('book')}
-            className={`px-3 py-2 rounded-xl text-xs font-bold transition inline-flex items-center gap-1.5 ${
-              activeTab === 'book'
-                ? 'bg-clinic-primary text-white shadow-sm'
-                : 'bg-clinic-bg text-clinic-dark hover:bg-clinic-tint/60'
-            }`}
-          >
-            <CalendarIcon className="w-3.5 h-3.5" />
-            <span>Book Appointment</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => {
-              setActiveTab('my-bookings');
-              loadMyAppointments();
-            }}
-            className={`px-3 py-2 rounded-xl text-xs font-bold transition inline-flex items-center gap-1.5 ${
-              activeTab === 'my-bookings'
-                ? 'bg-clinic-primary text-white shadow-sm'
-                : 'bg-clinic-bg text-clinic-dark hover:bg-clinic-tint/60'
-            }`}
-          >
-            <ListChecks className="w-3.5 h-3.5" />
-            <span>My Bookings ({myBookings.length})</span>
-          </button>
-          <button
-            type="button"
-            onClick={handlePatientLogout}
-            className="px-3 py-2 rounded-xl text-xs font-bold bg-rose-50 text-clinic-red hover:bg-rose-100 transition inline-flex items-center gap-1.5"
-          >
-            <LogOut className="w-3.5 h-3.5" />
-            <span>Sign Out</span>
-          </button>
-        </div>
-      </div>
-
-      {activeTab === 'my-bookings' ? (
-        <div className="bg-white rounded-3xl p-5 sm:p-8 border border-gray-200/90 shadow-xl space-y-5">
-          <div className="flex items-center justify-between gap-3 border-b border-gray-100 pb-4">
-            <div>
-              <h2 className="text-lg sm:text-xl font-serif font-bold text-clinic-dark">
-                My Appointments
-              </h2>
-              <p className="text-xs text-gray-500">
-                View your confirmed OPD tokens, date/session timings, or cancel an active booking.
-              </p>
-            </div>
-            <button
-              type="button"
-              onClick={() => setActiveTab('book')}
-              className="px-4 py-2 rounded-xl bg-clinic-primary hover:bg-clinic-dark text-white text-xs font-bold transition shrink-0"
-            >
-              + New Booking
-            </button>
-          </div>
-
-          {bookingsError && (
-            <div className="p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs flex items-center gap-2">
-              <AlertCircle className="w-4 h-4 shrink-0 text-rose-600" />
-              <span>{bookingsError}</span>
-            </div>
-          )}
-
-          {bookingsLoading ? (
-            <div className="py-10 text-center text-xs text-gray-500">Loading your appointments...</div>
-          ) : myBookings.length === 0 ? (
-            <div className="py-10 text-center space-y-3">
-              <p className="text-sm text-gray-600 font-semibold">You have no appointments booked yet.</p>
-              <button
-                type="button"
-                onClick={() => setActiveTab('book')}
-                className="px-5 py-2.5 rounded-full bg-clinic-primary text-white text-xs font-bold hover:bg-clinic-dark transition"
-              >
-                Book Your First Consultation
-              </button>
-            </div>
-          ) : (
-            <div className="space-y-3">
-              {myBookings.map((appt) => (
-                <div
-                  key={appt.id || appt.reference}
-                  className="p-4 sm:p-5 rounded-2xl border border-gray-200 bg-clinic-bg/50 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
-                >
-                  <div className="space-y-1">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <span className="px-2.5 py-0.5 rounded-lg bg-clinic-tint text-clinic-primary font-serif font-bold text-xs">
-                        Token #{appt.tokenNumber}
-                      </span>
-                      <span className="font-mono text-xs text-gray-600 font-bold">
-                        Ref: {appt.reference}
-                      </span>
-                      <span
-                        className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase ${
-                          appt.status === 'booked'
-                            ? 'bg-emerald-100 text-emerald-800'
-                            : appt.status === 'completed'
-                            ? 'bg-blue-100 text-blue-800'
-                            : appt.status === 'cancelled'
-                            ? 'bg-rose-100 text-rose-800'
-                            : 'bg-amber-100 text-amber-800'
-                        }`}
-                      >
-                        {appt.status}
-                      </span>
-                    </div>
-                    <div className="text-sm font-bold text-clinic-dark">
-                      {appt.date} &bull;{' '}
-                      {appt.session === 'evening'
-                        ? 'Evening OPD (4:30 PM – 9:00 PM)'
-                        : 'Morning OPD (9:30 AM – 2:00 PM)'}
-                    </div>
-                    <div className="text-xs text-gray-600">
-                      {appt.name} &bull; {appt.reason || 'General Consultation'}
-                    </div>
-                  </div>
-
-                  <div className="flex flex-wrap items-center gap-2 shrink-0">
-                    {appt.whatsAppLinks?.doctorWhatsAppUrl && appt.status === 'booked' && (
-                      <a
-                        href={appt.whatsAppLinks.doctorWhatsAppUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold inline-flex items-center gap-1.5 transition"
-                      >
-                        <Share2 className="w-3.5 h-3.5" />
-                        <span>WhatsApp Clinic</span>
-                      </a>
-                    )}
-                    {appt.status === 'booked' && (
-                      <button
-                        type="button"
-                        disabled={cancellingRef === appt.reference}
-                        onClick={() => handleCancelBooking(appt)}
-                        className="px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-clinic-red border border-rose-200 text-xs font-bold inline-flex items-center gap-1.5 transition disabled:opacity-50"
-                      >
-                        <XCircle className="w-3.5 h-3.5" />
-                        <span>
-                          {cancellingRef === appt.reference ? 'Cancelling...' : 'Cancel Booking'}
-                        </span>
-                      </button>
-                    )}
-                  </div>
-                </div>
-              ))}
-            </div>
-          )}
-        </div>
-      ) : confirmedAppt ? (
     <div className="max-w-2xl mx-auto bg-gradient-to-b from-clinic-tint/35 to-white rounded-3xl p-6 sm:p-10 border-2 border-clinic-primary/30 shadow-2xl space-y-6 text-center animate-fade-in">
       <div className="w-16 h-16 bg-clinic-primary text-white rounded-full mx-auto flex items-center justify-center shadow-lg">
         <CheckCircle className="w-8 h-8 text-clinic-tint" />
@@ -670,8 +365,10 @@ export default function BookingClient() {
           <span>Appointment Recorded in Doctor Portal</span>
         </div>
         <p className="text-[11px] text-emerald-700 leading-relaxed">
-          {confirmedAppt.emailStatus?.patientEmail?.ok
+          {confirmedAppt.emailStatus?.patientEmail?.ok && confirmedAppt.emailStatus?.adminEmail?.ok
             ? `A confirmation email was sent to ${confirmedAppt.email} and Dr. Rahatwilkar was notified at batool.clinic26@gmail.com.`
+            : confirmedAppt.emailStatus?.adminEmail?.ok
+            ? 'Dr. Rahatwilkar was notified at batool.clinic26@gmail.com and your booking is live in the Admin Portal.'
             : 'Your booking and patient details are live in Dr. Rahatwilkar’s Admin Portal. You can also send your booking details directly to WhatsApp below.'}
         </p>
       </div>
@@ -717,7 +414,10 @@ export default function BookingClient() {
         Batool Clinic &bull; Near Apla Bazaar, Beside Sangeeta Milk Dairy, Gandhi Chowk, Nagothane &bull; Phone: +91 87796 22311
       </div>
     </div>
-  ) : (
+    );
+  }
+
+  return (
     <div className="bg-white rounded-3xl p-4 sm:p-8 lg:p-10 border border-gray-200/90 shadow-xl space-y-6 sm:space-y-8">
       <form onSubmit={handleFormSubmit} className="space-y-6 sm:space-y-8">
         {/* HIDDEN HONEYPOT FIELD (Spam Bot Trap) */}
@@ -1122,8 +822,6 @@ export default function BookingClient() {
           </div>
         </div>
       </form>
-    </div>
-      )}
     </div>
   );
 }

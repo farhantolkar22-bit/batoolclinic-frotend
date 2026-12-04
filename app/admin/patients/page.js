@@ -12,7 +12,8 @@ import {
   Calendar,
   Eye,
   X,
-  Users
+  Users,
+  Trash2
 } from 'lucide-react';
 import { adminApi, setAuthToken, clearAuthToken } from '../../../lib/api';
 import AdminLoginView from '../../../components/AdminLoginView';
@@ -42,6 +43,8 @@ function PatientsDirectoryContent() {
     hasPrevPage: false,
   });
   const [selectedPatient, setSelectedPatient] = useState(null);
+  const [confirmDeleteBookingId, setConfirmDeleteBookingId] = useState('');
+  const [deletingBooking, setDeletingBooking] = useState(false);
 
   useEffect(() => {
     let active = true;
@@ -149,6 +152,34 @@ function PatientsDirectoryContent() {
     setLimit(newLimit);
     setPage(1);
     loadPatients(query.trim(), 1, newLimit);
+  };
+
+  const handleDeleteBooking = async (bookingId) => {
+    setDeletingBooking(true);
+    setError(null);
+    try {
+      const res = await adminApi.deleteAppointment(bookingId);
+      setDeletingBooking(false);
+      if (res?.ok) {
+        setConfirmDeleteBookingId('');
+        setSelectedPatient((prev) => {
+          if (!prev) return null;
+          const remaining = (prev.bookings || []).filter((b) => b.id !== bookingId);
+          if (remaining.length === 0) return null;
+          return {
+            ...prev,
+            bookings: remaining,
+            totalBookings: remaining.length,
+          };
+        });
+        loadPatients(query.trim(), page, limit);
+      } else {
+        setError(res?.error || 'Could not delete appointment.');
+      }
+    } catch (err) {
+      setDeletingBooking(false);
+      setError(err?.error || 'Error deleting appointment.');
+    }
   };
 
   if (checkingSession) {
@@ -558,6 +589,7 @@ function PatientsDirectoryContent() {
                       <th className="py-2.5 px-3">Reason / Complaint</th>
                       <th className="py-2.5 px-3">Source</th>
                       <th className="py-2.5 px-3">Status</th>
+                      <th className="py-2.5 px-3 text-right">Delete</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-gray-100">
@@ -591,6 +623,38 @@ function PatientsDirectoryContent() {
                           >
                             {b.status}
                           </span>
+                        </td>
+                        <td className="py-2.5 px-3 text-right whitespace-nowrap">
+                          {confirmDeleteBookingId === b.id ? (
+                            <div className="inline-flex items-center gap-1">
+                              <button
+                                type="button"
+                                disabled={deletingBooking}
+                                onClick={() => handleDeleteBooking(b.id)}
+                                className="px-2 py-1 rounded-lg bg-rose-600 text-white font-bold text-[10px]"
+                              >
+                                {deletingBooking ? '...' : 'Confirm'}
+                              </button>
+                              <button
+                                type="button"
+                                disabled={deletingBooking}
+                                onClick={() => setConfirmDeleteBookingId('')}
+                                className="px-2 py-1 rounded-lg bg-gray-100 text-gray-700 font-bold text-[10px]"
+                              >
+                                No
+                              </button>
+                            </div>
+                          ) : (
+                            <button
+                              type="button"
+                              onClick={() => setConfirmDeleteBookingId(b.id)}
+                              className="p-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 transition"
+                              title="Delete Appointment"
+                              aria-label={`Delete appointment ${b.reference}`}
+                            >
+                              <Trash2 className="w-3.5 h-3.5" />
+                            </button>
+                          )}
                         </td>
                       </tr>
                     ))}
