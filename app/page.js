@@ -205,10 +205,10 @@ export default function HomePage() {
                   <Image
                     src="/assets/clinic-front.jpg"
                     alt="Batool Clinic Entrance beside Sangeeta Milk Dairy, Gandhi Chowk, Nagothane"
-                    width={192}
-                    height={160}
+                    width={794}
+                    height={1024}
                     sizes="96px"
-                    className="w-20 h-20 sm:w-24 rounded-xl object-cover flex-shrink-0"
+                    className="w-20 h-20 sm:w-24 sm:h-24 rounded-xl object-cover object-top flex-shrink-0"
                   />
                   <div className="flex-1 min-w-0 space-y-0.5">
                     <div className="text-[11px] font-bold text-clinic-red uppercase tracking-wide">

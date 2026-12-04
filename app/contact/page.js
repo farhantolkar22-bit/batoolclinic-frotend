@@ -117,7 +117,7 @@ export default function ContactPage() {
 
               <div className="pt-1">
                 <a
-                  href="https://www.google.com/maps/search/?api=1&query=Batool+Clinic+Gandhi+Chowk+Nagothane+Raigad+402106"
+                  href="https://maps.app.goo.gl/cUfenABsusq3E81y7"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 sm:px-5 rounded-2xl bg-clinic-primary hover:bg-clinic-dark text-white text-xs sm:text-sm font-bold shadow-md hover:shadow-lg transition text-center leading-snug"
@@ -271,7 +271,7 @@ export default function ContactPage() {
               <div className="relative w-full h-[280px] sm:h-[400px] lg:h-[460px] rounded-2xl overflow-hidden border border-gray-200 shadow-inner">
                 <iframe
                   title="Batool Clinic Location Gandhi Chowk Nagothane"
-                  src="https://maps.google.com/maps?q=Gandhi+Chowk,+Nagothane,+Maharashtra+402106&t=&z=16&ie=UTF8&iwloc=&output=embed"
+                  src="https://maps.google.com/maps?cid=13232289137251543513&z=17&output=embed"
                   className="w-full h-full border-0"
                   allowFullScreen=""
                   loading="lazy"
@@ -295,7 +295,7 @@ export default function ContactPage() {
                   <span>Two-wheeler &amp; auto drop-off available right outside the clinic.</span>
                 </div>
                 <a
-                  href="https://www.google.com/maps/search/?api=1&query=Batool+Clinic+Gandhi+Chowk+Nagothane+Raigad+402106"
+                  href="https://maps.app.goo.gl/cUfenABsusq3E81y7"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="font-bold text-clinic-primary hover:text-clinic-dark hover:underline flex items-center gap-1 whitespace-nowrap"
@@ -317,10 +317,10 @@ export default function ContactPage() {
                 <Image
                   src="/assets/clinic-front.jpg"
                   alt="Batool Clinic front board and entrance beside Sangeeta Milk Dairy at Gandhi Chowk, Nagothane"
-                  width={768}
+                  width={794}
                   height={1024}
                   sizes="(max-width: 1024px) 100vw, 700px"
-                  className="w-full h-72 sm:h-80 object-cover object-center group-hover:scale-105 transition duration-500"
+                  className="w-full h-80 sm:h-[430px] object-cover object-top group-hover:scale-105 transition duration-500"
                 />
                 <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/85 via-black/45 to-transparent p-4 text-white text-xs sm:text-sm">
                   <div className="font-bold text-sm sm:text-base">Batool Clinic Signboard (दवाखाना)</div>

@@ -146,8 +146,8 @@ export default function BookingClient() {
     }
 
     const cleanEmail = formData.email.trim();
-    if (!cleanEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(cleanEmail)) {
-      setSubmitError('Please enter a valid patient email address.');
+    if (cleanEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(cleanEmail)) {
+      setSubmitError('Please enter a valid patient email address or leave it blank.');
       return;
     }
 
@@ -678,7 +678,7 @@ export default function BookingClient() {
             {/* Email */}
             <div className="space-y-1 sm:col-span-2">
               <label htmlFor="booking-email" className="text-xs font-bold text-gray-700">
-                Patient Email Address <span className="text-clinic-red">*</span>
+                Patient Email Address <span className="text-gray-400 font-normal">(Optional)</span>
               </label>
               <div className="relative">
                 <input
@@ -688,9 +688,8 @@ export default function BookingClient() {
                   name="email"
                   value={formData.email}
                   onChange={handleInputChange}
-                  placeholder="e.g. patient@gmail.com"
+                  placeholder="Optional — e.g. patient@gmail.com for email copy"
                   maxLength={120}
-                  required
                   className="w-full pl-9 pr-3.5 py-3 bg-clinic-bg border border-gray-300 rounded-xl text-base sm:text-sm focus:bg-white focus:ring-2 focus:ring-clinic-primary outline-none"
                 />
                 <Mail className="w-4 h-4 text-gray-400 absolute left-3 top-3.5" />

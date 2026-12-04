@@ -75,7 +75,14 @@ export default function Footer() {
             
             <p className="flex items-start gap-2.5 leading-relaxed">
               <MapPin className="w-4 h-4 text-clinic-light flex-shrink-0 mt-1" />
-              <span>Near Apla Bazaar, Beside Sangeeta Milk Dairy, Nitya Chandra Darshan Society, Gandhi Chowk, Nagothane 402106</span>
+              <a
+                href="https://maps.app.goo.gl/cUfenABsusq3E81y7"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-white transition"
+              >
+                Near Apla Bazaar, Beside Sangeeta Milk Dairy, Nitya Chandra Darshan Society, Gandhi Chowk, Nagothane 402106
+              </a>
             </p>
 
             <p className="flex items-center gap-2.5">
