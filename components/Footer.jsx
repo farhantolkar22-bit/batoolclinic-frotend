@@ -106,10 +106,10 @@ export default function Footer() {
               OPD Timings
             </h2>
             <div className="space-y-2 text-xs sm:text-sm">
-              <p><strong className="text-white">Morning (Mon–Sat):</strong> 9:30 AM – 2:00 PM</p>
+              <p><strong className="text-white">Morning (Mon–Sun, Except Fri):</strong> 9:30 AM – 2:00 PM</p>
               <p className="text-amber-300"><strong>Afternoon Break:</strong> 2:00 PM – 4:30 PM</p>
               <p><strong className="text-white">Evening (Mon–Sun):</strong> 4:30 PM – 9:00 PM</p>
-              <p className="text-emerald-300"><strong>Sunday:</strong> Open 4:30 PM – 9:00 PM (Evening Only)</p>
+              <p className="text-emerald-300"><strong>Friday:</strong> Open 4:30 PM – 9:00 PM (Evening Only)</p>
             </div>
 
             <div className="pt-1">

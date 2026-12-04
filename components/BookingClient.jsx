@@ -46,7 +46,7 @@ export default function BookingClient() {
   const [submitError, setSubmitError] = useState(null);
   const [confirmedAppt, setConfirmedAppt] = useState(null);
 
-  // Default to today in IST or tomorrow (if past 9:00 PM IST); Sunday opens Evening OPD only
+  // Default to today in IST or tomorrow (if past 9:00 PM IST); Friday opens Evening OPD only
   useEffect(() => {
     const { dateISO, minutes } = getISTNow();
     let candidate = dateISO;
@@ -60,22 +60,22 @@ export default function BookingClient() {
 
     setSelectedDate(candidate);
 
-    // Sundays offer Evening OPD (4:30 PM - 9:00 PM) only; weekdays shift to Evening after 2:00 PM IST
-    if (weekdayOfISO(candidate) === 0 || (!movedToNextDay && minutes >= 14 * 60)) {
+    // Fridays offer Evening OPD (4:30 PM - 9:00 PM) only; other days shift to Evening after 2:00 PM IST
+    if (weekdayOfISO(candidate) === 5 || (!movedToNextDay && minutes >= 14 * 60)) {
       setSelectedSession('evening');
     } else {
       setSelectedSession('morning');
     }
   }, []);
 
-  const isSundaySelected = Boolean(selectedDate) && weekdayOfISO(selectedDate) === 0;
+  const isFridaySelected = Boolean(selectedDate) && weekdayOfISO(selectedDate) === 5;
   const istNow = getISTNow();
   const isTodaySelected = Boolean(selectedDate) && selectedDate === istNow.dateISO;
   const isMorningEndedToday = isTodaySelected && istNow.minutes >= 14 * 60;
   const isEveningEndedToday = isTodaySelected && istNow.minutes >= 21 * 60;
-  const isMorningUnavailable = isSundaySelected || isMorningEndedToday;
+  const isMorningUnavailable = isFridaySelected || isMorningEndedToday;
 
-  // Enforce Evening OPD on Sundays or after Morning OPD closes for the day
+  // Enforce Evening OPD on Fridays or after Morning OPD closes for the day
   useEffect(() => {
     if (!selectedDate) return;
     if (isMorningUnavailable && selectedSession === 'morning' && !isEveningEndedToday) {
@@ -156,9 +156,9 @@ export default function BookingClient() {
       return;
     }
 
-    // Validate clinic operating hours (Sunday Evening OPD only; Evening 4:30 PM - 9:00 PM; Morning 9:30 AM - 2:00 PM Mon-Sat)
-    if (weekdayOfISO(selectedDate) === 0 && selectedSession === 'morning') {
-      setSubmitError('Morning OPD is closed on Sundays. Please select Evening OPD (4:30 PM – 9:00 PM).');
+    // Validate clinic operating hours (Friday Evening OPD only; Evening 4:30 PM - 9:00 PM; Morning 9:30 AM - 2:00 PM Mon-Sun excl. Fri)
+    if (weekdayOfISO(selectedDate) === 5 && selectedSession === 'morning') {
+      setSubmitError('Morning OPD is closed on Fridays. Please select Evening OPD (4:30 PM – 9:00 PM).');
       return;
     }
 
@@ -459,8 +459,8 @@ export default function BookingClient() {
             </div>
 
             <span className="text-xs sm:text-sm text-gray-600">
-              Mon – Sat: Morning &amp; Evening &bull;{' '}
-              <strong className="text-clinic-primary">Sunday: Evening OPD Open (4:30 PM – 9:00 PM)</strong>
+              Mon – Sun (Except Fri): Morning &amp; Evening &bull;{' '}
+              <strong className="text-clinic-primary">Friday: Evening OPD Open (4:30 PM – 9:00 PM)</strong>
             </span>
           </div>
         </div>
@@ -477,7 +477,7 @@ export default function BookingClient() {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
-            {/* Morning Session Option (Mon-Sat only) */}
+            {/* Morning Session Option (Mon-Sun except Fri) */}
             <label
               className={`rounded-2xl p-4 sm:p-5 border-2 transition-all flex items-start gap-3.5 ${
                 isMorningUnavailable
@@ -500,18 +500,18 @@ export default function BookingClient() {
                 <div className="flex flex-wrap items-center gap-2">
                   <Sun className="w-4 h-4 text-amber-500 shrink-0" />
                   <span className="font-bold text-clinic-dark text-sm sm:text-base">Morning OPD</span>
-                  {isSundaySelected && (
+                  {isFridaySelected && (
                     <span className="text-[10px] font-bold uppercase tracking-wide px-2 py-0.5 rounded-full bg-rose-100 text-rose-700">
-                      Closed Sunday
+                      Closed Friday
                     </span>
                   )}
                 </div>
                 <div className="text-xs sm:text-sm font-bold text-clinic-primary font-mono">
-                  9:30 AM – 2:00 PM (Mon – Sat)
+                  9:30 AM – 2:00 PM (Mon–Sun, Excl. Fri)
                 </div>
                 <p className="text-xs text-gray-600 leading-relaxed pt-0.5">
-                  {isSundaySelected
-                    ? 'Morning OPD is closed on Sundays. Please choose Evening OPD below.'
+                  {isFridaySelected
+                    ? 'Morning OPD is closed on Fridays. Please choose Evening OPD below.'
                     : isMorningEndedToday
                     ? 'Morning OPD has ended for today (2:00 PM). Choose Evening OPD or another date.'
                     : 'Consultations for general fever, diagnostic checkups & routine medicine.'}
@@ -609,11 +609,11 @@ export default function BookingClient() {
             </div>
           )}
 
-          {/* Afternoon break & Sunday note */}
+          {/* Afternoon break & Friday note */}
           <div className="p-3 bg-amber-50/80 rounded-xl border border-amber-200/60 text-xs text-amber-900 flex items-center gap-2">
             <Clock className="w-4 h-4 text-amber-700 flex-shrink-0" />
             <span>
-              Afternoon break: 2:00 PM – 4:30 PM. On Sundays, clinic is open for Evening OPD (4:30 PM – 9:00 PM).
+              Afternoon break: 2:00 PM – 4:30 PM. On Fridays, clinic is open for Evening OPD (4:30 PM – 9:00 PM).
             </span>
           </div>
         </div>

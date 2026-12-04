@@ -43,7 +43,7 @@ export default function AdminPage() {
     return {
       name: '',
       phone: '',
-      session: weekdayOfISO(d) === 0 ? 'evening' : 'morning',
+      session: weekdayOfISO(d) === 5 ? 'evening' : 'morning',
       reason: '',
       date: d,
     };
@@ -221,7 +221,7 @@ export default function AdminPage() {
       setWalkInData({
         name: '',
         phone: '',
-        session: weekdayOfISO(resetDate) === 0 ? 'evening' : 'morning',
+        session: weekdayOfISO(resetDate) === 5 ? 'evening' : 'morning',
         reason: '',
         date: resetDate,
       });
@@ -246,7 +246,7 @@ export default function AdminPage() {
   const todayISO = getISTDateISO(0);
   const tomorrowISO = getISTDateISO(1);
   const walkInDate = walkInData.date || todayISO;
-  const isWalkInSunday = Boolean(walkInDate) && weekdayOfISO(walkInDate) === 0;
+  const isWalkInFriday = Boolean(walkInDate) && weekdayOfISO(walkInDate) === 5;
   const scheduleHeading =
     dateScope === 'all'
       ? 'All OPD Bookings (Latest First)'
@@ -915,11 +915,11 @@ export default function AdminPage() {
                   min={todayISO}
                   onChange={(e) => {
                     const nextDate = e.target.value;
-                    const isSun = Boolean(nextDate) && weekdayOfISO(nextDate) === 0;
+                    const isFri = Boolean(nextDate) && weekdayOfISO(nextDate) === 5;
                     setWalkInData({
                       ...walkInData,
                       date: nextDate,
-                      ...(isSun ? { session: 'evening' } : {}),
+                      ...(isFri ? { session: 'evening' } : {}),
                     });
                   }}
                   className="w-full px-3.5 py-2.5 border border-gray-300 rounded-xl text-base sm:text-xs outline-none focus:ring-2 focus:ring-clinic-primary"
@@ -929,18 +929,18 @@ export default function AdminPage() {
               <div>
                 <label className="font-bold text-gray-700 block mb-1">OPD Session *</label>
                 <select
-                  value={isWalkInSunday ? 'evening' : (walkInData.session || 'morning')}
+                  value={isWalkInFriday ? 'evening' : (walkInData.session || 'morning')}
                   onChange={(e) => setWalkInData({ ...walkInData, session: e.target.value })}
                   className="w-full px-3.5 py-2.5 border border-gray-300 rounded-xl text-base sm:text-xs outline-none focus:ring-2 focus:ring-clinic-primary bg-white"
                 >
-                  <option value="morning" disabled={isWalkInSunday}>
-                    Morning OPD (9:30 AM – 2:00 PM • Mon–Sat){isWalkInSunday ? ' [Closed Sunday]' : ''}
+                  <option value="morning" disabled={isWalkInFriday}>
+                    Morning OPD (9:30 AM – 2:00 PM • Mon–Sun, Excl. Fri){isWalkInFriday ? ' [Closed Friday]' : ''}
                   </option>
                   <option value="evening">Evening OPD (4:30 PM – 9:00 PM • Mon–Sun)</option>
                 </select>
-                {isWalkInSunday && (
+                {isWalkInFriday && (
                   <p className="text-[10px] text-clinic-primary mt-1 font-medium">
-                    Sundays are open for Evening OPD (4:30 PM – 9:00 PM) only.
+                    Fridays are open for Evening OPD (4:30 PM – 9:00 PM) only.
                   </p>
                 )}
               </div>

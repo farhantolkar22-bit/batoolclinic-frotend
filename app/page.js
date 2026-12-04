@@ -108,7 +108,7 @@ export default function HomePage() {
                     <span>Morning OPD</span>
                   </div>
                   <div className="text-sm font-bold text-clinic-dark mt-1.5">9:30 AM – 2:00 PM</div>
-                  <div className="text-xs text-gray-500 mt-0.5">Mon–Sat &bull; 18 Slots</div>
+                  <div className="text-xs text-gray-500 mt-0.5">Mon–Sun (Excl. Fri) &bull; 18 Slots</div>
                 </div>
 
                 <div className="p-4 rounded-2xl bg-white border border-gray-200/80 shadow-sm flex flex-col justify-between">

@@ -24,7 +24,7 @@ import {
 export const metadata = buildPageMetadata({
   title: 'Clinic Location, Map & OPD Timings — Gandhi Chowk, Nagothane',
   description:
-    'Visit Batool Clinic near Apla Bazaar, Beside Sangeeta Milk Dairy, Nitya Chandra Darshan Society, Gandhi Chowk, Nagothane 402106. Morning OPD 9:30 AM–2:00 PM (Mon–Sat), Evening OPD 4:30 PM–9:00 PM (Mon–Sun Open). Call +91 87796 22311.',
+    'Visit Batool Clinic near Apla Bazaar, Beside Sangeeta Milk Dairy, Nitya Chandra Darshan Society, Gandhi Chowk, Nagothane 402106. Morning OPD 9:30 AM–2:00 PM (Mon–Sun, Except Fri), Evening OPD 4:30 PM–9:00 PM (Mon–Sun Open). Call +91 87796 22311.',
   path: '/contact',
   keywords: [
     'Batool Clinic Address',
@@ -194,7 +194,7 @@ export default function ContactPage() {
                 {/* Morning Session */}
                 <div className="p-3.5 rounded-2xl bg-clinic-bg border border-gray-100 flex flex-wrap items-center justify-between gap-2.5">
                   <div>
-                    <div className="font-bold text-clinic-dark">Morning OPD Session (Mon – Sat)</div>
+                    <div className="font-bold text-clinic-dark">Morning OPD Session (Mon – Sun, Except Fri)</div>
                     <div className="text-xs text-gray-500">18 Slots &bull; 15 min consultations</div>
                   </div>
                   <div className="w-full sm:w-auto flex sm:block items-center justify-between gap-2 text-left sm:text-right">
@@ -233,10 +233,10 @@ export default function ContactPage() {
                   </div>
                 </div>
 
-                {/* Sunday Schedule */}
+                {/* Friday Schedule */}
                 <div className="p-3.5 rounded-2xl bg-clinic-tint/50 border border-clinic-light/60 flex flex-wrap items-center justify-between gap-2.5 text-clinic-dark">
                   <div>
-                    <div className="font-bold">Sunday Evening OPD</div>
+                    <div className="font-bold">Friday Evening OPD</div>
                     <div className="text-xs text-gray-600">Morning closed &bull; Evening consultations open</div>
                   </div>
                   <div className="w-full sm:w-auto flex sm:block items-center justify-between gap-2 text-left sm:text-right">

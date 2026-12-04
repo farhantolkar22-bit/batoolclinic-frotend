@@ -11,7 +11,7 @@ import {
 export const metadata = buildPageMetadata({
   title: 'Book OPD Appointment Online — Dr. Rahatwilkar Nagothane',
   description:
-    'Book an OPD consultation slot online at Batool Clinic, Gandhi Chowk, Nagothane. Morning OPD 9:30 AM – 2:00 PM (Mon–Sat) & Evening OPD 4:30 PM – 9:00 PM (Mon–Sun Open). Free online reservation.',
+    'Book an OPD consultation slot online at Batool Clinic, Gandhi Chowk, Nagothane. Morning OPD 9:30 AM – 2:00 PM (Mon–Sun, Except Fri) & Evening OPD 4:30 PM – 9:00 PM (Mon–Sun Open). Free online reservation.',
   path: '/book',
   keywords: [
     'Book Appointment Batool Clinic',

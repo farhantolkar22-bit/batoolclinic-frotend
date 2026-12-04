@@ -83,7 +83,7 @@ export default function Navbar() {
       <span className="flex items-center gap-1.5 text-clinic-tint">
         <Clock className="w-3.5 h-3.5 text-clinic-light shrink-0" />
         <span>
-          OPD: <strong>9:30 AM – 2:00 PM</strong> (Mon–Sat) &amp; <strong>4:30 PM – 9:00 PM</strong> (Mon–Sun Open)
+          OPD: <strong>9:30 AM – 2:00 PM</strong> (Mon–Sun, Except Fri) &amp; <strong>4:30 PM – 9:00 PM</strong> (Mon–Sun Open)
         </span>
       </span>
       <span className="text-gray-400">|</span>
